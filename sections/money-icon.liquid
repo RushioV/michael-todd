@@ -1,0 +1,60 @@
+{{ 'money-section.css' | asset_url | stylesheet_tag }}
+
+<div class="ctm_money_main_block" style="background-color:{% if section.settings.bg_color != blank %}{{ section.settings.bg_color }}{% endif %};">
+    <div class="page-width ctm_money_main">  
+      <div class="ctm_money_img">
+        {% if section.settings.money_back_img != blank %}
+          <img 
+            src="{{ section.settings.money_back_img | img_url: 'master' }}"
+            alt="img_logo"
+            loading="lazy"
+            width="39"
+            height="39"
+          >
+        {% endif %}
+      </div>
+      <div class="ctm_money_titles">
+        {% if section.settings.bottom_heading != blank %}
+          <h2 class="ctm_money_heading text_blue_charcoal">{{ section.settings.bottom_heading }}</h2>
+        {% endif %}
+        {% if section.settings.bottom_text != blank %}
+          <div class="ctm_money_text ctm_general_medium_text"><p>{{ section.settings.bottom_text }}</p></div>
+        {% endif %}
+      </div>
+    </div>
+</div>
+
+
+  {% schema %}
+{
+  "name": "Money Section",
+  "tag": "section",
+  "settings": [
+    {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color"
+      },
+    {
+      "type": "image_picker",
+      "label": "Money Back Image",
+      "id": "money_back_img"
+    },
+    {
+      "type": "text",
+      "label": "Bottom Title",
+      "id": "bottom_heading"
+    },
+    {
+      "type": "text",
+      "label": "Bottom Text",
+      "id": "bottom_text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Money Section"
+    }
+  ]
+}
+{% endschema %}

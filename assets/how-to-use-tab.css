@@ -1,0 +1,260 @@
+
+.howto_tab_content {
+    padding-bottom: 75px;
+}
+@media screen and (max-width:1365px) {
+    .howto_tab_content {
+        padding-bottom: 50px;
+    } 
+}
+.howto_main_title_block {
+    text-align: center;
+    padding: 45px 0;
+    background: #F5F0FB;
+    border-bottom: 1px solid #D4D4D4;
+    margin-bottom: 45px;
+}
+.howto_main_title h1, .howtab_heading h2, .product-multiplevideo .video-header h2 {
+    margin: 0px;
+    color: var(--font-body-text);
+}
+
+/* Tab Section */
+
+.howto_tab_block {
+    padding: 0px 25px;
+    margin: 0px;
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 42px;
+    border-bottom: 1px solid #D4D4D4;
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-padding-left: 1.5rem;
+    -webkit-overflow-scrolling: touch;
+}
+.howto_tab_block::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+  }
+  /* Track */
+  .howto_tab_block::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  /* Handle */
+  .howto_tab_block::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+  @media screen and (max-width:1055px) {
+    .howto_tab_block { 
+        justify-content: space-between;
+    }   
+  }
+.howto_tab_block li {
+    padding: 25px 0;
+    position: relative;
+    border-bottom: 3px solid transparent;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--font-body);
+    cursor: pointer;
+    margin-bottom: -1px;
+}
+.howto_tab_block li.current{
+    border-color: #200340;
+}
+.tab_title_block {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px; 
+} 
+.tabtitle_inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    column-gap: 20px;
+    flex: 1;
+    padding-bottom: 14px;
+    padding-right: 20px;
+    border-bottom: 1px solid #D4D4D4;   
+}
+.How_menual_link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease-in-out;
+}
+.How_menual_link span {
+    display: flex;
+    color: var(--font-body-text);
+    font-size: 16px;
+    line-height: 22px;
+    transition: all 0.3s ease-in-out;
+}
+.How_menual_link .ctmaero_icon svg {
+    width: 16px;
+    height: 16px;
+}
+.How_menual_link:hover span:not(span.ctmaero_icon) {
+    color: rgba(32, 3, 64, 0.5);
+}
+.ctm_chain_img {
+    width: 30px;
+    height: 30px;
+    background-color: #fff;
+    margin-bottom: -20px;
+}
+.ctm_chain_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.tab_content_block .product-video {
+    position: relative;
+    cursor: pointer;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+.tab_content_block .videplay_btn, .small_videplay_btn {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    width: 224px;
+    height: 224px;
+}
+.tab_content_block .product-video a {
+    display: block;
+}
+.tab_content_block .product-video a img, .tab_content_block .description-p a img:not(.small_videplay_btn img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.product-multiplevideo .video-header  {
+    text-align: center;
+    margin-bottom: 45px;
+}
+.tab_content_block .multi-video {
+    display: flex;
+    gap: 100px;
+    height: 100%;
+    padding:0px;
+}
+.tab_content_block .description-p {
+    width: 33%;
+}
+.tab_content_block .description-p a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+.small_videplay_btn  {
+    width: 120px;
+    height: 120px;
+}
+.small_videplay_btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.tab_content_block .main-p-heading {
+    font-family:var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    color: #212529;
+    display: block;
+    margin: 20px 0px;
+}   
+.tab_content_block .product-text p {
+    font-family:var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    color: #212529;
+    margin: 0px;
+}
+.howto_learnbtn {
+    max-width: 346px;
+    width: 100%;
+    margin: 45px auto 0;
+}
+
+.fancybox-slide button {
+    background-color: #23004d;
+    right: 0px;
+}
+.fancybox-button svg {
+    z-index: -1;
+}
+
+@media screen and (max-width:1365px) {
+    .tab_content_block .multi-video {
+        gap: 50px;
+    }
+    .tab_content_block .videplay_btn {
+        width: 150px;
+        height: 150px;
+    }
+}
+@media screen and (max-width:1024px) {
+    .howto_tab_block {
+        gap: 30px;
+    }
+    .howto_tab_block li {
+        padding: 16px 0;
+    }
+    .tab_content_block .multi-video {
+        column-gap: 25px;
+        row-gap: 35px;
+    }
+    .small_videplay_btn {
+        width: 80px;
+        height: 80px;
+    }
+}
+@media screen and (max-width:767px) {
+    .tab_content_block .product-video {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+    .howto_learnbtn {
+        margin-top: 35px;
+    }
+    .product-multiplevideo .video-header {
+        margin-bottom: 35px;
+    }
+    .tab_content_block .multi-video {
+       flex-wrap: wrap;
+    } 
+    .tab_content_block .videplay_btn, .small_videplay_btn {
+        width: 80px;
+        height: 80px;
+    }
+    .tab_content_block .description-p {
+        width: calc(50% - 25px);
+    }
+    .tab_content_block .main-p-heading {
+        margin: 15px 0px;
+    }
+}
+@media screen and (max-width:575px) {
+    .tabtitle_inner {
+        padding-right: 0px;
+    }
+    .tab_content_block .description-p {
+        width: 100%;
+    }
+    
+}

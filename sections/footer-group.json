@@ -1,0 +1,114 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "26b4c1a3-9808-41d3-ae8a-e2b5e4873e98": {
+      "type": "newsletter",
+      "blocks": {
+        "sections--15094106259546__26b4c1a3-9808-41d3-ae8a-e2b5e4873e98-heading-1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Brighten Up Your Inbox",
+            "heading_size": "h2"
+          }
+        },
+        "sections--15094106259546__26b4c1a3-9808-41d3-ae8a-e2b5e4873e98-email_form-1": {
+          "type": "email_form",
+          "settings": {
+          }
+        },
+        "sections--15094106259546__26b4c1a3-9808-41d3-ae8a-e2b5e4873e98-paragraph-1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Sign up for 15% off your first order. Plus early access <br\/>to new products, deals, and more!<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "sections--15094106259546__26b4c1a3-9808-41d3-ae8a-e2b5e4873e98-heading-1",
+        "sections--15094106259546__26b4c1a3-9808-41d3-ae8a-e2b5e4873e98-email_form-1",
+        "sections--15094106259546__26b4c1a3-9808-41d3-ae8a-e2b5e4873e98-paragraph-1"
+      ],
+      "settings": {
+        "color_scheme": "background-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "4b6e66d5-0235-46a9-9304-ab442b95e68a": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/MTB-LOGO_1.png",
+            "image_width": 200,
+            "alignment": ""
+          }
+        },
+        "a54e5e2c-2294-4883-8196-29f7b2a1d9bc": {
+          "type": "link_list",
+          "settings": {
+            "heading": "SHOP",
+            "menu": "shop"
+          }
+        },
+        "fc32467f-7ff8-43c8-91b6-2bc4e2703dc9": {
+          "type": "link_list",
+          "settings": {
+            "heading": "HELP",
+            "menu": "help-new"
+          }
+        },
+        "f9522aca-44b3-4a5e-8c76-0139af1e57bb": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Our Company",
+            "menu": "our-company"
+          }
+        },
+        "aae31f65-8f47-4d97-bc4e-de8560d76694": {
+          "type": "text",
+          "settings": {
+            "show_social": true,
+            "heading_main": "",
+            "subtext": "<p>Customerservice@michaeltoddbeauty.com<\/p>",
+            "yeartext": "<p>584 NW University Blvd, Suite 600 - Port St Lucie, FL 34986<\/p>",
+            "subtext_phoneno": "",
+            "yeartext_des_pn": ""
+          }
+        }
+      },
+      "block_order": [
+        "4b6e66d5-0235-46a9-9304-ab442b95e68a",
+        "a54e5e2c-2294-4883-8196-29f7b2a1d9bc",
+        "fc32467f-7ff8-43c8-91b6-2bc4e2703dc9",
+        "f9522aca-44b3-4a5e-8c76-0139af1e57bb",
+        "aae31f65-8f47-4d97-bc4e-de8560d76694"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "newsletter_enable": false,
+        "newsletter_heading": "Brighten up Your Inbox",
+        "enable_follow_on_shop": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": true,
+        "show_policy": true,
+        "policy_url": "shopify:\/\/pages\/privacy-policy",
+        "policy_title": "Privacy Policy",
+        "terms_url": "shopify:\/\/pages\/terms-of-service",
+        "terms_title": "Terms of Service",
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "26b4c1a3-9808-41d3-ae8a-e2b5e4873e98",
+    "footer"
+  ]
+}

@@ -1,0 +1,131 @@
+{{ 'ctm-competition-table.css' | asset_url | stylesheet_tag }}
+
+{% assign first_row = product.metafields.accentuate.first_row_content %}
+{% assign secondrow = product.metafields.accentuate.second_row_content %}
+{% assign thirdrow = product.metafields.accentuate.third_row_content %}
+{% assign fourthrow = product.metafields.accentuate.fourth_row_content %}
+
+{% if first_row[0] != blank or secondrow[0] %}
+  <section class="competition_slider">
+    <div class="page-width">
+      <div class="ctm_title">
+        <h5 class="ctm_intro_subtitle black-title body_text ctm_general_big_text">
+          {{ product.metafields.accentuate.competition_title }}
+        </h5>
+        <h2 class="ctm_intro_title purple-title text_dark_blue">
+          {{ product.metafields.accentuate.competition_subcontent }}
+        </h2>
+      </div>
+
+      <div class="ctm_ssdt_prod-table-slider">
+        <div class="table-colum-title">
+          {% for k in (0..first_row.size) %}
+            {% if first_row[k] != blank %}
+              <div class="table-column-inner">
+                <p>{{ first_row[k] }}</p>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="swiper table-Swiper" tabindex="0">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide col-4 col-auto swiper-slide1">
+              <div class="slide_card">
+                <div class="Sima-column">
+                  <div class="table-column-heading">{{ secondrow[0] }}</div>
+                  <div class="table-coulm-rows">
+                    {% for k in (0..secondrow.size) %}
+                      {% if secondrow[k] != blank and k != 0 %}
+                        {{ secondrow[k] }}
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide col-4 col-auto swiper-slide2">
+              <div class="slide_card">
+                <div class="med-spa-column">
+                  <div class="table-column-heading">{{ thirdrow[0] }}</div>
+                  <div class="table-coulm-rows">
+                    {% for k in (0..thirdrow.size) %}
+                      {% if thirdrow[k] != blank and k != 0 %}
+                        {{ thirdrow[k] }}
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide col-4 col-auto swiper-slide3">
+              <div class="slide_card">
+                <div class="dermaplaning-column">
+                  <div class="table-column-heading">{{ fourthrow[0] }}</div>
+                  <div class="table-coulm-rows">
+                    {% for k in (0..fourthrow.size) %}
+                      {% if fourthrow[k] != blank and k != 0 %}
+                        {{ fourthrow[k] }}
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% comment %}
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-pagination"></div>
+        {% endcomment %}
+      </div>
+      <div class="ctm_table_button">
+        {% if product.metafields.accentuate.competition_button_link == '#' %}
+          <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% else %}
+          <a class="btn_dark_blue" href="{{ product.metafields.accentuate.competition_button_link }}">
+            {{- product.metafields.accentuate.competition_button -}}
+          </a>
+        {% endif %}
+        {% if product.metafields.accentuate.competation_guarantee_text != blank %}
+          <p class="gurantee-text">{{ product.metafields.accentuate.competation_guarantee_text }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if product.metafields.accentuate.customer_review_image_5[0] != blank %}
+      <div class="bottom_review">
+        {% assign review_image = product.metafields.accentuate.customer_review_image_5[0] %}
+        {% if review_image != blank %}
+          <div class="review_img">
+            <img src="{{ review_image[0].src  }}" alt="review_image_06" loading="lazy" width="80" height="80">
+          </div>
+        {% endif %}
+        {% if product.metafields.accentuate.customer_review_text_5 != blank %}
+          <div class="right_review_content ctm_general_medium_text ">
+            {{ product.metafields.accentuate.customer_review_text_5 }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Competition Table Skin",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Competition Table Skin"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

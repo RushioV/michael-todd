@@ -1,0 +1,89 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement_bar_tharesold_m8i3Xj": {
+      "type": "announcement-bar-tharesold",
+      "settings": {
+        "new_shipping_demo": "",
+        "new_free_shipping_text": "FREE SHIPPING ON ORDERS",
+        "reviews_text": "Over 5000 reviews",
+        "limited_offer": "LIMITED TIME OFFER: 20% OFF + FREE SHIPPING",
+        "guarantee_text": "30 days money-<br>back guarantee",
+        "announce_text_shop_sonic_a": "",
+        "announce_text_sonic": "LIMITED TIME OFFER: 20% OFF + Free Shipping!",
+        "sonicsmooth_3": "",
+        "announce_text30": "PROMO APPLIED: get 30% off Sonicsmooth 🎉 🎉"
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "67303c09-82e8-4c9f-8664-ec5f8c62a8df": {
+          "type": "announcement-bar",
+          "settings": {
+            "text": "Free shipping on orders 50+",
+            "link": ""
+          }
+        },
+        "a42bf83c-71fa-4bf0-a8c4-cf58cddc717a": {
+          "type": "mobile-announcementbar",
+          "settings": {
+            "icon_image": "shopify:\/\/shop_images\/Lightning.png",
+            "title": "FREE SHIPPING <br> ON ORDERS $50+",
+            "icon_image1": "shopify:\/\/shop_images\/Stars.svg",
+            "title1": "OVER 5,000 REVIEWS",
+            "icon_image2": "shopify:\/\/shop_images\/Lightning.png",
+            "title2": "30 DAY MONEY- <br> BACK GUARANTEE"
+          }
+        }
+      },
+      "block_order": [
+        "67303c09-82e8-4c9f-8664-ec5f8c62a8df",
+        "a42bf83c-71fa-4bf0-a8c4-cf58cddc717a"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "background-2",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_position": "middle-center",
+        "menu": "mega-menu-atf",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "header_button_text": "Find my Regimen",
+        "header_button_url": "shopify:\/\/pages\/skin-quiz",
+        "enable_collection_slider": true,
+        "slider_heading": "",
+        "slider_link": "",
+        "slider-menu": "new-theme-mobile-collection-menu",
+        "button-menu": "new-theme-mobile-button-menu",
+        "utility-menu": "new-theme-utlity-mobile-menu",
+        "free_shipping_notice": "",
+        "color_scheme": "background-1",
+        "menu_color_scheme": "background-1",
+        "enable_country_selector": true,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "announcement_bar_tharesold_m8i3Xj",
+    "announcement-bar",
+    "header"
+  ]
+}

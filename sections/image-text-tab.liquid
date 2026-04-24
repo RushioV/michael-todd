@@ -1,0 +1,124 @@
+{{ 'image-text-tab.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'image-text-tab.js' | asset_url }}" defer="defer"></script>
+
+<div class="cmt_barandtab_section {{ section.settings.extra_class }}">
+  <div class="page-width">
+    {% if section.settings.heading != blank %}<h2 class="ctm_tabmain_heading">{{ section.settings.heading }}</h2>{% endif %}
+    <ul class="ctm_tab" tabindex="0">
+      {% for block in section.blocks %}
+        <li class="tab-link ctm_tab_li {% if forloop.index == 1 %}current{% endif %}" ctm-data-tab="ctm-tab-{{ forloop.index }}">
+          <img
+            src="{{ block.settings.image | img_url: 'master' }}"
+            alt="tab_image"
+            loading="lazy"
+            width=""
+            height=""
+          >
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% for block in section.blocks %}
+      {% if block.settings.text != blank %}
+        <div id="ctm-tab-{{ forloop.index }}" class="ctm-tab-content {% if forloop.index == 1 %}current{% endif %}">
+          <div class="ctm_tabcontent_inner">
+            <div class="ctm_shoptext heading_text ctm_general_medium_text"><p>{{ block.settings.text }}</p></div> 
+            <div class="ctm_star_tab">
+              {%- if block.settings.star_img != blank  -%}
+                <div class="ctm_star_tabgap">
+                  <img
+                    src="{{ block.settings.star_img | img_url: 'master' }}"
+                    alt="star_image"
+                    loading="lazy"
+                    width="90"
+                    height="14"
+                  >
+                  <div class="ctm_startext_coll"><p>{{ block.settings.star_text }}</p></div>
+                </div>
+                {%- endif -%}
+              {% assign product = block.settings.product %}
+              
+              <div class="ctm_tabbtn">
+                <a
+                  class="ctm_product_btn btn_dark_blue"
+                  href="{% if product != blank %}{{ product.url }}{% else %}{{ block.settings.button_url }}{% endif %}"
+                >
+                  {{ block.settings.button_text }}
+                  {{- product.title -}}
+                </a>
+              </div>
+            </div>
+        </div>    
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image Text Tab",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra class",
+      "id": "extra_class"
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_text",
+      "name": "Image Text",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "html",
+          "label": "Text",
+          "id": "text"
+        },
+        {
+          "type": "image_picker",
+          "id": "star_img",
+          "label": "Star Image"
+        },
+        {
+          "type": "text",
+          "id": "star_text",
+          "default": "5,000+ Reviews",
+          "label": "Star Text"
+        },
+        {
+          "type": "text",
+          "label": "Button Text",
+          "id": "button_text"
+        },
+        {
+          "type": "url",
+          "label": "Button URL",
+          "id": "button_url"
+        },
+        {
+          "type": "product",
+          "label": "Product",
+          "id": "product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Text Tab"
+    }
+  ]
+}
+{% endschema %}

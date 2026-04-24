@@ -1,0 +1,117 @@
+{% comment %}
+  Renders a megamenu for the header.
+
+  Usage:
+  {% render 'header-mega-menu' %}
+{% endcomment %}
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {%- for link in section.settings.menu.links -%}
+      <li>
+        {%- if link.links != blank -%}
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+              <summary
+                id="HeaderMenu-{{ link.handle }}"
+                class="header__menu-item list-menu__item link focus-inset"
+              >
+                <span
+                  {%- if link.child_active %}
+                    class="header__active-menu-item"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </span>
+                {% render 'icon-caret' %}
+              </summary>
+              <div
+                id="MegaMenu-Content-{{ forloop.index }}"
+                class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+                tabindex="-1"
+              >
+                <div class="ctm_megamenu_block">
+                <ul
+                  class="mega-menu__list page-widths{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
+                  role="list"
+                >
+                  {%- for childlink in link.links -%}
+                    <li class="ctm_main_menu ctm_mega_menu{{ forloop.index }}">
+                      <a
+                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                        href="{{ childlink.url }}"
+                        class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
+                        {% if childlink.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {% if collections[childlink.handle] %} 
+                          {% if childlink.object.image != null %}
+                            <img src="{{ childlink.object.image | img_url: 'master' }}" alt="{{ childlink.object.image.alt }}" class="desktop_menu_image" loading="lazy" width="" height=""> 
+                            {% elsif childlink.url == 'https://michaeltoddbeauty.com/pages/knu-skincare-collection-web-np' %}
+                            <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/30_b536b4b1-aafa-4f45-8684-d62645a0f6c0.jpg?v=1689575104" alt="Knu Cream" class="desktop_menu_image" loading="lazy" width="" height=""> 
+                          {% endif %}
+                        {% endif %}
+                        <div class="menubar_ttile_content">
+                        <span class="menu_title">{{ childlink.title | escape }}
+                            {% if childlink.object.metafields.custom.mega_menu_tag %}
+                              <span class="ctm_menu_tag">{{ childlink.object.metafields.custom.mega_menu_tag }}</span>
+                            {% endif %} 
+                          {% render 'icon-caret' %}
+                        </span>
+                        {% if childlink.object.metafields.custom.mega_menu_description != blank %}
+                          <span class="sub_description">{{ childlink.object.metafields.custom.mega_menu_description }}</span>
+                        {% endif %}
+                      </div>
+                      </a>
+                     
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- for childlink in link.links -%}
+                {%- if childlink.links != blank -%}
+                  <ul class="list-unstyled ctm_submenu_list" role="list">
+                    {%- for grandchildlink in childlink.links -%}
+                      <li>
+                        <a
+                          id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                          href="{{ grandchildlink.url }}"
+                          class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
+                          {% if grandchildlink.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          <span class="image-mobile"><img src="{{ grandchildlink.object.image | img_url: 'master' }}" alt="{{ grandchildlink.object.image.alt }}" loading="lazy" width="" height=""></span> 
+                          <span class="menu_title">{{ grandchildlink.title | escape }}</span>
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              {%- endfor -%}
+              </div>
+              </div>
+            </details>
+          </header-menu>
+        {%- else -%}
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span
+              {%- if link.current %}
+                class="header__active-menu-item"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

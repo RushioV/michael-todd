@@ -1,0 +1,163 @@
+{{ 'subscribe-image-text.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign image = section.settings.image
+  assign image_position = section.settings.image_position
+  assign image_width = section.settings.image_width
+  assign video = section.settings.video_url
+
+  assign heading = section.settings.title
+  assign text = section.settings.text
+  assign link = section.settings.link
+  assign link_text = section.settings.link_text
+
+  assign max_width_heading = section.settings.max_width_title
+  assign max_width_subheading = section.settings.max_width_text
+  assign contrast = section.settings.enable_contrast
+  assign full_width = section.settings.enable_full_width
+%}
+
+<section
+  class="hero_subscribe_main image-with-text image-with-text--p-{{ image_position }} image-with-text--w-{{ image_width }}
+    {% if contrast %} contrast {% endif %}
+    {% if full_width %} full-width {% endif %} " data-section-id="{{ section.id }}" data-section-type="image-with-text" style=" --max-width-content: {{ max_width_subheading }}em;">
+
+  <div class="hero_subscribeleft_main image-with-text__image {% if image != blank %}image-with-text__image--present{% endif %}">
+    {% if video != blank %}
+      <video autoplay playsinline loop muted src="{{ video }}"></video>
+    {% endif %}
+
+    {% if image != blank %}
+      {% render 'flexible-image' with image: image %}
+    {% endif %}
+
+    {% if image == blank and video == blank %}
+      <div class="placeholder-image">
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="hero_subscriberight_main save-subscribe--image-with-text image-with-text__text">
+    <div class="image-with-text__content">
+      {%- if text != blank -%}
+        <h1 class="desktop-view image-with-text__subheading text_dark_blue "> {{ text }} </h1>
+
+        <h1 class="mobile-view image-with-text__subheading text_dark_blue "> {{ section.settings.mobile_text }} </h1>
+      {%- endif -%}
+
+      {%- if heading != blank -%}
+        <h5 class="image-with-text__heading body_text ctm_general_content text_blue_charcoal"> {{ heading }} </h5>
+      {%- endif -%}
+
+      {%- if link != blank and link_text != blank -%}
+        <div class="image-with-text__button">
+          <a class="btn btn--primary btn_dark_blue" href="{{ link }}"> {{ link_text }} </a>
+        </div>
+      {%- endif -%}
+
+      <div class="login--link ctm_general_content text_blue_charcoal">
+        <p>Already a member?<a class="login_link text_blue_charcoal body_text" href="https://michaeltoddbeauty.com/account/login"> Log in.</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Subscribe Image with text",
+  "class": "grid-section",
+  "settings": [
+    {
+      "id": "image",
+      "type": "image_picker",
+      "label": "Image",
+      "info": "We recommend using an image where the height is greater than the width."
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video link",
+      "info": "Direct link to .mp4 video file. [Learn more here](https://help.fluorescent.co/ira/full-width-image.html#upload-a-video)."
+    },
+    {
+      "id": "image_width",
+      "type": "select",
+      "label": "Image width",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "larger", "label": "Larger" }
+      ],
+      "default": "standard"
+    },
+    {
+      "id": "image_position",
+      "type": "select",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Text"
+    },
+    {
+      "id": "mobile_text",
+      "type": "text",
+      "label": "Text"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Heading"
+    },
+
+    {
+      "id": "max_width_text",
+      "type": "range",
+      "label": "Text max width",
+      "min": 20,
+      "max": 46,
+      "step": 2,
+      "default": 34
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "id": "link_text",
+      "type": "text",
+      "label": "Link text"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "id": "enable_contrast",
+      "type": "checkbox",
+      "label": "Enable contrast",
+      "info": "Configure Contrast section colors in Theme settings",
+      "default": true
+    },
+    {
+      "id": "enable_full_width",
+      "type": "checkbox",
+      "label": "Enable full width",
+      "info": "If enabled this section will span the entire width of the window",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Subscribe Image with text"
+    }
+  ]
+}
+{% endschema %}

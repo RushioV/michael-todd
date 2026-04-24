@@ -1,0 +1,89 @@
+.ctm_subscribework_main {
+    display: flex;
+    flex-wrap: wrap;
+}
+.ctm_subscribework_left, .ctm_subscribework_right {
+    width: 50%;
+}
+.ctm_subscribework_left .flexible-image {
+    height: 100%;
+}
+.ctm_subscribework_left .flexible-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.ctm_subscribework_right {
+    background-color: #fbf6f0;
+}
+.ctm_subscribework_right .image-with-text__content {
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 50px;
+}
+.image-with-text__content h2 {
+    margin-top: 0px;
+    margin-bottom: 20px;
+}
+.image-with-text__button a {
+    max-width: 264px;
+    width: 100%;
+}
+.image-with-text__subheading ul {
+    padding: 0px;
+    margin: 0px 0px 20px;
+}
+
+.image-with-text__subheading ul li {
+    list-style: none;
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--font-body-text);
+    position: relative;
+    padding-left: 20px;
+  }
+  .image-with-text__subheading ul li::before{
+    content: "";
+    background-color: var(--font-dark-blue);
+    width: 7px;
+    height: 7px;
+    border-radius: 8px;
+    position: absolute;
+    left: 0;
+    top: 8px;
+  }
+  .image-with-text__subheading ul li a {
+    transition:  all 0.3s ease-in-out;
+    color: var(--font-dark-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+  .image-with-text__subheading ul li a:hover {
+    color: rgba(35, 0, 78, 0.5);
+    text-decoration: none;
+  }
+
+  @media (max-width:1023px) {
+    .ctm_subscribework_main {
+        flex-direction: column;
+    }
+    .ctm_subscribework_left, .ctm_subscribework_right  {
+        width: 100%;
+    }
+    .ctm_subscribework_right .image-with-text__content {
+        max-width: 100%;
+        padding: 25px 20px;
+    }
+  }
+
+  @media (max-width:768px) {
+    .image-with-text__content {
+      align-items: center;
+    }
+  }

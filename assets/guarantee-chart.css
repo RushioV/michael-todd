@@ -1,0 +1,117 @@
+/* guarantee_main start*/
+.guarantee_main {
+  padding-bottom: 65px;
+}
+@media (max-width:1365px) {
+  .guarantee_main {
+    padding-bottom: 55px;
+  }
+}
+.guarantee_main h2.ctm_guarantee_heading,.guarantee_main .guarantee_subtitle h5,.guarantee_main .ctm_chart_data_main .chart_data p.ctm_guarantee_icon_text,.guarantee_main .ctm_chart_data_main .chart_data h2.block_inner_data{
+    color: var(--font-dark-blue);
+    margin: 0;
+    text-align: center;
+  } 
+  .guarantee_main h2.ctm_guarantee_heading {
+    font-weight: 400;                   
+  }
+  .guarantee_main .guarantee_title{
+    padding-top: 45px;
+    padding-bottom:45px;
+    background: #F7F4FF;
+    border-radius: 8px;
+  }
+  .guarantee_main .guarantee_subtitle{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    padding-top: 30px;
+    padding-bottom:30px;
+    background: #F7F4FF;
+    margin-top: 10px;
+    border-radius: 8px;
+    
+  }
+  .guarantee_subtitle h5 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .guarantee_main .ctm_chart_data_main {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    margin-top:10px;
+    gap:10px;
+    padding-bottom: 0px;
+  }
+  .guarantee_main .chart_data{
+    background: #F7F4FF;
+    padding: 40px 10px;
+    border-radius: 8px;
+  }
+  .guarantee_main .chart_data .chart_numbers{
+    width: 192px;
+    height:192px;
+    background: #fff;
+    border-radius: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 20px 50px 0px rgba(35, 0, 78, 0.50);
+    margin: auto;
+  }
+  .guarantee_main .chart_data .chart_title{
+      margin: auto;
+      margin-top: 20px;
+      /* max-width: 270px; */
+  }
+  .guarantee_main .ctm_chart_data_main .chart_data p.ctm_guarantee_icon_text{
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 58px;
+  }
+  .chart_title .block_inner_data  {
+    font-size: 30px;
+    line-height: 50px;
+  }
+  @media (max-width:1024px) {
+    .guarantee_main .ctm_chart_data_main {
+      grid-template-columns: repeat(2,1fr);
+    }
+    .guarantee_main .chart_data .chart_numbers{
+      width: 98px;
+      height: 98px;
+    }
+    .guarantee_main .ctm_chart_data_main .chart_data p.ctm_guarantee_icon_text{
+      font-size: 30px;
+    }
+  }
+  @media (max-width:767px) {
+    .guarantee_main {
+      padding-top: 0px;
+    }
+    .guarantee_main .ctm_chart_data_main {
+      gap: 5px;
+    }
+    .guarantee_main .guarantee_subtitle{
+      margin-top: 5px;
+    }
+    .guarantee_main .guarantee_title{
+      padding: 30px 0;
+    }
+    .guarantee_main > .page-width {
+        padding: 0 5px;     
+    }
+    .chart_title .block_inner_data {
+      font-size: 18px;
+      line-height: 24px;
+      max-width: 130px;
+      margin: 0 auto !important;
+      width: 100%;
+    }
+    .guarantee_main .chart_data {
+      padding: 30px 10px;
+    }
+  }
+/* guarantee_main end*/

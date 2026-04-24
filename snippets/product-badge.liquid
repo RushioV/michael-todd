@@ -1,0 +1,131 @@
+<div class="ctm_badge_block ctm_pdp_badge_tag">
+  {% for tag in product.tags %}
+    {% if tag == 'best-seller' %}
+      <div class="product_item__badge">Best Seller</div>
+      {% elsif tag == 'off-54' %}
+        <div class="product_item__badge">54% off</div> 
+    {% elsif tag == 'new' %}
+      <div class="product_item__badge">New</div>
+      
+    {% endif %}
+  {% endfor %}
+  {% if product.compare_at_price > product.price %}
+    {% assign is_sale = true %}
+  {% endif %}
+  
+  {% if is_sale %}
+    <div class="product_item__badge">
+      {{ product.price | times: -100 | divided_by: product.compare_at_price_max | plus: 100 | ceil | append: '%' }} off
+    </div>
+  {% endif %}
+  
+</div>
+
+<div class="ctm_pdp_badge_logo">
+  {% for tag in product.tags %}
+    {% if tag == 'allure-reader-petite' %}
+      <div class="product-item__badges--left">
+        <img
+          src="https://cdn.shopify.com/s/files/1/1886/5995/files/Allure_969b84b7-dc69-4e88-893a-c1e1126d8ace.png?v=1701844235"
+          height="100"
+          width="100"
+          loading="lazy"
+          alt="allure_badge"
+        >
+      </div>
+    {% elsif tag == 'dib' %}
+      <div class="product-item__badges--left">
+        <img
+          src="https://cdn.shopify.com/s/files/1/1886/5995/files/DIBs_a7676fc9-00ea-4d7d-b6e7-d31108b721b2.png?v=1701846263"
+          height="100"
+          width="100"
+          loading="lazy"
+          alt="dibs_badge"
+        >
+      </div>
+
+    {% elsif tag == 'bella' %}
+      <div class="product-item__badges--left">
+        <img
+          src="https://cdn.shopify.com/s/files/1/1886/5995/files/BELLA2021WINNER_1_e4837d3e-a9df-4391-bd06-259152ac9720.svg?v=1647945296"
+          height="100"
+          width="100"
+          loading="lazy"
+          alt="bella2021 winner"
+        >
+      </div>
+    {% elsif tag == 'aca-winner' %}
+      <div class="product-item__badges--left">
+        <img
+          src="https://cdn.shopify.com/s/files/1/1886/5995/files/Dermascope.png?v=1701844221"
+          height="100"
+          width="100"
+          loading="lazy"
+          alt="dreanscope winner"
+        >
+      </div>
+    {% elsif tag == 'cosmoprof' %}
+      <div class="product-item__badges--left">
+        <img
+          src="https://cdn.shopify.com/s/files/1/1886/5995/files/COSMOPROF.png?v=1701845165"
+          height="100"
+          width="100"
+          loading="lazy"
+          alt="dreanscope winner"
+        >
+      </div>
+    {% endif %}
+    {% if tag == 'dermascope-2024' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/image_92.png?v=1712210462" height="68px" width="68px" loading="lazy" alt="dreamscope 2024"/>
+      </div>
+    {% endif %}
+    
+    {% if tag == 'dermascope-2024-right' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/image_92.png?v=1712210462" height="68px" width="68px" loading="lazy" alt="dermascope-2024-right"/>
+      </div>
+    {% endif %}
+    {% if tag == 'allure-award-win' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Shape_Beauty_Awards_4648da33-4571-4ce2-a1f7-fc5d8af7c3e7.png?v=1712664880" height="68px" width="68px" style="object-fit: contain;" loading="lazy" alt="allure-award-win"/>
+      </div>
+    {% endif %}
+    {% if tag == 'shape-beauty-2022' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Allure_Readers_Sonicsmooth.png?v=1713331212" height="68px" width="68px" loading="lazy" alt="shape-beauty-2022"/>
+      </div>
+    {% endif %}
+    {% if tag == 'belle_beauty_awards_winner_2024' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Belle_Beauty_Awards_Winner_1.png?v=1714742549" alt="shape-beauty-2022" height="68px" width="68px" loading="lazy" />
+      </div>
+    {% endif %}
+    {% if tag == 'allure_award_winner_2024' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Readers-2024-outlines_1.png?v=1719836129" alt="allure-award-2024" height="68px" width="68px" loading="lazy" />
+      </div>
+    {% endif %}
+    {% if tag == 'allure_award_winner_2021' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Readers-2021.png?v=1719835138" alt="allure-award-winner-2021" height="68px" width="68px" loading="lazy" />
+      </div>
+    {% endif %}
+    {% if tag == 'first_beauty_device' %}
+      <div class="product-item__badges--left">
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/2024.08.19_Lumos_beauty-badge_purple_v2.svg?v=1724219199" alt="first_beauty_v2" height="68px" width="68px" loading="lazy" />
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+    <div class="pdp_badge_logo">
+      {% for tag in product.tags %}
+        {% if tag == 'Best-Seller' %}
+          <div class="product-item__badges--left">
+            <div class="product_item__badge">Best Seller</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+

@@ -1,0 +1,97 @@
+{% assign tab_image = product.metafields.accentuate.pdp_result_tab_image %}
+{% assign tab_heading = product.metafields.accentuate.pdp_result_tabheading %}
+{% assign tab_content =  product.metafields.accentuate.pdp_result_tabcontent %}
+<div class="page-width" {{ section.settings.extra_class }}>
+    <div class="pdp_result_main">
+        <div class="pdp_result_container">
+            <div class="pdp_top_text_content">
+                <div class="result_header_subtext">
+                    <h5>{{ product.metafields.accentuate.pdp_result_title_main }}</h5>
+                </div>
+                <div class="result_title_text">
+                    <h2>{{ product.metafields.accentuate.pdp_result_title }}</h2>
+                </div>
+                <div class="result_subcontent_text">
+                    {{ product.metafields.accentuate.pdp_result_description }}
+                </div>
+            </div>
+            <div class="pdp_bottom_text_main">
+                <div class="pdp_bottom_text_content">
+                    <div class="result_images">
+                        {% for k in (0..2) %}
+                            <img loading="lazy" class="result_image_main {% if forloop.index == 3 %} active {% endif %}" src="{{ tab_image[k][0].src }}" alt="tab-img" height="auto" width="auto">
+                        {% endfor %}
+                    </div>
+                    <div class="result_tabing_main">
+                        <div class="result_tabing_header_main">
+                            <ul class="result_tabing_header_content">
+                                {% for k in (0..2) %}
+                                    <li class="result_tabing_header_text {% if forloop.index == 3 %} active {% endif %}" data-tab="tab-{{ forloop.index }}">{{ tab_heading[k] }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="result_tabing_content_main">
+                            {% for k in (0..2) %}
+                                <div id="tab-{{ forloop.index }}" class="result_tabing_content_text {% if forloop.index == 3 %} active {% endif %}">
+                                    {{ tab_content[k] }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.result_tabing_header_text');
+        const images = document.querySelectorAll('.result_image_main');
+        const contents = document.querySelectorAll('.result_tabing_content_text');
+      
+        tabs.forEach(tab => {
+          tab.addEventListener('click', async function() {
+            const targetId = this.dataset.tab;
+            const targetImage = images[Array.from(tabs).indexOf(this)];
+            const targetContent = document.getElementById(targetId);
+      
+            await changeTab(this, targetImage, targetContent);
+          });
+        });
+      
+        async function changeTab(tab, targetImage, targetContent) {
+          // Remove active class from all tabs, images, and contents
+          tabs.forEach(tab => tab.classList.remove('active'));
+          images.forEach(image => image.classList.remove('active'));
+          contents.forEach(content => content.classList.remove('active'));
+      
+          // Add active class to clicked tab, corresponding image, and content
+          tab.classList.add('active');
+          targetImage.classList.add('active');
+          targetContent.classList.add('active');
+        }
+      });
+
+</script>
+
+{% schema %}
+{
+  "name": "PDP Result Tab",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra Class",
+      "id": "extra_class"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "PDP Result Tab"
+    }
+  ]
+}
+{% endschema %}

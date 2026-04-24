@@ -1,0 +1,18 @@
+{% assign icons = product.metafields.accentuate.icon %}
+{%- if icon[H] != blank -%}
+  <ul class="icon-with-text ctm_image_text icon-with-text--horizontal list-unstyled">
+    {% for H in (0..icon.size) %}
+      {% assign icon = product.metafields.accentuate.icon %}
+      {% if icon[H] != blank %}
+        <li class="icon-with-text__item ctm_list1">
+          {% for image in icons[H] %}
+            <img src="{{ image.src }}" alt="img-fuild" loading="lazy" width="500" height="500">
+          {% endfor %}
+          <span class="inline-richtext">
+            {{ product.metafields.accentuate.text[H] }}
+          </span>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+{%- endif -%}

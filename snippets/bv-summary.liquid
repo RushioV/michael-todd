@@ -1,0 +1,7 @@
+<div class="custom rating">
+    <div  data-bv-show="rating_summary" data-bv-product-id="{{product.id}}">
+      {% if product.metafields.bazaarvoice.reviews-aggregate-ratings %}
+        {{ product.metafields.bazaarvoice.reviews-aggregate-ratings }}
+      {% endif %}
+    </div>
+    </div> 

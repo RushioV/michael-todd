@@ -1,0 +1,82 @@
+<div class="footer-contact-note-skincare skincare-footer-template">
+
+  <div class="container">
+    <h3 class="">
+      {{ section.settings.title }}
+    </h3>
+    <p class="">
+      {{ section.settings.note }}
+    </p>
+    <a
+      href="mailto:{{ section.settings.email }}"
+      target="_blank"
+      rel="noreferrer"
+      class=""
+    >
+      {{ section.settings.email -}}
+    </a>
+    <p class="bottom-text">
+      {{ section.settings.bottom_text }}
+    </p>
+  </div>
+</div>
+
+<style>
+    .footer-contact-note-skincare{
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: {{section.settings.background_color}};
+      color: white;
+    }
+    .container{
+      padding: 80px 0;
+    }
+    .container h3{
+      color: white;
+    }
+    .container a{
+  color: white;
+    }
+</style>
+
+{% schema %}
+{
+  "name": "Email Signup Skincare",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Title",
+      "id": "title"
+    },
+    {
+      "type": "text",
+      "label": "Note",
+      "id": "note"
+    },
+    {
+      "type": "text",
+      "label": "Email",
+      "id": "email"
+    },
+    {
+      "type": "text",
+      "label": "Bottom Text",
+      "id": "bottom_text"
+    },
+    {
+      "type": "color",
+      "label": "Background Color",
+      "id": "background_color"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Email Signup Skincare"
+    }
+  ]
+}
+{% endschema %}

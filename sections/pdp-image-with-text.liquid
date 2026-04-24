@@ -1,0 +1,153 @@
+{{ 'pdp-image-with-text.css' | asset_url | stylesheet_tag }}
+
+{% if product.metafields.accentuate.image[0].src != blank
+  or product.metafields.accentuate.image_with_text_content != blank
+%}
+  <div class="image-with-text ctm_image_text_main desktop_view">
+    <div class="page-width">
+      <div class="ctm_image_text_inner">
+        <div class="left-image">
+          {% if product.metafields.accentuate.image[0].src %}
+            <div class="clinic-customer-image">
+              <img
+                src="{{ product.metafields.accentuate.image[0].src }}"
+                alt="img-fuild1"
+                loading="lazy"
+                width="100%"
+                height="100%"
+              >
+            </div>
+          {% endif %}
+        </div>
+        <div class="right-content">
+          <div class="skincare_inner_content">
+            {% if product.metafields.accentuate.image_with_texttitle %}
+              <h2 class="text_dark_blue ">{{ product.metafields.accentuate.image_with_texttitle }}</h2>
+            {% endif %}
+            {% if product.metafields.accentuate.subtitle %}
+              <div class="ctm_right_content_title body_text ctm_general_medium_text">
+                <p>{{ product.metafields.accentuate.subtitle }}</p>
+              </div>
+            {% endif %}
+            {% if product.metafields.accentuate.image_with_text_content %}
+              {{ product.metafields.accentuate.image_with_text_content }}
+            {% endif %}
+            {% if product.metafields.accentuate.risk_free_text %}
+              <span class="ctm_tryfree_content ctm_general_medium_text body_text">
+                {{- product.metafields.accentuate.risk_free_text -}}
+              </span>
+            {% endif %}
+            <div class="skincare_btn_grp">
+              <div class="atc-btn">
+                {% assign selected_product = product.metafields.accentuate.button_link.value %}
+                {% if product.metafields.accentuate.button_title != blank %}
+                <a class="btn_dark_blue" href="{{ selected_product.url }}">
+                  {{- product.metafields.accentuate.button_title -}}
+                </a>
+                {% endif %}
+              </div>
+              {% if product.metafields.accentuate.product_guarantee_text %}
+                <span class="ctm_moneyback ctm_general_content text_blue_charcoal">
+                  {{- product.metafields.accentuate.product_guarantee_text -}}
+                </span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% comment %} for mobile {% endcomment %}
+
+  <div class="image-with-text ctm_image_text_main mobile_view">
+    <div class="page-width">
+      <div class="ctm_image_text_inner">
+        <div class="left-image">
+          {% if product.metafields.accentuate.image_mobile[0].src %}
+            <div class="clinic-customer-image">
+             <img
+                src="{{ product.metafields.accentuate.image_mobile[0].src }}"
+                alt="img-fuild2"
+                loading="lazy"
+                width="100%"
+                height="100%"
+              >
+            </div>
+          {% endif %}
+        </div>
+        <div class="right-content">
+          {% if product.metafields.accentuate.image_with_texttitle_mobile %}
+            <h2 class="text_dark_blue ">{{ product.metafields.accentuate.image_with_texttitle_mobile }}</h2>
+          {% endif %}
+          {% if product.metafields.accentuate.subtitle_mobile %}
+            <div class="ctm_right_content_title body_text ctm_general_medium_text">
+              <p>{{ product.metafields.accentuate.subtitle_mobile }}</p>
+            </div>
+          {% endif %}
+          {% if product.metafields.accentuate.image_with_text_content_mobile %}
+            {{ product.metafields.accentuate.image_with_text_content_mobile }}
+          {% endif %}
+          {% if product.metafields.accentuate.risk_free_text_mobile %}
+            <span class="ctm_tryfree_content ctm_general_medium_text body_text">
+              {{- product.metafields.accentuate.risk_free_text_mobile -}}
+            </span>
+          {% endif %}
+          <div class="atc-btn" id="cartButton">
+            {% assign selected_product = product.metafields.accentuate.button_link.value %}
+            {% if product.metafields.accentuate.button_title_mobile != blank %}
+            <a class="btn_dark_blue" href="{{ selected_product.url }}">
+              {{- product.metafields.accentuate.button_title_mobile -}}
+            </a>
+            {% endif %}
+          </div>
+          {% if product.metafields.accentuate.product_guarantee_text_mobile %}
+            <span class="ctm_moneyback ctm_general_content text_blue_charcoal">
+              {{- product.metafields.accentuate.product_guarantee_text_mobile -}}
+            </span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "PDP Image With Text",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "PDP Image With Text"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var mobileElement = document.querySelector('.mobile_view');
+    var desktopElement = document.querySelector('.desktop_view');
+    var body = document.body;
+
+    function updateDisplay() {
+      if (body.classList.contains('sonic-new-v2')) {
+        mobileElement.style.display = 'none';
+        desktopElement.style.display = 'none';
+      } else {
+        if (window.innerWidth <= 768 && body.classList.contains('skin-care')) {
+          mobileElement.style.display = 'block';
+          desktopElement.style.display = 'none';
+        } else {
+          mobileElement.style.display = 'none';
+          desktopElement.style.display = 'block';
+        }
+      }
+    }
+
+    updateDisplay();
+    window.addEventListener('resize', updateDisplay);
+  });
+</script>

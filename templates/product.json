@@ -1,0 +1,425 @@
+{
+  "sections": {
+    "anniversary_banner_pdp_hwgKnH": {
+      "type": "anniversary_banner-pdp",
+      "disabled": true,
+      "settings": {
+        "desktop_image": "shopify:\/\/shop_images\/DESKTOP_-_DISNEY_GIVEAWAY_b9c9e13b-e4f0-4e07-a237-5f6e2f27e67c.png",
+        "mobile_image": "shopify:\/\/shop_images\/MOBILE_-_DISNEY_GIVEAWAY_c28228bc-b321-42c2-8481-f47d2a306a92.png",
+        "banner_url_link-v2": "shopify:\/\/collections"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "3942dc92-9f75-4f2e-99ce-b89b7f8f9a2d": {
+          "type": "pdp-review",
+          "settings": {
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+          }
+        },
+        "40512c07-9084-4e09-9287-1540e7dff8b2": {
+          "type": "sub-title",
+          "settings": {
+          }
+        },
+        "b05da412-7cd0-4a09-9682-bd9be388be34": {
+          "type": "customer-review",
+          "settings": {
+          }
+        },
+        "bf333aa6-e582-4290-9f70-a69aee72c6e8": {
+          "type": "pdp-icon-text",
+          "disabled": true,
+          "settings": {
+          }
+        },
+        "f3c0074e-b5c6-4d79-b8f8-c54166ff051f": {
+          "type": "icon-with-text",
+          "disabled": true,
+          "settings": {
+            "extra_class": "ctm_image_text",
+            "layout": "horizontal",
+            "icon_1": "none",
+            "image_1": "shopify:\/\/shop_images\/wrinkles_3.svg",
+            "heading_1": "Firms &amp; Tightens",
+            "icon_2": "none",
+            "image_2": "shopify:\/\/shop_images\/hydrat.svg",
+            "heading_2": "Hydrates &amp; Nourishes",
+            "icon_3": "none",
+            "image_3": "shopify:\/\/shop_images\/exfoliation_3.svg",
+            "heading_3": "Rejuvenate &amp; Repairs",
+            "image_4": "shopify:\/\/shop_images\/wrinkles_3.svg",
+            "heading_4": "Firms &amp; Tightens",
+            "image_5": "shopify:\/\/shop_images\/hydrat.svg",
+            "heading_5": "Hydrates &amp; Nourishes"
+          }
+        },
+        "d58c5dc6-12c5-454e-a36d-8999fc942e4b": {
+          "type": "description",
+          "settings": {
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "ae63045d-3ee8-4aba-9849-b85c1ae74142": {
+          "type": "icon-with-text",
+          "disabled": true,
+          "settings": {
+            "extra_class": "ctm_warranty",
+            "layout": "horizontal",
+            "icon_1": "none",
+            "image_1": "shopify:\/\/shop_images\/30_Day_Money_Back_Guarantee.svg",
+            "heading_1": "30-Day Money-Back <br> Guarantee",
+            "icon_2": "none",
+            "image_2": "shopify:\/\/shop_images\/Warranty.svg",
+            "heading_2": "3 Year Warranty",
+            "icon_3": "none",
+            "image_3": "shopify:\/\/shop_images\/shipping-truck-svgrepo-com_1.svg",
+            "heading_3": "Free Shipping",
+            "heading_4": "",
+            "heading_5": ""
+          }
+        },
+        "6db1bdc8-4046-4b58-8951-ee20f592b792": {
+          "type": "icon-text-shipping",
+          "settings": {
+            "image_1": "shopify:\/\/shop_images\/30_Day_Money_Back_Guarantee.svg",
+            "text_1": "30-Day Money-Back <br> Guarantee",
+            "image_2": "shopify:\/\/shop_images\/Warranty.svg",
+            "text_2": "3 Year Warranty",
+            "image_3": "shopify:\/\/shop_images\/shipping-truck-svgrepo-com_1.svg",
+            "text_3": "Free Shipping over $50",
+            "text_4": ""
+          }
+        },
+        "a3066cc3-f72d-4b4d-a68d-fd9019d6f414": {
+          "type": "payment-icon",
+          "settings": {
+          }
+        },
+        "315f4a76-3dbd-4844-b2fa-b1eda0885fd0": {
+          "type": "pdp-accordion",
+          "settings": {
+            "extra_class": ""
+          }
+        },
+        "5252f39b-8a25-4133-b0e1-2829cc16af0a": {
+          "type": "pdp-bundle",
+          "settings": {
+          }
+        },
+        "new_pdp_bundle_cYBdCH": {
+          "type": "new-pdp-bundle",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "3942dc92-9f75-4f2e-99ce-b89b7f8f9a2d",
+        "title",
+        "40512c07-9084-4e09-9287-1540e7dff8b2",
+        "b05da412-7cd0-4a09-9682-bd9be388be34",
+        "bf333aa6-e582-4290-9f70-a69aee72c6e8",
+        "f3c0074e-b5c6-4d79-b8f8-c54166ff051f",
+        "d58c5dc6-12c5-454e-a36d-8999fc942e4b",
+        "variant_picker",
+        "price",
+        "quantity_selector",
+        "buy_buttons",
+        "ae63045d-3ee8-4aba-9849-b85c1ae74142",
+        "6db1bdc8-4046-4b58-8951-ee20f592b792",
+        "a3066cc3-f72d-4b4d-a68d-fd9019d6f414",
+        "315f4a76-3dbd-4844-b2fa-b1eda0885fd0",
+        "5252f39b-8a25-4133-b0e1-2829cc16af0a",
+        "new_pdp_bundle_cYBdCH"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "media_size": "large",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "1715713463b8ff7d7d": {
+      "type": "apps",
+      "blocks": {
+        "trynow_try_before_you_buy_trynow_cta_button_KrnyaW": {
+          "type": "shopify:\/\/apps\/trynow-try-before-you-buy\/blocks\/trynow-cta-button\/4c8ee11a-0e2d-4d12-800e-b312601aebc7",
+          "settings": {
+            "button_title": "Try Before You Buy",
+            "cta_button_custom_css": "",
+            "button_classes": "",
+            "button_margin": "0px 0px 5px 0px",
+            "description": "Try up to [cart_limit_suggested_cart_size] items at home for [trial_period] days",
+            "description_font_size": 12,
+            "view_collection_text": "View TryNow collection",
+            "collection": "",
+            "form_selector": ".form",
+            "gated_toggle_font_size": 12,
+            "gated_toggle_size": 0.7,
+            "logo_color": "black",
+            "logo_vertical_alignment": 1,
+            "logo_horizontal_alignment": 0,
+            "logo_width": 40,
+            "autoposition": true
+          }
+        }
+      },
+      "block_order": [
+        "trynow_try_before_you_buy_trynow_cta_button_KrnyaW"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "featured_brand_WQEK8J": {
+      "type": "featured-brand",
+      "blocks": {
+        "content_ijMHhw": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/byrdie-logo-vector_3_a745d8ea-be31-4825-9f0e-bfa8f8847d8a.png",
+            "brand_name": ""
+          }
+        },
+        "content_kqFiCt": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Allure_logo_2_6993a5dd-c559-423d-b488-1410720c041a.png",
+            "brand_name": ""
+          }
+        },
+        "content_phGmnC": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Vogue_logo_3_png.png",
+            "brand_name": ""
+          }
+        },
+        "content_VY3V3g": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/byrdie-logo-vector_3_a745d8ea-be31-4825-9f0e-bfa8f8847d8a.png",
+            "brand_name": ""
+          }
+        },
+        "content_Xphe9r": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Allure_logo_2_6993a5dd-c559-423d-b488-1410720c041a.png",
+            "brand_name": ""
+          }
+        },
+        "content_fA9Q86": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Vogue_logo_3_png.png",
+            "brand_name": ""
+          }
+        },
+        "content_ETTaBn": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/byrdie-logo-vector_3_a745d8ea-be31-4825-9f0e-bfa8f8847d8a.png",
+            "brand_name": ""
+          }
+        },
+        "content_m7w3zM": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Allure_logo_2_6993a5dd-c559-423d-b488-1410720c041a.png",
+            "brand_name": ""
+          }
+        },
+        "content_tJAPQW": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Vogue_logo_3_png.png",
+            "brand_name": ""
+          }
+        },
+        "content_Vh77YX": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/byrdie-logo-vector_3_a745d8ea-be31-4825-9f0e-bfa8f8847d8a.png",
+            "brand_name": ""
+          }
+        },
+        "content_gKK34t": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Allure_logo_2_6993a5dd-c559-423d-b488-1410720c041a.png",
+            "brand_name": ""
+          }
+        },
+        "content_ThtQqf": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Vogue_logo_3_png.png",
+            "brand_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_ijMHhw",
+        "content_kqFiCt",
+        "content_phGmnC",
+        "content_VY3V3g",
+        "content_Xphe9r",
+        "content_fA9Q86",
+        "content_ETTaBn",
+        "content_m7w3zM",
+        "content_tJAPQW",
+        "content_Vh77YX",
+        "content_gKK34t",
+        "content_ThtQqf"
+      ],
+      "settings": {
+        "extra-class": "",
+        "bg_color": "#ffffff",
+        "stars": "shopify:\/\/shop_images\/STAR.svg",
+        "number": "1,000,000+",
+        "customer_text": "happy customers"
+      }
+    },
+    "7a93d9dc-a12d-48aa-b982-30a458232cc4": {
+      "type": "pdp-before-after",
+      "settings": {
+      }
+    },
+    "pdp_before_after_new_AakQLA": {
+      "type": "pdp-before-after-new",
+      "disabled": true,
+      "settings": {
+        "extra_class": ""
+      }
+    },
+    "icon_with_txt_center_img_Ky38kq": {
+      "type": "icon-with-txt-center-img",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "34711eef-e134-40b7-8e7d-539d8e906223": {
+      "type": "pdp-zig-zag",
+      "settings": {
+        "extra_class": ""
+      }
+    },
+    "46413a3d-d27f-42bf-a8d8-28d787b13d9c": {
+      "type": "pdp-ctm-competition-table",
+      "settings": {
+        "extra_class": ""
+      }
+    },
+    "31e96c89-d301-456e-b81b-ff851602910f": {
+      "type": "pdp-clear-result",
+      "disabled": true,
+      "settings": {
+        "extra_class": "",
+        "swipe_on_mobile": false
+      }
+    },
+    "9cc58134-a03a-4102-92cd-d4e2b0e66a46": {
+      "type": "pdp-customer-manual-review",
+      "settings": {
+        "extra_class": ""
+      }
+    },
+    "a4646c27-c4de-4839-8cb1-cf9b770966a2": {
+      "type": "pdp-faq",
+      "settings": {
+        "extra_class": ""
+      }
+    },
+    "c191e019-a343-4742-a4ec-968921177aa4": {
+      "type": "product-review",
+      "settings": {
+        "extra_class": ""
+      }
+    },
+    "35724e4e-d270-4f08-a552-528c0e10a33d": {
+      "type": "pdp-image-with-text",
+      "settings": {
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "People Also Love:",
+        "content_heading": "Shop a selection of our most loved products, chosen by our community.",
+        "heading_size": "h2",
+        "products_to_show": 5,
+        "columns_desktop": 5,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "595cddee-53eb-425c-bbee-ef33766fcce6": {
+      "type": "pdp-sticky-atc",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "anniversary_banner_pdp_hwgKnH",
+    "main",
+    "1715713463b8ff7d7d",
+    "featured_brand_WQEK8J",
+    "7a93d9dc-a12d-48aa-b982-30a458232cc4",
+    "pdp_before_after_new_AakQLA",
+    "icon_with_txt_center_img_Ky38kq",
+    "34711eef-e134-40b7-8e7d-539d8e906223",
+    "46413a3d-d27f-42bf-a8d8-28d787b13d9c",
+    "31e96c89-d301-456e-b81b-ff851602910f",
+    "9cc58134-a03a-4102-92cd-d4e2b0e66a46",
+    "a4646c27-c4de-4839-8cb1-cf9b770966a2",
+    "c191e019-a343-4742-a4ec-968921177aa4",
+    "35724e4e-d270-4f08-a552-528c0e10a33d",
+    "related-products",
+    "595cddee-53eb-425c-bbee-ef33766fcce6"
+  ]
+}

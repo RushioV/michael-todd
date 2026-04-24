@@ -1,0 +1,329 @@
+{%- liquid
+  if section.settings.hide_variants and variant_images.size == product.media.size
+    assign single_media_visible = true
+  endif
+
+  assign media_count = product.media.size
+  if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
+    assign media_count = media_count | minus: variant_images.size | plus: 1
+  endif
+
+  if media_count == 1 or single_media_visible
+    assign single_media_visible_mobile = true
+  endif
+
+  if media_count == 0 or single_media_visible_mobile or section.settings.mobile_thumbnails == 'show' or section.settings.mobile_thumbnails == 'columns' and media_count < 3
+    assign hide_mobile_slider = true
+  endif
+
+  if section.settings.media_size == 'large'
+    assign media_width = 0.65
+  elsif section.settings.media_size == 'medium'
+    assign media_width = 0.55
+  elsif section.settings.media_size == 'small'
+    assign media_width = 0.45
+  endif
+
+  assign id_append = ''
+  if is_duplicate
+    assign id_append = '-duplicate'
+  endif
+-%}
+
+<div class="pdp_main">
+  {%- for media in product.media -%}
+    {% comment %} {%- unless media.media_type == 'video' or media.media_type == 'external_video' -%} {% endcomment %}
+      <div
+        class="slide slide-images {% for variant in product.variants %}{% if media.alt contains variant.title  %}{{ variant.title | handle }}{% endif %}{% endfor %}"
+        thumbnail-color="{{ media.alt }}"
+        data-image-src="{{ media.preview_image | img_url: 'master' }}"
+      >
+        {%- liquid
+          assign media_position = media_position | default: 0 | plus: 1
+          assign lazy_load = false
+          if media_position > 1
+            assign lazy_load = true
+          endif
+        -%}
+        {% render 'product-thumbnail',
+          media: media,
+          media_count: media_count,
+          position: media_position,
+          desktop_layout: section.settings.gallery_layout,
+          mobile_layout: section.settings.mobile_thumbnails,
+          loop: section.settings.enable_video_looping,
+          modal_id: section.id,
+          xr_button: true,
+          media_width: media_width,
+          media_fit: section.settings.media_fit,
+          constrain_to_viewport: section.settings.constrain_to_viewport,
+          lazy_load: lazy_load,
+          product_main: true
+        %}
+      </div>
+    {% comment %} {%- endunless -%} {% endcomment %}
+  {%- endfor -%}
+</div>
+
+<div class="pdp_thumb">
+  {%- for media in product.media -%}
+    {% comment %} {%- unless media.media_type == 'video' or media.media_type == 'external_video' -%} {% endcomment %}
+      <div
+        class="slide {% for variant in product.variants %}{% if media.alt contains variant.title  %}{{ variant.title | handle }}{% endif %}{% endfor %}"
+        thumbnail-color="{{ media.alt }}"
+      >
+        {%- liquid
+          assign media_position = media_position | default: 0 | plus: 1
+          assign lazy_load = false
+          if media_position > 1
+            assign lazy_load = true
+          endif
+        -%}
+        {% render 'product-thumbnail',
+          media: media,
+          media_count: media_count,
+          position: media_position,
+          desktop_layout: section.settings.gallery_layout,
+          mobile_layout: section.settings.mobile_thumbnails,
+          loop: false,
+          modal_id: section.id,
+          xr_button: true,
+          media_width: media_width,
+          media_fit: section.settings.media_fit,
+          constrain_to_viewport: section.settings.constrain_to_viewport,
+          lazy_load: lazy_load,
+          video_thumbnail: true
+        %}
+      </div>
+    {% comment %} {%- endunless -%} {% endcomment %}
+  {%- endfor -%}
+</div>
+
+<script>
+  $(document).ready(function () {
+    function pausePdpMainVideos() {
+      $('.pdp_main .product__column-sticky video').each(function() {
+        this.pause();
+      });
+    }
+    $('.pdp_main').on('init', function () {
+      $(this).css('visibility', 'visible');
+    }).on('afterChange', function(e, slick, currentSlide) {
+      // Automatically play selected video slide
+      pausePdpMainVideos();
+      const $currentSlide = $(slick.$slides[currentSlide]);
+      const slideHasVideo = $currentSlide.find('.media-type-video').length > 0;
+
+      if(slideHasVideo) {
+        // Unloaded video
+        const deferredMedia = $currentSlide.find('.deferred-media')[0];
+        // Loaded video
+        const video = $currentSlide.find('video')[0];
+        if (video) {
+          video.play();
+        } else if (deferredMedia) {
+          deferredMedia.loadContent(false);
+        }
+      }
+    });
+    $('.pdp_main').slick({
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      arrows: false,
+      dots: false,
+      asNavFor: '.pdp_thumb',
+      rows: 0,
+      draggable:true,
+      infinite: true,
+      responsive: [
+        {
+          breakpoint: 749,
+          settings: {
+            dots: true,
+            infinite: false,
+            slidesToShow: 1,
+          },
+        },
+      ],
+    });
+
+    $('.pdp_thumb').slick({
+      slidesToShow: 6,
+      slidesToScroll: 1,
+      arrows: true, // Set arrows to true to display navigation buttons
+      prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+      nextArrow: '<button type="button" class="slick-next">Next</button>',
+      dots: false,
+      asNavFor: '.pdp_main',
+      easing: 'easeInOutCubic',
+      focusOnSelect: true,
+      rows: 0,
+      draggable:true,
+      infinite: true,
+      vertical:true,
+      focusOnSelect: true,
+      verticalSwiping:true, 
+      responsive: [
+        {
+          breakpoint: 1367,
+          settings: {
+            slidesToShow: 5,
+            slidesToScroll: 1,
+          },
+        },
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 5,
+            slidesToScroll: 1,
+          },
+        },
+        {
+          breakpoint: 750,
+          settings: {
+            arrows: false,
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: true,
+          },
+        },
+        {
+          breakpoint: 576,
+          settings: {
+            slidesToShow: 3,
+            arrows: false,
+            slidesToScroll: 1,
+            centerMode: false,
+          },
+        },
+        {
+          breakpoint: 481,
+          settings: {
+            arrows: false,
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            centerMode: false,
+          },
+        },
+        {
+          breakpoint: 376,
+          settings: {
+            arrows: false,
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            centerMode: false,
+          },
+        },
+        {
+          breakpoint: 321,
+          settings: {
+            arrows: false,
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            centerMode: false,
+          },
+        },
+        {
+          breakpoint: 0,
+          settings: {
+            arrows: false,
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            centerMode: true,
+          },
+        },
+      ],
+    });
+
+    // swatch active code
+    function filterMedia() {
+      var radioButtons = document.querySelectorAll('input[type="radio"][data-name="shade-swatches"]');
+      var checkedRadio = document.querySelector('input[type="radio"][data-name="shade-swatches"]:checked');
+
+      var checkradio = checkedRadio ? checkedRadio.getAttribute('data-swatch') : undefined;
+      var checkhandle = checkedRadio ? checkedRadio.getAttribute('data-value-handle') : undefined;
+      var getimage = checkedRadio ? checkedRadio.getAttribute('data-img') : undefined;
+      //console.log("getimage", getimage);
+
+      if (typeof checkradio === 'undefined') {
+        // Handle the case when no radio button is checked, if needed
+      } else {
+        radioButtons.forEach(function (radio) {
+          radio.classList.remove('active');
+        });
+
+        checkedRadio.classList.add('active');
+
+        var switchTitle = document.querySelector('.switch_title span.swtchtext');
+        if (switchTitle) {
+          switchTitle.textContent = checkradio;
+        }
+
+        $('.pdp_main').slick('slickUnfilter');
+        $('.pdp_main')
+          .slick('slickFilter', '.' + checkhandle)
+          .slick('refresh');
+        $('.pdp_thumb').slick('slickUnfilter');
+        $('.pdp_thumb')
+          .slick('slickFilter', '.' + checkhandle)
+          .slick('refresh');
+        $('.pdp_main .slick-track .slide-images').each(function (i) {
+          if ($(this).data('image-src') == getimage)
+            return $('.pdp_main').slick('slickGoTo', $(this).data('slick-index')), !1;
+          console.log('slider PDP');
+        });
+      }
+    }
+
+    filterMedia();
+
+    // Bind click event to switch button
+    var switchButton = document.querySelector('.switch_button');
+    if (switchButton) {
+      switchButton.addEventListener('click', function () {
+        // Trigger the change event for the checked radio button
+        var checkedRadio = document.querySelector('input[type="radio"][data-name="shade-swatches"]:checked');
+        if (checkedRadio) {
+          checkedRadio.dispatchEvent(new Event('change'));
+        }
+        else {
+          $('.pdp_main').not('.slick-initialized').slick();
+          $('.pdp_thumb').not('.slick-initialized').slick();
+        }
+      });
+    }
+
+    // Bind change event to radio buttons
+    var shadeSwatchesRadios = document.querySelectorAll('input[type="radio"][data-name="shade-swatches"]');
+    shadeSwatchesRadios.forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        filterMedia();
+      });
+    });
+    
+    function isElementInViewport(el) {
+      const rect = el.getBoundingClientRect();
+      return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+      );
+    }
+    
+    function autoPlayOtherVideos() {
+      const $otherVideos = $('video').not('.pdp_main video');
+      $otherVideos.each(function() {
+        const video = this;
+        if (isElementInViewport(video)) {
+          video.play();
+        }
+      });
+    }
+    
+    // Event listener for scrolling to auto-play other videos
+    $(window).on('scroll', autoPlayOtherVideos);
+    
+    
+  });
+</script>

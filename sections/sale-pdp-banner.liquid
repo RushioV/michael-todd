@@ -1,0 +1,104 @@
+{% assign isProductInSale = true %}
+
+{% if settings.isSaleIsRunning %}
+  {%- capture collectionsToExclude -%}
+    {% for card_collection in settings.collectionsToExcludeFromSale %}
+      {{ card_collection.handle }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  {%- endcapture -%}
+
+  {% for card_collection in product.collections %}
+    {% if collectionsToExclude contains card_collection.handle %}
+      {% assign isProductInSale = false %}
+    {% endif %}    
+  {% endfor %}
+{% endif %}
+
+{% if isProductInSale %}
+  <style>
+    .giftset-pdp-banner .offer-image--mobile a img, .offer-image--desktop a img {
+      object-fit: cover;
+      width: 100%;     
+      height: auto;
+    }
+    .offer-image--desktop img {
+        width: 100%;
+        object-fit: cover;
+        height: 100%;
+    }
+     .offer-image--mobile {
+      display: none;
+    }
+    .offer-image--mobile img {
+      height: auto;
+      width: 100%;
+    }
+    .giftset-pdp-banner .product__media-featured img.black-friday-badge-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 120px;
+        width: 120px;
+        object-fit: contain;
+    } 
+    @media (max-width: 767px) {
+      .offer-image--mobile {
+        display: block;
+      }
+      .offer-image--desktop {
+        display: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .giftset-pdp-banner .product__media-featured img.black-friday-badge-image {
+          position: absolute;
+          top: 20px;
+          left: 20px; 
+          height: 110px;
+          width: 110px;
+          object-fit: contain;
+      } 
+    }
+  </style>
+  {% if product.tags contains 'BFSale' or product.tags contains '30-off-sale' or product.tags contains '20-off-sale' or product.tags contains '50-off-sale' or product.tags contains '25-off-sale' %}
+    <div class="offer-image--mobile {{ section.settings.extra_class }}">
+      {% if settings.saleBannerLink != blank %}
+        <a href="{{ link.url }}">
+      {% endif %}
+      {% if settings.salePdpMobileBanner != blank %} <img src="{{ settings.salePdpMobileBanner | img_url: 'master' }}" height="150" width="768" loading="eager" />{% endif %}
+      {% if settings.saleBannerLink != blank %}
+        </a>
+      {% endif %}
+    </div>
+    
+    <div class="offer-image--desktop {{ section.settings.extra_class }}">
+      {% if settings.saleBannerLink != blank %}
+        <a href="{{ link.url }}">
+      {% endif %}
+        {% if settings.salePdpDesktopBanner != blank %}<img src="{{ settings.salePdpDesktopBanner | img_url: 'master' }}" height="300" width="2400" loading="eager" />{% endif %}
+      {% if settings.saleBannerLink != blank %}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %} 
+{% endif %}
+
+{% schema %}
+{
+  "name": "sale pdp banner",
+  "tag": "section",
+  "settings": [
+    {
+        "type": "text",
+        "id": "extra_class",
+        "label": "add extra class"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "sale pdp banner"
+    }
+  ]
+}
+{% endschema %}

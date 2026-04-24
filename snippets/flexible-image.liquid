@@ -1,0 +1,28 @@
+{% assign accentuate_image = accentuate_image | default: false %}
+
+{% unless accentuate_image %}
+
+  {%- assign img_url = image | img_url: 'master' -%}
+
+  <div class="flexible-image" style="--ar: {{ 1 | divided_by: image.aspect_ratio | times: 100 }}%">
+    <img class="flexible-image__img lazyload {% if preload %}lazypreload{% endif %}"
+      src="{{ image | img_url: 'master' }}"
+      data-src="{{ img_url }}"
+      alt="{{ image.alt | escape }}"
+      width="auto"
+      height="auto"
+    >
+  </div>
+
+{% else %}
+
+  <div class="flexible-image" style="--ar: {{ 1 | divided_by: image.aspect_ratio | times: 100 }}%">
+    <img class="flexible-image__img lazyload"
+      data-src="{{ image.src }}"
+      alt="{{ image.alt | escape }}"
+      width="auto"
+      height="auto"
+    >
+  </div>
+
+{% endunless %}

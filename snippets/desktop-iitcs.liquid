@@ -1,0 +1,87 @@
+{% assign ctm_heading_left = product.metafields.accentuate.icon_with_text_head_left_iitcs %}
+{% assign ctm_description_left = product.metafields.accentuate.icon_with_text_description_left_iitcs %}
+{% assign ctm_image_left = product.metafields.accentuate.icon_with_text_img_left_iitcs %}
+
+{% assign ctm_heading_right = product.metafields.accentuate.icon_with_text_head_right_iitcs %}
+{% assign ctm_description_right = product.metafields.accentuate.icon_with_text_description_right_iitcs %}
+{% assign ctm_image_right = product.metafields.accentuate.icon_with_text_img_right_iitcs %}
+
+<div class="desktop_main_intro">
+  <div class="grid_layer_inner">
+    <div class="grid_layer_left">
+      {% for k in (0..2) %}
+        {% if ctm_heading_left[k] != blank %}
+          <div class="grid_layer_box grid_box{{ forloop.index }}">
+            <div class="grid_content_left">
+              <h4>{{ ctm_heading_left[k] }}</h4>
+              {{ ctm_description_left[k] }}
+            </div>
+            {% if ctm_image_left[k] != blank %}
+              <div class="grid_img_right">
+                <img
+                  src="{{ ctm_image_left[k][0].src }}"
+                  alt="mtb-icon{{ forloop.index }}"
+                  loading="lazy"
+                  width="636"
+                  height="365"
+                >
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="grid_layer_middel">
+      {% if product.metafields.accentuate.center_image_iitcs != blank %}
+        <img
+          src="{{ product.metafields.accentuate.center_image_iitcs[0].src }}"
+          alt="mtb-main-image"
+          loading="lazy"
+          width="636"
+          height="365"
+        >
+      {% endif %}
+    </div>
+    <div class="grid_layer_right">
+      {% for k in (0..2) %}
+        {% if ctm_heading_right[k] != blank %}
+          <div class="grid_layer_box grid_box{{ forloop.index }}">
+            <div class="grid_content_left">
+              <h4>{{ ctm_heading_right[k] }}</h4>
+              {{ ctm_description_right[k] }}
+            </div>
+            <div class="grid_img_right">
+              <img
+                src="{{ ctm_image_right[k][0].src }}"
+                alt="mtb-icon{{ forloop.index }}"
+                loading="lazy"
+                width="636"
+                height="365"
+              >
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+      {% if template.suffix == 'skin-care' %}
+        <div class="bottom_review_desktop">
+          {% if product.metafields.accentuate.image_customer_review_iitcs != blank %}
+            <div class="review_img">
+              <img
+                src="{{ product.metafields.accentuate.image_customer_review_iitcs }}"
+                alt="review_image_02"
+                loading="lazy"
+                width="636"
+                height="365"
+              >
+            </div>
+          {% endif %}
+          {% if product.metafields.accentuate.description_customer_review_iitcs != blank %}
+            <div class="right_review_content">
+              {{ product.metafields.accentuate.description_customer_review_iitcs }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="skin-quizapp">
+    <div class="skin-quizcontent">
+        {% if section.settings.heading_title != blank %}
+            <h2>{{ section.settings.heading_title }}</h2>
+        {% endif %}
+        <div class="octane-ai-quiz " data-quiz-id="eD8k4p6JP3OjPlbj" data-embed-type="fullpage" data-mobile-height="match_browser" data-desktop-height="match_browser"></div>
+        <script src="https://app.octaneai.com/9o4sfntv01rhf6c9/quiz.js" async defer></script>       
+    </div>
+</div>
+{% schema %}
+{
+  "name": "Skin Quiz",
+  "tag": "section",
+  "class": "skin-quiz",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Title",
+      "id": "heading_title"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Skin Quiz"
+    }
+  ]
+}
+{% endschema %}

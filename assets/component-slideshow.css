@@ -1,0 +1,404 @@
+slideshow-component {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (max-width: 989px) {
+  .no-js slideshow-component .slider {
+    padding-bottom: 3rem;
+  }
+}
+
+slideshow-component .slideshow.banner {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  margin: 0;
+  gap: 0;
+}
+
+.slideshow__slide {
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  visibility: visible;
+}
+
+@media screen and (max-width: 749px) {
+  .slideshow--placeholder.banner--mobile-bottom.banner--adapt_image .slideshow__media,
+  .slideshow--placeholder.banner--adapt_image:not(.banner--mobile-bottom) {
+    height: 28rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .slideshow--placeholder.banner--adapt_image {
+    height: 56rem;
+  }
+}
+
+.slideshow__text.banner__box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 54.5rem;
+}
+
+.slideshow__text > * {
+  max-width: 100%;
+}
+
+@media screen and (max-width: 749px) {
+  slideshow-component.page-width .slideshow__text {
+    border-right: var(--text-boxes-border-width) solid rgba(var(--color-foreground), var(--text-boxes-border-opacity));
+    border-left: var(--text-boxes-border-width) solid rgba(var(--color-foreground), var(--text-boxes-border-opacity));
+  }
+
+  .banner--mobile-bottom .slideshow__text.banner__box {
+    max-width: 100%;
+  }
+
+  .banner--mobile-bottom .slideshow__text-wrapper {
+    flex-grow: 1;
+  }
+
+  .banner--mobile-bottom .slideshow__text.banner__box {
+    height: 100%;
+  }
+
+  .banner--mobile-bottom .slideshow__text .button {
+    flex-grow: 0;
+  }
+
+  .slideshow__text.slideshow__text-mobile--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .slideshow__text.slideshow__text-mobile--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .slideshow__text.slideshow__text--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .slideshow__text.slideshow__text--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.slideshow:not(.banner--mobile-bottom) .slideshow__text-wrapper {
+  height: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .slideshow__text-wrapper.banner__content {
+    height: 100%;
+    padding: 5rem;
+  }
+}
+
+.slideshow__controls {
+  border: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.slideshow__controls--top {
+  order: 2;
+  z-index: 1;
+}
+
+@media screen and (max-width: 749px) {
+  .slideshow__controls--border-radius-mobile {
+    border-bottom-right-radius: var(--text-boxes-radius);
+    border-bottom-left-radius: var(--text-boxes-radius);
+  }
+}
+
+.spaced-section--full-width:last-child slideshow-component:not(.page-width) .slideshow__controls {
+  border-bottom: none;
+}
+
+@media screen and (min-width: 750px) {
+  .slideshow__controls {
+    position: relative;
+  }
+}
+
+slideshow-component:not(.page-width) .slider-buttons {
+  border-right: 0;
+  border-left: 0;
+}
+
+.slideshow__control-wrapper {
+  display: flex;
+}
+
+.slideshow__autoplay {
+  position: absolute;
+  right: 0;
+  border-left: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media screen and (max-width: 749px) {
+  slideshow-component.page-width .slideshow__autoplay {
+    right: 1.5rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .slideshow__autoplay.slider-button {
+    position: inherit;
+    margin-left: 0.6rem;
+    padding: 0 0 0 0.6rem;
+    border-left: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  }
+}
+
+.slideshow__autoplay .icon.icon-play,
+.slideshow__autoplay .icon.icon-pause {
+  display: block;
+  position: absolute;
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 150ms ease, opacity 150ms ease;
+  width: 0.8rem;
+  height: 1.2rem;
+}
+
+.slideshow__autoplay .icon.icon-play {
+  height: 1rem;
+}
+
+.slideshow__autoplay path {
+  fill: rgba(var(--color-foreground), 0.75);
+}
+
+.slideshow__autoplay:hover path {
+  fill: rgb(var(--color-foreground));
+}
+
+@media screen and (forced-colors: active) {
+  .slideshow__autoplay path,
+  .slideshow__autoplay:hover path {
+    fill: CanvasText;
+  }
+}
+
+.slideshow__autoplay:hover svg {
+  transform: scale(1.1);
+}
+
+.slideshow__autoplay--paused .icon-pause,
+.slideshow__autoplay:not(.slideshow__autoplay--paused) .icon-play {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+
+/* custom slider style start */
+
+.ctm_homebanner .ctm_banner__content  {
+  width: 100%;
+}
+.ctm_mobile_image {
+  display: none;
+}
+
+@media (min-width:1366px) {
+  .ctm_banner_inner {
+   padding-left: 80px !important;
+   padding-right: 0px !important;
+   column-gap: 75px !important; 
+  }
+}
+@media (min-width:1024px) {
+  .ctm_banner_inner {
+   padding-left:50px;
+   padding-right:0px;
+   column-gap:50px;
+  } 
+}
+@media (max-width:1023px) {
+  .ctm_banner_inner {
+    gap: 25px;
+    padding:0px;
+    flex-direction: column-reverse;
+  }
+}
+.ctm_homebanner .slideshow__slide {
+  flex-direction: row;
+}
+.ctm_banner_inner {
+  display: flex;
+  /* align-items: center; */
+  width: 100%;
+  height: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+.ctm_banner_inner .ctm_banner_image {
+  width: 60%;
+}
+.ctm_banner_image, .ctm_desktop_image {
+  width: 100%;
+}
+.ctm_banner_image .image-with-text__image_v2 {
+  height: 100%;
+}
+.cmt_img_content_block {
+  max-width: 540px;
+  margin: 0 auto;
+}
+.ctm_desktop_image, .ctm_mobile_image {
+  height: 100%;
+  position: relative;
+  padding-top: 63.25%;
+}
+.ctm_desktop_image img, .ctm_mobile_image img {
+  position: absolute;
+  top: 0px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ctm_banner_inner .banner__box {
+  padding: 4rem 0px;
+  text-align: left;
+  align-items: flex-start;
+  height: 100%;
+  flex-grow: 1;
+  width: 40%;
+  max-width: 100%;
+}
+.ctm_star_main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+}
+.ctm_star_img {
+  height: 17px;
+  object-fit: cover;
+  margin-top: -3px;
+}
+.ctm_star_text p {
+  margin: 0px;
+}
+.ctm_banner_inner h1 {
+  margin: 15px 0px 20px;
+  width: 100%;
+  max-width: 80%;
+}
+.ctm_banner_inner .ctm_banner__text {
+  max-width: 90%;
+  margin: 0px;
+}
+.ctm_banner_inner .ctm_banner__buttons {
+  width: 100%;
+  margin: 30px 0px;
+}
+.ctm_banner_inner .ctm_banner__buttons .btn_dark_blue {
+  font-size: 18px;
+  max-width: 100%;
+  padding: 12px 50px;
+}
+.ctm_bottom_img {
+  margin-top: 0px;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+.ctm_bottom_img img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+@media (max-width:1280px) {
+  .ctm_bottom_img {
+    gap: 20px;
+  }
+  .ctm_bottom_img img {
+    width: 70px;
+    height: 70px;
+  }
+}
+@media (max-width:1200px) {
+  .ctm_banner_inner .ctm_banner__buttons .btn_dark_blue {
+    font-size: 18px;
+    max-width: 100%;
+    padding: 13px 15px 12px;
+  }
+}
+@media (max-width:1023px) {
+  .ctm_banner_inner .banner__box {
+    text-align: center;
+    align-items: center;
+    margin: 0 auto;
+    padding: 0px 20px;
+  }
+  .ctm_banner_inner .ctm_banner_image, .ctm_banner_inner .banner__box {
+    width: 100%;
+  }
+  .ctm_star_main {
+    justify-content: center;
+  }
+  .ctm_banner_inner .ctm_banner__buttons .btn_dark_blue {
+    margin: 0 auto;
+  }
+  .ctm_banner_inner .banner__box {
+    max-width: 54.5rem;
+  }
+  .ctm_banner_inner .ctm_banner__text, .ctm_banner_inner h1 {
+    max-width: 100%;
+  } 
+}
+@media (max-width:992px) {
+  .ctm_banner_inner .ctm_banner__buttons .btn_dark_blue {
+    width: 85%;
+    max-width: 284px;
+  }
+}
+@media (max-width:768px) {
+  .ctm_banner_inner .ctm_banner__buttons .btn_dark_blue {
+    max-width: 348px;
+  }
+  
+}
+@media (max-width:575px) {
+  .ctm_desktop_image, .ctm_star_main {
+    display: none;
+  }
+  .ctm_mobile_image {
+    display: block;
+  }
+  .ctm_mobile_image {
+    padding-top: 100%;
+  }
+  .ctm_banner_inner h1 {
+    margin-top: 0px;
+    max-width: 300px;
+  }
+  .ctm_banner_inner .ctm_banner__text {
+    max-width: 300px;
+  }
+  .ctm_bottom_img img {
+    width: 50px;
+    height: 50px;
+  }
+}
+/* custom slider style END */

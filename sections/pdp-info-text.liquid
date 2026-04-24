@@ -1,0 +1,75 @@
+{% assign pdpd_title_main = product.metafields.accentuate.pdp_content_title  %}
+{% assign pdpd_title_subtitle = product.metafields.accentuate.pdp_content_subtitle %}
+{% assign pdpd_title_content = product.metafields.accentuate.pdp_main_content_p %}
+{% assign pdpd_title_name = product.metafields.accentuate.pdp_list_title %}
+{% assign pdpd_title_price = product.metafields.accentuate.pdp_content_price %}
+{% assign pdpd_title_instructon = product.metafields.accentuate.pdp_content_instruction %}
+<div class="main_pdp_info_txt page-width {{ section.settings.extra_class }}">
+    <div class="pdp_inner_txt_hero">
+        <div class="content_parton_hero">
+            <div class="content_parton_inner_main">
+                <div class="content_parton_herohead">
+                    <div class="content_parton_main_head">
+                        <h5 class="content_main_title">{{ pdpd_title_main }}</h5>
+                    </div>
+                    <div class="content_parton_subtitle">
+                        <h2 class="content_main_subhead">{{ pdpd_title_subtitle }}</h2>
+                    </div>
+                </div>
+                <div class="content_parton_herocontent">
+                    <div class="content_main_content ctn_content_desktop">
+                        {{ pdpd_title_content }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content_parttw_hero">
+            <div class="content_parttw_inner_main">
+                <div class="content_box_content_main">
+                    <div class="content_list_main">
+                        
+                            {% for k in (0..3) %}
+                                <div class="content_list_box">
+                                    {% if pdpd_title_name[k] != blank %}
+                                    <p >{{ pdpd_title_name[k] }}</p>
+                                    {% endif %}
+                                    {% if pdpd_title_price[k] != blank %}
+                                        <span>{{ pdpd_title_price[k] }}</span>
+                                    {% endif %}
+                                </div>
+                              {% endfor %}
+                    </div>
+                    <div class="ctm_intruction_cont">
+                        <div class="content_instruc_inner">
+                            {{ pdpd_title_instructon }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content_parton_herocontent ctn_content_mobile">
+            <div class="content_main_content">
+                {{ pdpd_title_content }}
+            </div>
+        </div>
+    </div>
+</div>
+{% schema %}
+{
+  "name": "PDP Info with text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra Class",
+      "id": "extra_class"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "PDP Info with text"
+    }
+  ]
+}
+{% endschema %}

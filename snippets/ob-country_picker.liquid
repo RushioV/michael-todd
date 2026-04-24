@@ -1,0 +1,34 @@
+
+<span
+  style='cursor: pointer; margin-right: 0px; display: flex; align-items: center;'
+  class='clickable header__icon-wrapper language-selector'
+  onClick='showCurrencySelector()'
+  data-target='#ob-modal-currency-root'
+  data-target-section-id='currency-switcher-modal'
+  data-target-script-url='{{ 'ob-currency-modal.js' | asset_url }}'
+>
+  <span class='selected-country-data'>
+    {% if settings.ob_show_flag %}
+      {% render 'flags', flag: localization.country.iso_code %}
+    {% endif %}
+
+    {% if settings.ob_show_currency %}
+      <span class='selected-country-data-block'>
+        {{ localization.country.currency.symbol | append: ' ' }}
+      </span>
+    {% endif %}
+
+    {% if settings.ob_show_country_name %}
+      <span class='selected-country-data-block'>
+        {{ localization.country.name | append: ' ' }}
+      </span>
+    {% endif %}
+
+    {% if settings.ob_show_country_iso %}
+      <span class='selected-country-data-block'>
+        {{ localization.country.iso_code | append: ' ' }}
+      </span>
+    {% endif %}
+  </span>
+  {%#- render 'ob_icon_chevron_down', class_name: 'header__chevron-down' -%}
+</span>

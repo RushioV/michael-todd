@@ -1,0 +1,147 @@
+.pdp-slider-timeless {
+  background: #f7f4ff;
+  padding-top: 50px;
+}
+.pdp-slider-timeless .content_main {
+  text-align: center;
+}
+.pdp-slider-timeless .content_main h2,
+.pdp-slider-timeless .content_main h4 {
+  margin: 0;
+}
+.pdp-slider-timeless .content_main h4 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.pdp-slider-timeless .timeless-inner {
+  padding: 20px 25px;
+  background: #fff;
+  border-radius: 16px;
+  height: 100%;
+}
+.pdp-slider-timeless .swiper-slide .timeless-content h4 {
+  margin: 0;
+}
+.pdp-slider-timeless .swiper-slide .timeless-content p {
+  margin-bottom: 0;
+}
+.pdp-slider-timeless .swiper-slide .timeless-content {
+  padding-block: 15px;
+}
+.pdp-slider-timeless .review_slider {
+  margin-top: 50px;
+}
+.pdp-slider-timeless .bottom_review {
+  justify-content: center;
+  margin-top: 30px;
+}
+.pdp-slider-timeless .timeless_slider {
+  margin-top: 50px;
+}
+.pdp-slider-timeless .timeless_slider .timeless-content {
+  text-align: center;
+}
+.pdp-slider-timeless .timeless_slider .timeless-content h4 {
+  color: #23004e;
+}
+.pdp-slider-timeless .timeless_slider .timeless-content p {
+  font-size: 18px;
+  line-height: 28px;
+  color: #212529;
+}
+.pdp-slider-timeless .content_main p {
+  font-size: 18px;
+  line-height: 28px;
+  max-width: 1080px;
+  margin: 25px auto 0;
+}
+body.skin-care .pdp-slider-timeless .timeless_slider {
+  margin-top: 60px;
+}
+body.skin-care .pdp-slider-timeless {
+  padding-bottom: 50px;
+}
+body.skin-care .pdp-slider-timeless {
+  padding-bottom: 80px;
+}
+body.skin-care .pdp-slider-timeless .swiper-slide {
+  height: auto !important;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body.skin-care .pdp-slider-timeless .timeless-inner,
+body.skin-care .content_inner {
+  display: flex;
+  flex-flow: column;
+}
+body.skin-care .ctm_review_authname {
+  gap: 20px;
+}
+
+body.skin-care .pdp-slider-timeless .content_main h4 {
+  font-size: 18px;
+  line-height: 26px;
+  margin-bottom: 20px;
+}
+body.skin-care .pdp-slider-timeless .swiper-slide .timeless-content {
+  padding-bottom: 50px;
+}
+body.skin-care .pdp-slider-timeless .timeless_slider .timeless-content p {
+  margin-top: 10px;
+}
+.timeless-inner .content_inner .clinic-customer-image {
+  padding-top: 0 !important;
+}
+@media (max-width: 1199px) {
+  body.skin-care .ctm_table_button {
+    padding-bottom: 0px !important;
+  }
+  body.skin-care .timeless_slider .btns,
+  body.skin-care .timeless_slider .swiper-pagination {
+    display: none !important;
+  }
+  body.skin-care .pdp-slider-timeless {
+    padding-top: 0px;
+  }
+}
+@media (max-width: 1199px) {
+  body.skin-care .pdp-slider-timeless .page-width {
+    padding-right: 0px;
+  }
+  body.skin-care .pdp-slider-timeless .content_main,
+  body.skin-care .pdp-slider-timeless .bottom_review {
+    padding-right:  0px;
+  }
+}
+/* copy skin care kanu  start*/
+
+@media (max-width: 1024px) {
+  body.skin-care .competition_slider .bottom_review {
+    padding: 0 20px;
+  }
+}
+@media (max-width:767px) {
+  .pdp-slider-timeless .bottom_review {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 575px) {
+  body.skin-care .pdp-slider-timeless .content_main h4 {
+    font-size: 15px;
+    line-height: 26px;
+    padding-bottom: 0px;
+    margin-bottom: 0px;
+  }
+
+  body.skin-care .competition_slider .ctm_table_button {
+    padding-bottom: 40px !important;
+  }
+  .pdp-slider-timeless .timeless_slider .timeless-content h4 {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+/* copy skin care kanu  end*/

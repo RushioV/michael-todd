@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "background-1"
+      }
+    },
+    "anniversary_banner_URqiKp": {
+      "type": "anniversary_banner",
+      "disabled": true,
+      "settings": {
+        "desktop_image": "shopify:\/\/shop_images\/DESKTOP_-_DISNEY_GIVEAWAY_997137c8-7fe4-4a11-98d1-5e8df868a451.png",
+        "mobile_image": "shopify:\/\/shop_images\/MOBILE_-_DISNEY_GIVEAWAY.png",
+        "selected_collection_v2": [
+          "accessories",
+          "all",
+          "knu-skincare",
+          "starter-sets"
+        ],
+        "banner_url_link-v2": "shopify:\/\/products\/hydrojet"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "0a77aa36-d73c-42d7-906d-5abaccdae3cf": {
+          "type": "banner",
+          "settings": {
+            "banner-image": "shopify:\/\/shop_images\/Screen_Shot_2022-05-13_at_2.36_1_1_446a9729-afd0-4d1e-9e22-16225c708134.png",
+            "image_text": "Save Up to 50% Off On Our Starter Sets",
+            "image_button": "Shop Now",
+            "target_link": "shopify:\/\/collections\/starter-sets",
+            "row": 3,
+            "column_position": 12,
+            "mobile_row": 7
+          }
+        },
+        "59b4f533-be1e-4e31-be4b-3fac94aca3de": {
+          "type": "banner",
+          "disabled": true,
+          "settings": {
+            "banner-image": "shopify:\/\/shop_images\/Screen_Shot_2022-05-13_at_2.36_1_1_446a9729-afd0-4d1e-9e22-16225c708134.png",
+            "image_text": "Anti-Aging",
+            "image_button": "Shop Now",
+            "target_link": "shopify:\/\/collections",
+            "row": 6,
+            "column_position": 24,
+            "mobile_row": 1
+          }
+        }
+      },
+      "block_order": [
+        "0a77aa36-d73c-42d7-906d-5abaccdae3cf",
+        "59b4f533-be1e-4e31-be4b-3fac94aca3de"
+      ],
+      "settings": {
+        "products_per_page": 100,
+        "columns_desktop": 4,
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "enable_filtering": false,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "anniversary_banner_URqiKp",
+    "product-grid"
+  ]
+}

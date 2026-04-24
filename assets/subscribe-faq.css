@@ -1,0 +1,81 @@
+.ctm_subscribe_faq {
+    padding: 75px 0px;
+}
+@media (max-width:1365px) {
+    .ctm_subscribe_faq {
+        padding: 50px 0px;
+    }
+}
+.ctm_subscrib_title {
+    text-align: center;
+}
+.ctm_subscrib_title h2 {
+    margin-top: 0px;
+    margin-bottom: 30px;
+}
+
+.ctm_subscribe_faq .ctm_pdp_accordion ul {
+    padding: 0px;
+    margin: 0px;
+    list-style-type: none;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li {
+    border-bottom: 1px solid #DCDCDC;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .accordion_inner {
+    padding: 20px 40px 20px 20px;
+    font-weight: 400;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .ctm_mobile_ans {
+    padding: 0 40px 20px 20px;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .pdp_accordion_content p {
+    margin: 0px;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .pdp_accordion_content p a, 
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .pdp_accordion_content a {
+    transition: all 0.3s ease-in-out;
+    color: var(--font-dark-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .pdp_accordion_content p a:hover, 
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .pdp_accordion_content a:hover {
+    transition: all 0.3s ease-in-out;
+    color: rgba(35, 0, 78, 0.5);
+    text-decoration: none;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .accordion_inner {
+    position: relative;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li .accordion_inner:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 20px;
+    background-image: url(../assets/down-arrow.svg);
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+    width: 16px;
+    height: 16px;
+}
+.ctm_subscribe_faq .ctm_pdp_accordion ul li.ctm_active .accordion_inner:before {
+    transform: translateY(-50%) rotate(180deg);
+} 
+
+@media (max-width:768px) {
+    .ctm_subscrib_title h2 {
+        margin-bottom: 15px;
+    }
+    .ctm_subscribe_faq .ctm_pdp_accordion ul li .accordion_inner {
+        padding: 15px 0px;
+    }
+    .ctm_subscribe_faq .ctm_pdp_accordion ul li .accordion_inner:before {
+        right: 0px;
+    }
+    .ctm_subscribe_faq .ctm_pdp_accordion ul li .ctm_mobile_ans {
+        padding: 0 0 15px;
+    }
+}

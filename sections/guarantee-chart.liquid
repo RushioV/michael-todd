@@ -1,0 +1,96 @@
+{{ 'guarantee-chart.css' | asset_url | stylesheet_tag }}
+
+<div class="guarantee_main">
+  <div class="page-width">
+  <div class="guarantee_title">
+    {% if section.settings.heading != blank %}
+      <h2 class="ctm_guarantee_heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+  </div>
+    {% if section.settings.sub_title != blank %}
+      <div class="guarantee_subtitle">
+        <img
+          src="{{ section.settings.icon | img_url: 'master' }}"
+          alt="img_logo"
+          loading="lazy"
+          width="39"
+          height="39"
+        >
+        <h5 class="body_text">{{ section.settings.sub_title }}</h5>
+      </div>
+    {% endif %}
+  <div class="ctm_chart_data_main" id="counter_number">
+    {% for block in section.blocks %}
+      <div class="chart_data">
+        <div class="chart_numbers">
+          {% if block.settings.icon_text != blank %}
+           
+            <p class="ctm_guarantee_icon_text counter-value" data-count="{{ block.settings.icon_text }}">
+              0  
+            </p><p class='ctm_guarantee_icon_text'>{{ block.settings.icon_last_text }}</p>
+          {% endif %}
+        </div>
+        <div class="chart_title">
+          {% if block.settings.text != blank %}
+            <h2 class="block_inner_data">{{ block.settings.text }}</h2>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Guarantee Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading"
+    },
+    {
+      "type": "image_picker",
+      "label": "Icon",
+      "id": "icon"
+    },
+    {
+      "type": "text",
+      "label": "Sub Title",
+      "id": "sub_title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "html",
+          "label": "Icon Text",
+          "id": "icon_text"
+        },
+        {
+          "type": "html",
+          "label": "Icon Last Text",
+          "id": "icon_last_text"
+        },
+        {
+          "type": "html",
+          "label": "Text",
+          "id": "text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Guarantee Section"
+    }
+  ]
+}
+{% endschema %}

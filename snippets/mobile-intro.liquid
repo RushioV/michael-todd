@@ -1,0 +1,46 @@
+{% assign ctm_heading = product.metafields.ctm_heading.acf %}
+{% assign ctm_text = product.metafields.ctm_text.acf %}
+{% assign ctm_image = product.metafields.ctm_icon.acf %}
+
+<div class="mobile_main_intro">
+  <ul class="accordion-list accordion-item">
+    {% for k in (0..4) %}
+      {% if ctm_image[k] != blank %}
+        <li class="{% if forloop.index == 1 %}ctm_active{% endif %}">
+          <div class="accordion_inner">
+            <img
+              class="mobile_intro_img"
+              src="{{ ctm_image[k] }}"
+              alt="sima-icon{{ forloop.index }}"
+              loading="lazy"
+              width="636"
+              height="365"
+            >
+            <h4 class="mobile_intro_heading purple-title">{{ ctm_heading[k] }}</h4>
+          </div>
+          <div class="ctm_mobile_ans accordion-item-content">
+            <div class="mobile_intro_content">{{ ctm_text[k] }}</div>
+          </div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <div class="bottom_review">
+    {% if product.metafields.mob_intro_review_img.acf != blank %}
+      <div class="review_img">
+        <img
+          src="{{ product.metafields.mob_intro_review_img.acf }}"
+          alt="review_image_80"
+          loading="lazy"
+          width="636"
+          height="365"
+        >
+      </div>
+    {% endif %}
+    {% if product.metafields.mob_intro_review_content.acf != blank %}
+      <div class="right_review_content">
+        {{ product.metafields.mob_intro_review_content.acf }}
+      </div>
+    {% endif %}
+  </div>
+</div>

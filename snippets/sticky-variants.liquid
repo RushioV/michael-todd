@@ -1,0 +1,175 @@
+{% for option in product.options %}
+
+    {% assign option_handle = option | handle %}
+    {% assign option_index = forloop.index0 %}
+    
+    {% assign is_color = false %}
+    {% capture downcased_option %}{{ option | downcase }}{% endcapture %}
+    
+    {% if downcased_option contains 'color' or downcased_option contains 'colour' or downcased_option contains 'option' or downcased_option contains 'size' %}
+    {% if tab_title != '' %}
+      {% capture related_id %} product-listing-{{ tab_title | handle }}-{{ product.id }} {% endcapture %}
+    {% else %}
+    {% capture related_id %} product-listing-{{ product.id }} {% endcapture %}
+    {% endif %}
+    {% assign id = related_id %}
+    
+    <div class="pf__selector-body col-swatch model" id="myModal">
+        <div class="sticky-header-main">
+            <div class="header-inner-sticky-atc"><span>select color</span></div>
+            <div class="close-btn-sticky-atc" >{% render 'icon-close' %}</div>
+        </div>
+      <ul data-option-index="{{ option_index }}" class="{{ option_handle }} options pf__selector-options">
+      {% assign values = '' %}
+            {% for variant in product.variants %}
+                {% assign value = variant.options[option_index] %}
+                {% capture wrapped_value %},{{ value }},{% endcapture %}
+                {% unless values contains wrapped_value %}
+                    {% if variant.available %}
+                        <div class="pf__selector-options modal-content" data-value-handle="{{ value | escape }}" js-pf-selector="swatches" data-product-option="Option{{ color_option.position }}">
+                            <span
+                                class="pf__selector-option"
+                                href="javascript:;"
+                                data-value-handle="{{ value |  handle }}"
+                                data-swatch-option="{{ value | escape }}"
+                                tabindex="0"
+                                js-pf-selector="swatch"
+                                onclick="updateURL('{{ variant.id }}')"
+                            >
+                                <li data-option-title="{{ value | escape }}" data-value-handle="{{ value | escape }}" data-href="{% if variant.featured_image != blank %} {{ variant.featured_image | product_img_url: 'large' }} {% else %} {{ product.featured_image | product_img_url: 'large' }}{% endif %}" class="color {{ value | handle }}  ">
+                                    <div class="col_swatch_label">
+                                        {% if variant.available %}
+                                            <span data-value-handle="{{ value |  handle }}" style="background-color: {{ value | split: ' ' | last | handle }}; background-image: url({{ value | handle | append: '.png' | asset_url }})"></span>
+                                        {% else %}
+                                            <span data-value-handle="{{ value |  handle }}" style="background-color: {{ value | split: ' ' | last | handle }}; background-image: url({{ value | handle | append: '.png' | asset_url }})" class="variant_disabled"></span>
+                                        {% endif %}
+                                    </div>
+                                </li>
+                                <span data-value-handle="{{ value | escape }}" >{{ value | escape }}</span>
+                            </span>
+                        </div>
+                    {% endif %}
+                    {% capture values %}{{ values }}{{ wrapped_value }}{% endcapture %}
+                {% endunless %}
+            {% endfor %}
+      </ul>
+      <div class="swaich-sticky-atc">
+        {%- if product.available == false -%}
+            <div class="sticky-atc-btn btn-sticky-modalv2">
+            <button class="sticky-atc btn_dark_blue btnsold-sticky-modalv2" disabled>Sold Out</button> 
+            </div>
+            {% else %}
+            <div class="sticky-atc-btn">
+            <button  id="openModalBtn" class="sticky-atc btn_dark_blue btncart-sticky-modalv2" onclick="clickStickyATC()">Add to cart</button>
+            </div>
+        {% endif %}
+    </div>
+    </div><!-- .swatch -->
+    
+    {% endif %}
+    
+    {% endfor %}
+   
+    <script>
+        function updateURL(variantID) {
+            var currentURL = window.location.href;
+            var newURL = currentURL.split('?')[0] + '?variant=' + variantID;
+            window.history.pushState({ path: newURL }, '', newURL);
+        }
+    </script>
+
+
+   <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let lastSelectedVariantId = null; // Variable to store the last selected variant ID
+    
+        function selectColor(colorOption) {
+            const selectedColor = document.querySelector('.pf__selector-option[aria-selected="true"]');
+            if (selectedColor) {
+                selectedColor.setAttribute('aria-selected', 'false');
+            }
+            colorOption.setAttribute('aria-selected', 'true');
+    
+            const colorSelectionElement = document.getElementById("colorSelection");
+            if (colorSelectionElement) {
+                colorSelectionElement.setAttribute("aria-live", "assertive");
+                colorSelectionElement.innerText = "Selected color: " + colorOption.getAttribute('data-swatch-option');
+            }
+    
+            // Update last selected variant ID
+            lastSelectedVariantId = colorOption.getAttribute('data-swatch-option');
+    
+            // Simulate click event on the selected color option
+            colorOption.click();
+        }
+    
+        function addToCart(variantId) {   
+            if (variantId) {
+                // Update URL with variant ID
+                const productHandle = window.location.pathname.split("/").pop();
+                const newUrl = `/products/${productHandle}?variant=${variantId}`;
+                history.replaceState(null, null, newUrl);
+    
+                Shopify.addItem(variantId, 1, function(item) {
+                    // Callback function executed after successfully adding item to cart
+                    window.location.href = "/cart"; // Redirect to cart page
+                });
+            }
+        }
+    
+        function handleKeyDown(event) {
+            const colorOptions = document.querySelectorAll('.pf__selector-option');
+            const currentIndex = Array.from(colorOptions).findIndex(option => option.getAttribute('aria-selected') === 'true');
+    
+            switch (event.key) {
+                case "ArrowDown":
+                    event.preventDefault();
+                    const nextIndex = (currentIndex + 1) % colorOptions.length;
+                    colorOptions[nextIndex].focus();
+                    selectColor(colorOptions[nextIndex]);
+                    break;
+                case "ArrowUp":
+                    event.preventDefault();
+                    const prevIndex = (currentIndex - 1 + colorOptions.length) % colorOptions.length;
+                    colorOptions[prevIndex].focus();
+                    selectColor(colorOptions[prevIndex]);
+                    break;
+                default:
+                    break;
+            }
+        }
+    
+        const colorOptions = document.querySelectorAll('.pf__selector-option');
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                selectColor(option);
+                const variantId = option.getAttribute('data-swatch-option');
+                lastSelectedVariantId = variantId; // Update last selected variant ID
+            });
+        });
+    
+        // Ensure the first color option is focused when the page loads
+        const firstColorOption = document.querySelector('.pf__selector-option');
+        if (firstColorOption) {
+            firstColorOption.focus();
+            selectColor(firstColorOption);
+        }
+    
+        // Add event listener for keydown events
+        document.addEventListener('keydown', handleKeyDown);
+    });
+    
+    document.addEventListener("variantChanged", (event) => {
+      const target = event.target;
+      if (!target.currentVariant || target.dataset.updateUrl === 'false') return;
+      window.history.replaceState({}, '', `${target.dataset.url}?variant=${target.currentVariant.id}`);
+      console.log("444");
+    });
+    
+    
+</script>
+
+    
+    
+    
+    

@@ -1,0 +1,503 @@
+{{ 'pdp-sticky-atc.css' | asset_url | stylesheet_tag }}
+<div class="product-stikcy" id="stickySection">
+  <div class="page-widths">
+    <div class="product_sticky_innerblock">
+      <div class="prduct_sticky_content">
+        <div class="gray-sc ctm_gray_sc_block">
+          <div class="gray-sc-item gray-sc-item1">
+            <img
+              src="https://cdn.shopify.com/s/files/1/1886/5995/files/hourglass.svg?v=1670448109"
+              loading="lazy"
+              width=""
+              height=""
+              alt=""
+              class="gray-icon hourglass"
+            >
+            <p id="alternating" style="padding-right: 5px; font-weight:600;"></p>
+            <div class="gray_sc_text"><strong>orders </strong>at this price remaining</div>
+          </div>
+          <div class="gray-sc-item gray-sc-item2">
+            <div class="blobs-container">
+              <div class="blob green"></div>
+            </div>
+            <p style="padding-left: 13px;" id="date"></p>
+          </div>
+        </div>
+      </div>
+      {%- if product.available == false -%}
+        <div class="sticky-atc-btn">
+          <button class="sticky-atc btn_dark_blue" disabled>Sold Out</button>
+        </div>
+      {% else %}
+        <div class="sticky-atc-btn">
+          <button class="sticky-atc btn_dark_blue" onclick="clickStickyATC()">Buy Now</button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+  strong {
+    font-weight: 700;
+  }
+  .blobs-container {
+    display: flex;
+  }
+  .gray_sc_text {
+    font-weight: normal;
+  }
+
+  .blob {
+    background: black;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 1);
+    margin: 7px;
+    height: 7px;
+    width: 7px;
+    transform: scale(1);
+    animation: pulse-black 2s infinite;
+  }
+
+  .blob.green {
+    background: #39a037;
+    box-shadow: 0 0 0 0 #39a037;
+    animation: pulse-green 2s infinite;
+  }
+  .gray-sc {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0px;
+    padding-right: 0px;
+    padding-left: 0px;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+  .gray-sc-item {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 14px;
+    line-height: 12px;
+    font-weight: 500;
+  }
+  .gray-sc-item p {
+    margin: 0px;
+  }
+  .gray-icon {
+    margin-right: 8px;
+  }
+  .date-2 {
+    font-weight: 500;
+  }
+  @media screen and (max-width: 479px) {
+    .gray-sc {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+    .gray-sc-item {
+      font-size: 14px;
+    }
+  }
+  .green-circle {
+    animation: fade 1s ease-in-out infinite;
+  }
+  .hourglass {
+    animation: rotateP 2.5s ease-in-out forwards infinite;
+  }
+  @keyframes fade {
+    0% {
+      opacity: 100%;
+    }
+    50% {
+      opacity: 30%;
+    }
+    70% {
+      opacity: 100%;
+    }
+    100% {
+      opacity: 100%;
+    }
+  }
+  @keyframes fade {
+    0% {
+      opacity: 100%;
+    }
+    50% {
+      opacity: 30%;
+    }
+    70% {
+      opacity: 100%;
+    }
+    100% {
+      opacity: 100%;
+    }
+  }
+  @keyframes rotateP {
+    0% {
+      transform: rotate(0);
+    }
+    50% {
+      transform: rotate(180deg);
+    }
+    100% {
+      transform: rotate(180deg);
+    }
+  }
+
+  .form-bottom-info {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    margin-bottom: 15px;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+  .form-bottom-info-item {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 14px;
+    line-height: 12px;
+    font-weight: 600;
+  }
+  .shipping-icon {
+    margin-right: 8px;
+  }
+  .b-line {
+    width: 1.5px;
+    height: 14px;
+    background-color: #718399;
+  }
+  @media screen and (max-width: 479px) {
+    .form-bottom-info-item {
+      font-size: 14px;
+    }
+  }
+  .cards-icon {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+
+  .gray-sc-item {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 14px;
+    line-height: 12px;
+    font-weight: 500;
+  }
+
+  .gray-icon {
+    margin-right: 8px;
+  }
+
+  .date-2 {
+    font-weight: 500;
+  }
+
+  @media screen and (max-width: 479px) {
+    .gray-sc {
+      padding-right: 0px;
+      padding-left: 0px;
+    }
+    .gray-sc-item {
+      font-size: 14px;
+    }
+  }
+
+  .green-circle {
+    animation: fade 1s ease-in-out infinite;
+  }
+
+  .hourglass {
+    animation: rotateP 2.5s ease-in-out forwards infinite;
+  }
+
+  /*! CSS Used keyframes */
+
+  @keyframes fade {
+    0% {
+      opacity: 100%;
+    }
+    50% {
+      opacity: 30%;
+    }
+    70% {
+      opacity: 100%;
+    }
+    100% {
+      opacity: 100%;
+    }
+  }
+
+  @keyframes fade {
+    0% {
+      opacity: 100%;
+    }
+    50% {
+      opacity: 30%;
+    }
+    70% {
+      opacity: 100%;
+    }
+    100% {
+      opacity: 100%;
+    }
+  }
+
+  @keyframes rotateP {
+    0% {
+      transform: rotate(0);
+    }
+    50% {
+      transform: rotate(180deg);
+    }
+    100% {
+      transform: rotate(180deg);
+    }
+  }
+
+  .form-bottom-info {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    margin-bottom: 15px;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+
+  .form-bottom-info-item {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 14px;
+    line-height: 12px;
+    font-weight: 500;
+  }
+
+  .shipping-icon {
+    margin-right: 8px;
+  }
+
+  .b-line {
+    width: 1.5px;
+    height: 14px;
+    background-color: #718399;
+    margin: 15px;
+  }
+
+  @media screen and (max-width: 479px) {
+    .form-bottom-info-item {
+      font-size: 14px;
+    }
+  }
+  .cards-icon {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+
+  @keyframes pulse-green {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 #e8f8ec;
+    }
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 10px #e8f8ec;
+    }
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 #e8f8ec;
+    }
+  }
+
+  .gray-sc {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    justify-content: space-between;
+  }
+  .gray-sc .gray-sc-item p {
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 500;
+  }
+  .gray-sc .gray-sc-item:nth-child(1) p {
+    max-width: 100%;
+    width: 100%;
+  }
+  .ship-data_content span {
+    font-weight: 400;
+  }
+  /* .rebuy-product-grid .rebuy-product-block:nth-child(2) {
+    display: none !important;
+  } */
+  .gray-sc .gray-sc-item .ship-data_content strong,
+  .gray-sc .gray-sc-item .ship-data_content span {
+    line-height: 21px;
+  }
+</style>
+{% schema %}
+{
+  "name": "Sticky ATC New",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Sticky ATC New"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}
+<script>
+  function clickStickyATC() {
+    document.querySelector('.product-form__submit').click();
+  }
+  window.onscroll = function () {
+    stickyOnScroll();
+  };
+
+  function stickyOnScroll() {
+    var stickySection = document.getElementById('stickySection');
+
+    // Add the "sticky" class when the user scrolls down 200 pixels
+    if (window.pageYOffset > 200) {
+      stickySection.classList.add('sticky-section');
+    } else {
+      stickySection.classList.remove('sticky-section');
+    }
+  }
+</script>
+
+<script>
+  // Define the array of numbers to alternate through
+  const numbers = [19, 18, 17, 16, 15, 14, 13, 12, 11, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+
+  // Define the fixed interval to use
+  const interval = 4000;
+
+  // Define the current index in the numbers array
+  let currentIndex = 0;
+
+  // Define the function that will be called repeatedly to update the number
+  function updateNumber() {
+    // Get the element with the ID "alternating"
+    const targetElement = document.getElementById('alternating');
+
+    // Update the text of the target element with the current number
+    targetElement.innerText = numbers[currentIndex];
+
+    // Increment the current index
+    currentIndex = currentIndex + 1;
+
+    // If the current index is greater than or equal to the length of the numbers array,
+    // clear the interval to stop updating the number
+    if (currentIndex >= numbers.length) {
+      clearInterval(intervalId);
+    }
+  }
+
+  // Set an interval to call the update function with the fixed interval
+  const intervalId = setInterval(updateNumber, interval);
+  // create a new Date object
+  var today = new Date();
+
+  // add 2 days to the current date
+  today.setDate(today.getDate() + 2);
+
+  // get the element with the "date" id
+  var dateElement = document.getElementById('date');
+
+  // get the month as a string (e.g. "Dec")
+  const month = today.toLocaleString('en-us', { month: 'short' });
+
+  // get the day of the month
+  const day = today.getDate();
+
+  let daySuffix;
+  if (day === 1 || day === 21 || day === 31) {
+    daySuffix = 'st';
+  } else if (day === 2 || day === 22) {
+    daySuffix = 'nd';
+  } else if (day === 3 || day === 23) {
+    daySuffix = 'rd';
+  } else {
+    daySuffix = 'th';
+  }
+
+  // get the day of the week as a string (e.g. "Monday")
+  var dayOfWeek = today.toLocaleDateString('en-US', { weekday: 'short' });
+
+  // set the text of the paragraph element to the day and date
+  dateElement.textContent = 'Ships by ' + dayOfWeek + ', ' + month + ' ' + day + daySuffix;
+</script>

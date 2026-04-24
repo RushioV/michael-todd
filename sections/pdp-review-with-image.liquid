@@ -1,0 +1,70 @@
+<div class="main_pdp_image_text" {{ section.settings.extra_class }}>
+  <div class="main_pdp_inner_image_text">
+    <div class="riw_upper_text ctn_content_mobile">
+      <div class="riw_subheading_text">
+        <h5>{{ product.metafields.accentuate.pdp_customer_subtitle }}</h5>
+      </div>
+      <div class="riw_title_text">
+        <h2>{{ product.metafields.accentuate.pdp_customer_title }}</h2>
+      </div>
+    </div>
+    <div class="riw_image_container">
+      <img
+        loading="lazy"
+        class="riw_main_image"
+        src="{{ product.metafields.accentuate.pdp_customer_image[0][0].src }}"
+        alt="dr_Review Image"
+        height="auto"
+        width="auto"
+      >
+    </div>
+    <div class="riw_content_container">
+      <div class="riw_upper_text ctn_content_desktop">
+        <div class="riw_subheading_text">
+          <h5>{{ product.metafields.accentuate.pdp_customer_subtitle }}</h5>
+        </div>
+        <div class="riw_title_text">
+          <h2>{{ product.metafields.accentuate.pdp_customer_title }}</h2>
+        </div>
+      </div>
+      <div class="riw_middle_text">
+        {{ product.metafields.accentuate.pdp_customer_content }}
+      </div>
+      <div class="riw_bottom_text">
+        <div class="riw_logo_main">
+          <img
+            loading="lazy"
+            class="riw_logo_img"
+            src="{{ product.metafields.accentuate.pdp_customer_badge[0][0].src }}"
+            width="100px"
+            height="100px"
+            alt="green-check"
+          >
+        </div>
+        <div class="ctm_cust_name">
+          {{ product.metafields.accentuate.pdp_cutomer_name }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PDP review with text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra Class",
+      "id": "extra_class"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Review with Text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,196 @@
+{{ 'pdp-before-after.css' | asset_url | stylesheet_tag }}
+{% assign customer_image = product.metafields.accentuate.before_after_image %}
+{% assign verified_buyer = product.metafields.accentuate.clinic_verified_buyer %}
+{% if product.metafields.accentuate.clinical_section_title != blank
+  or product.metafields.accentuate.clinical_section_subtitle != blank
+  or product.metafields.accentuate.clinical_section_tag != blank
+%}
+  <section class="main_prodct_sec {{ section.settings.extra_class }}" id="clearresult">
+    <div class="page-width">
+      <div class="pdp_counter_grid_main">
+        <div class="ctm-clini-sec-tag">
+          <p>{{ product.metafields.accentuate.clinical_section_tag }}</p>
+        </div>
+        <div class="content_main text-center">
+          <h2 class="heading text_dark_blue fds">{{ product.metafields.accentuate.clinical_section_title }}</h2>
+        </div>
+
+        <div class="pdp_counter_grid">
+          {% for k in (0..product.metafields.accentuate.number.size) %}
+            {% if product.metafields.accentuate.number[k] != blank %}
+              <div class="pdp_counter_grid_block">
+                <div class="result-value">
+                  {% if template.suffix == 'copy-soniclear' or template.suffix == 'sonicsmooth-sub' %}
+                    <span class="data-number count-pdp" data-number="{{ product.metafields.accentuate.number[k] }}">
+                      {{- product.metafields.accentuate.number[k] -}}</span
+                    ><span>%</span>
+                  {% else %}
+                    <span class="data-number count-pdp" data-number="{% if k == 0 %}96{% else %}100{% endif %}">
+                      {%- if k == 0 %}96{% else %}100{% endif -%}</span
+                    ><span>%</span>
+                  {% endif %}
+                </div>
+                <div class="pdp_counter_content ctm_general_content text_dark_blue">
+                  <p>{{ product.metafields.accentuate.number_content[k] }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="review_btn_grp">
+        {% if product.metafields.accentuate.number_contents != blank and product.handle == 'sonicsmooth-refill-tips' %}
+          {{ product.metafields.accentuate.number_contents }}
+        {% endif %}
+        {% if product.metafields.accentuate.button_url == '#' %}
+          <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% else %}
+          <a class="btn_dark_blue" href="{{ product.metafields.accentuate.button_url }}">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% endif %}
+
+        {% if product.metafields.accentuate.clinic_guarantee_text != blank %}
+          <p class="gurantee-text">{{ product.metafields.accentuate.clinic_guarantee_text }}</p>
+        {% endif %}
+      </div>
+      <div class="bottom_review">
+        {% assign review_image = product.metafields.accentuate.customer_review_image_result[0] %}
+        {% if review_image != blank %}
+          <div class="review_img">
+            <img src="{{ review_image[0].src }}" alt="review_image11" loading="lazy" width="80" height="80">
+          </div>
+        {% endif %}
+        {% if product.metafields.accentuate.customer_review_text_result != blank %}
+          <div class="right_review_content ctm_general_medium_text ">
+            {{ product.metafields.accentuate.customer_review_text_result }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="ctm-tagline-pban">
+        <h5>{{ product.metafields.accentuate.clinical_result_tagline }}</h5>
+        <h2>{{ product.metafields.accentuate.clinical_result_tag }}</h2>
+      </div>
+      <div class="pdp-slider">
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            {% for R in (0..customer_image.size) %}
+              {% if customer_image[R] != blank %}
+                <div class="swiper-slide">
+                  <div class="content_inner">
+                    <div class="clinic-customer-image">
+                      {% for image in customer_image[R] %}
+                        <video class="ctm_video_desktop" autoplay loop muted playsinline webkit-playsinline>
+                          <source src="{{ image.src }}" type="video/webm">
+                          <source src="{{ image.src }}" type="video/mp4">
+                        </video>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="review_btn_grp">
+        {% if product.metafields.accentuate.button_url == '#' %}
+          <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% else %}
+          <a class="btn_dark_blue" href="{{ product.metafields.accentuate.button_url }}">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% endif %}
+
+        {% if product.metafields.accentuate.clinic_guarantee_text != blank %}
+          <p class="gurantee-text">{{ product.metafields.accentuate.clinic_guarantee_text }}</p>
+        {% endif %}
+      </div>
+      <div class="bottom_review">
+        {% assign review_image = product.metafields.accentuate.customer_review_image_tag[0] %}
+        {% if review_image != blank %}
+          <div class="review_img">
+            <img src="{{ review_image[0].src }}" alt="review_image_cut" loading="lazy" width="80" height="80">
+          </div>
+        {% endif %}
+        {% if product.metafields.accentuate.customer_review_text_tag != blank %}
+          <div class="right_review_content ctm_general_medium_text ">
+            {{ product.metafields.accentuate.customer_review_text_tag }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  <script>
+    function toggleReadMore(button) {
+      var contentDiv = button.previousElementSibling;
+      contentDiv.classList.toggle('expanded');
+      if (contentDiv.classList.contains('expanded')) {
+        button.innerText = 'see less';
+      } else {
+        button.innerText = 'see more';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var customerContentDivs = document.querySelectorAll('.clinic-customercontent');
+      customerContentDivs.forEach(function (div) {
+        var content = div.querySelector('p').innerText;
+        var readMoreButton = div.nextElementSibling;
+      });
+    });
+
+    function animateCounter(element) {
+      const target = parseInt(element.getAttribute('data-number'));
+      let current = 0;
+      const updateCounter = () => {
+        current += Math.ceil(target / 90);
+        if (current <= target) {
+          element.textContent = current;
+          requestAnimationFrame(updateCounter);
+        } else {
+          element.textContent = target;
+        }
+      };
+      updateCounter();
+    }
+    const counterElements = document.querySelectorAll('.count-pdp');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+    counterElements.forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+{% endif %}
+{% schema %}
+{
+  "name": "Before After with num new",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra Class",
+      "id": "extra_class"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Before After with num new"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

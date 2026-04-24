@@ -1,0 +1,98 @@
+{{ 'knu-ageless-serum.css' | asset_url | stylesheet_tag }}
+{% assign ctm_title_head = product.metafields.accentuate.section2_title %}
+{% assign ctm_image_head = product.metafields.accentuate.section2_image %}
+<div class="grid_layer_main_sction">
+  <div class="ctm_title">
+    <h5 class="ctm_intro_subtitle black-title">{{ product.metafields.accentuate.sub_titlte_iitcs }}</h5>
+    <h2 class="ctm_intro_title purple-title">{{ product.metafields.accentuate.heading_iitcs }}</h2>
+  </div>
+  <div class="ctm-head-sub-title-main">
+    {% if product.metafields.accentuate.description_iitcs %}
+      <div class="ctm-head-description">
+        {{ product.metafields.accentuate.description_iitcs }}
+      </div>
+    {% endif %}
+  </div>
+  {% if product.metafields.accentuate.section2_title %}
+    <div class="ctm-head-content">
+      {% for k in (0..5) %}
+        <div class="ctm-head-img">
+          <img
+            class=""
+            src="{{ ctm_image_head[k][0].src }}"
+            alt="sima-icon{{ forloop.index }}"
+            loading="lazy"
+            width="60"
+            height="60"
+          >
+          <span class="ctm_general_medium_text">{{ ctm_title_head[k] }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="desktop_intro_sec">
+    {% render 'desktop-iitcs' %}
+  </div>
+  <div class="mobile_intro_sec">
+    {% render 'mobile-iitcs' %}
+  </div>
+  <div class="ctm-bottom">
+    <div class="ctm_table_button">
+      <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">
+        {{- product.metafields.accentuate.button_text_iitcs -}}
+      </a>
+      <p id="guaranteeText" class="gurantee-text">{{ product.metafields.accentuate.guarantee_text_iitcs }}</p>
+      <div class="model_overlay"></div>
+      <div id="myModal" class="modal">
+        <div class="modal-content-main">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            {{ product.metafields.accentuate.full_ingredients_iitcs }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('myModal');
+  const closeButton = document.querySelector('.close');
+
+  function openModal() {
+    modal.style.display = 'block';
+    document.querySelector('.model_overlay').classList.add('model_overlay_active');
+    document.body.style.overflow = 'hidden';
+    modal.style.overflow = 'hidden';
+    if (window.innerWidth <= 670) {
+      modal.style.overflow = 'auto';
+    }
+  }
+  function closeModal() {
+    modal.style.display = 'none';
+    document.querySelector('.model_overlay').classList.remove('model_overlay_active');
+    document.body.style.overflow = 'auto';
+    modal.style.overflow = 'auto';
+  }
+  document.getElementById('guaranteeText').addEventListener('click', openModal);
+  closeButton.addEventListener('click', closeModal);
+  window.addEventListener('click', function (event) {
+    if (event.target == modal) {
+      closeModal();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Knu Ageless Skincare",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Knu Ageless Skincare"
+    }
+  ]
+}
+{% endschema %}

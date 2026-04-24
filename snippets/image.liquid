@@ -1,0 +1,79 @@
+{% assign accentuate_image = accentuate_image | default: false %}
+{% assign no_padding = no_padding | default: false %}
+
+{% unless accentuate_image %}
+  {%- assign img_url = image | img_url: 'master' -%}
+  {%- assign height = image.height | times: 1.0 | default: 1.0 -%}
+  {%- assign width = image.width | times: 1.0 | default: 1.0 -%}
+
+  {%- assign padding_top = height | divided_by: width | times: 100 | append: "%" -%}
+
+  {%- if id == blank -%}
+    {%- assign id = image.id -%}
+  {%- endif -%}
+  <div
+    class="image image--{{ id }} image--responsive {{ wrapper_class }}"
+    {% unless disable_style %}
+      style="padding-top: {{ padding_top }}"
+    {% endunless %}
+  >
+    <img
+      class="image__img  media lazyload {% if preload %}lazypreload{% endif %} {{ image_class }}"
+      src="{{ img_url }}"
+      data-src="{{ img_url }}"
+      alt="{{ image.alt | escape }}" width="" height="" loading="lazy">
+  </div>
+
+  <noscript>
+    <div class="image image--{{ id }} {{ wrapper_class }}">
+      <img class="image__img" src="{{ image | img_url: '2048x2048' }}" alt="{{ image.alt | escape }}" width="" height="">
+    </div>
+  </noscript>
+
+{% else %}
+  {%- assign img_url = image.cloudinary_src | img_url: 'master' -%}
+  {%- assign height = image.height | times: 1.0 | default: 1.0 -%}
+  {%- assign width = image.width | times: 1.0 | default: 1.0 -%}
+
+  {%- assign padding_top = height | divided_by: width | times: 100 | append: "%" -%}
+
+  {%- if id == blank -%}
+    {%- assign id = image.id -%}
+  {%- endif -%}
+
+  {% if no_padding %}
+    <div
+      class="image image--{{ id }} image--responsive {{ wrapper_class }}"
+    >
+      <img
+        class="image__accentuate lazyload {% if preload %}lazypreload{% endif %} {{ image_class }}"
+        src="{{ img_url }}"
+        data-src="{{ img_url }}"
+        alt="{{ image.alt | escape }} " width="" height="" loading="lazy" >
+    </div>
+  {% else %}
+    <div
+      data-a="{{ image.src }}"
+      class="image image--{{ id }} image--responsive {{ wrapper_class }}"
+      {% unless disable_style %}
+        style="padding-top: {{ padding_top }}"
+      {% endunless %}
+    >
+      <img
+        class="image__img lazyload {% if preload %}lazypreload{% endif %} {{ image_class }}"
+        data-src="{{ image.src }}"
+        data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048]"
+        data-aspectratio="{{ image.aspect_ratio }}"
+        data-sizes="auto"
+        alt="{{ image.alt | escape }}" width="" height="" loading="lazy"
+      >
+    </div>
+  {% endif %}
+
+  <noscript>
+    <div class="image image--{{ id }} {{ wrapper_class }}">
+      <img class="image__img" src="{{ image.cloudinary_src | append: 'w_2048,h_2048' }}" alt="{{ image.alt | escape }}" width="" height="">
+    </div>
+  </noscript>
+
+{% endunless %}

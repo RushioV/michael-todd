@@ -1,0 +1,69 @@
+{{ 'pdp-zig-zag.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign image_left = product.metafields.accentuate.image_left[0]
+  assign image_right = product.metafields.accentuate.image_right[1]
+  assign heading = product.metafields.accentuate.heading
+  assign content = product.metafields.accentuate.pdp_content
+  assign layout = product.metafields.accentuate.content_position
+%}
+
+{% if image_left[0] != blank or content[0] != blank %}
+<div class="zigzag_pdp_section {{ section.settings.extra_class }}">
+  <div class="page-width">
+    {% for k in (0..image_left.size) %}
+      {% if image_left[k] != blank %}
+        <div class="ctm_left_content">
+          <div class="leftimg_zig_zag">
+            <img src="{{ image_left[k].src }}" alt="img-fuild" loading="lazy" width="500" height="500">
+          </div>
+          <div class="zigzag_content_main content_position_{{ layout[k] }}">
+            <div class="zigzag_title">
+              <h2 class="ctm_zigzag_title text_dark_blue ">{{ heading[k] }}</h2>
+            </div>
+            <div class="zigzag_details">
+              {{ content[k] }}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if image_right[k] != blank %}
+        <div class="ctm_right_content">
+          <div class="leftimg_zig_zag rightimg_zig_zag">
+            <img src="{{ image_right[k].src }}" alt="img-fuild" loading="lazy" width="500" height="500">
+          </div>
+          <div class="zigzag_content_main content_position_{{ layout[k] }}">
+            <div class="zigzag_title">
+              <h2 class="ctm_zigzag_title text_dark_blue ">{{ heading[k] }}</h2>
+            </div>
+            <div class="zigzag_details">
+              {% if content[k] != blank %}
+                {{ content[k] }}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {% endfor %}
+  </div>
+</div>
+  {% endif %} 
+{% schema %}
+{
+  "name": "zig zag section",
+  "class": "zig-zag-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "extra_class",
+      "label": "Extra Class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "zig zag section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,107 @@
+{{ 'pdp-sticky-atc.css' | asset_url | stylesheet_tag }}
+<div class="product-stikcy" id="stickySection">
+  <div class="page-width">
+    <div class="product_sticky_innerblock">
+      <div class="prduct_sticky_content">
+        <div class="product_name_sticky">
+          <p>{{ product.title | escape }}</p>
+        </div>
+        <div class="product_price_sticky">
+          {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+          {% comment %} <div class="afterpay_container">
+            <input type="hidden" id="hiddenPriceElement" />
+                  <afterpay-placement class="afterpay-placement"                             
+                                      data-locale="en_US" 
+                                      data-currency="{{ shop.currency | json }}"
+                                      data-amount="95.20" 
+                                      data-size="xs" 
+                                      data-logo-type="lockup" 
+                                      data-modal-theme="white" 
+                                      data-show-interest-free="false" data-amount-selector=".ctm-compare-price"></afterpay-placement>
+          </div> {% endcomment %}
+          <div class="ctm_shoppay_text" {{ block.shopify_attributes }}>
+            {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+            {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              {{ form | payment_terms }}
+            {%- endform -%}
+          </div>
+        </div>
+      </div>
+      {% comment %} Sticky variant start {% endcomment %}
+    
+
+      {%- if product.selected_or_first_available_variant.available == false -%}
+        <div class="sticky-atc-btn main-sticky-atc">
+          <button class="sticky-atc btn_dark_blue main-sticky-atc" disabled>Sold Out</button>
+        </div>
+      {%- else -%}
+        <div class="sticky-atc-btn">
+          {% render 'sticky-variants' %}
+          <button id="openModalBtnswatch" class="sticky-atc btn_dark_blue main-sticky-atc" onclick="clickStickyATC()">
+            Add to cart
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Sticky ATC",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Sticky ATC"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}
+<script>
+  function clickStickyATC() {
+    console.log(2);
+    document.querySelector('.product-form__submit').click();
+  }
+  window.onscroll = function () {
+    stickyOnScroll();
+  };
+
+  function stickyOnScroll() {
+    var stickySection = document.getElementById('stickySection');
+
+    // Add the "sticky" class when the user scrolls down 200 pixels
+    if (window.pageYOffset > 200) {
+      stickySection.classList.add('sticky-section');
+    } else {
+      stickySection.classList.remove('sticky-section');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const variantRadioButtons = document.querySelectorAll('input[name="Size"]');
+    const addToCartButton = document.getElementById('openModalBtnswatch');
+    const stickyAtcContainer = document.querySelector('.sticky-atc-btn');
+  
+    if (variantRadioButtons.length > 0 && addToCartButton && stickyAtcContainer) {
+      variantRadioButtons.forEach(function (radioButton) {
+        radioButton.addEventListener('change', function () {
+          if (radioButton.classList.contains('disabled')) {
+            // Update button state to 'Sold Out'
+            addToCartButton.disabled = true;
+            addToCartButton.textContent = 'Sold Out';
+            stickyAtcContainer.classList.add('main-sticky-atc');
+          } else {
+            // Update button state to 'Add to cart'
+            addToCartButton.disabled = false;
+            addToCartButton.textContent = 'Add to cart';
+            stickyAtcContainer.classList.remove('main-sticky-atc');
+          }
+        });
+      });
+    }
+  });
+  
+</script>

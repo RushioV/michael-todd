@@ -1,0 +1,113 @@
+{{ 'clear-result.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+
+{%- liquid
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign show_mobile_slider = false
+  if section.settings.swipe_on_mobile and section.blocks.size > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+-%}
+
+{% assign productimage = product.metafields.accentuate.productimage %}
+{% assign producttitle = product.metafields.accentuate.producttitle %}
+{% assign productcontent = product.metafields.accentuate.productcontent %}
+
+{% if product.metafields.accentuate.skin_title != blank or product.metafields.accentuate.skin_subtitle != blank %}
+<div class="ctm_clear_staps_main">
+  <div class="page-width">
+    <div class="ctm_clearstep_inner">
+      <div class="ctm_clear_titlegrp">
+        {% if product.metafields.accentuate.skin_title != blank %}
+          <div class="ctm_small_title">
+            <h6 class="body_text text_dark_blue">{{ product.metafields.accentuate.skin_title }}</h6>
+          </div>
+        {% endif %}
+        {% if product.metafields.accentuate.skin_subtitle != blank %}
+          <div class="ctm_clear_title">
+            <h2 class="text_blue_charcoal text_body_text">{{ product.metafields.accentuate.skin_subtitle }}</h2>
+          </div>
+        {% endif %}
+      </div>
+      <slider-component class="ctm_clearsteps_grid slider-mobile-gutter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <div
+          class="ctm_cleargrid_block grid {% if section.settings.swipe_on_mobile %} slider slider--tablet-up slider--tablet grid--peek{% endif %}"
+          id="Slider-{{ section.id }}"
+          role="list"
+        >
+        {% for R in (0..productimage.size) %}
+          {% if productimage[R] != blank %}
+            <div id="Slide-{{ section.id }}-{{ forloop.index }}"
+              class="ctm_steps_block collection-list__item grid__item{% if show_mobile_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {{ block.shopify_attributes }}
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}>
+              <div class="ctm_steps_card_images">
+                {% for image in productimage[R] %}
+                <img src="{{ image.src }}" alt="img-fuild21" loading="lazy" width="500" height="500">
+              {% endfor %}
+              </div>
+            
+              <div class="ctm_step_contentgrp">
+                <div class="ctm_steps_card_title">
+                  <h3>{{ producttitle[R] }}</h3> 
+                </div>
+
+                <div class="ctm_steps_card_content text_blue_charcoal ctm_general_medium_text">
+                  <p>{{ productcontent[R] }}</p>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      </slider-component>
+      {% if product.metafields.accentuate.skin_button_link != blank %}
+
+        <div class="ctm_clear_button">
+          {% if product.metafields.accentuate.skin_button_link == '#' %}
+            <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">{{ product.metafields.accentuate.clinic_button_text }}</a>
+            {% else %}
+          <a href="{{ product.metafields.accentuate.skin_button_link }}" class="btn_dark_blue"> {{ product.metafields.accentuate.skin_button_text }}</a>
+        {% endif %}
+        {% if product.metafields.accentuate.skin_guarantee_text != blank %}
+          <p class="gurantee-text">{{ product.metafields.accentuate.skin_guarantee_text }}</p>
+        {% endif %}
+          </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% schema %}
+{
+  "name": "clear result steps",
+  "tag": "section",
+  "class": "clear_result_steps",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra Class",
+      "id": "extra_class"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": false,
+      "label": "t:sections.collection-list.settings.swipe_on_mobile.label"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "clear result steps"
+    }
+  ],
+  "templates": [
+    "product"
+  ]
+}
+{% endschema %}

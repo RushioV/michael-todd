@@ -1,0 +1,236 @@
+{{ 'custom-tab.css' | asset_url | stylesheet_tag }}
+
+<div class="ctm_tab_main {{ section.settings.extra_class }}">
+  <div class="page-width">
+    <div class="tabs_main_inner">
+      <div class="tab_subtitle">
+        {% if section.settings.sub_heading != blank %}
+          <h5>{{ section.settings.sub_heading }}</h5>
+        {% endif %}
+      </div>
+      <div class="tab_title">
+        {% if section.settings.heading != blank %}
+          <h2 class="text_dark_blue">{{ section.settings.heading }}</h2>
+        {% endif %}
+      </div>
+
+      <ul class="tabs" tabindex="0">
+        {% for block in section.blocks %}
+          <li class="tab-link {% if forloop.index == 1 %}current{% endif %}" data-tab="tab-{{ forloop.index }}">
+            {% if block.settings.tab_heading != blank %}
+              {{ block.settings.tab_heading }}
+            {% else %}
+              <img
+                src="{{ block.settings.image | img_url: 'master' }}"
+                alt="tab_image"
+                loading="lazy"
+                width="103"
+                height="30"
+              >
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% for block in section.blocks %}
+      <div id="tab-{{ forloop.index }}" class="tab-content {% if forloop.index == 1 %}current{% endif %}">
+        <div class="tab_left_conten_main">
+          <div class="tab_left_content">
+            {% if block.settings.tab_img != blank %}
+              <img
+                src="{{ block.settings.tab_img | img_url: 'master' }}"
+                alt="tab_image"
+                loading="lazy"
+                width="673"
+                height="673"
+              >
+            {% endif %}
+            {% if block.settings.video != blank %}
+              <video class="ctm_video" autoplay playsinline webkit-playsinline loop muted>
+                <source src="{{ block.settings.video }}" type="video/webm">
+                <source src="{{ block.settings.video }}" type="video/mp4">
+              </video>
+            {% endif %}
+            
+          </div>
+          {% if block.settings.result_text != blank %}
+            <span class="text-gray">{{ block.settings.result_text }}</span>
+          {% endif %}
+        </div>
+        <div class="tab_right_content">
+          {% if block.settings.auth_name != blank %}
+            <h6 class="tab_auth_name">{{ block.settings.auth_name }}</h6>
+          {% endif %}
+          {% if block.settings.auth_heading != blank %}
+            <div class="tab_auth_title">
+              <h3 class="text_blue_charcoal ">{{ block.settings.auth_heading }}</h3>
+            </div>
+          {% endif %}
+          <div class="star_img">
+            {% if block.settings.star_image != blank %}
+              <img
+                src="{{ block.settings.star_image | img_url:'master' }}"
+                alt="tab_star_image"
+                loading="lazy"
+                width="82"
+                height="14"
+              >
+            {% endif %}
+          </div>
+          <div class="tab_content ctm_general_content">
+            {% if block.settings.content != blank %}
+              <p>{{ block.settings.content }}</p>
+            {% endif %}
+          </div>
+
+          {% assign product = block.settings.product %}
+
+          {% if block.settings.product != blank %}
+            <div class="ctm_product">
+              <div class="img">
+                <img
+                  src="{{ product.featured_image | img_url:'master' }}"
+                  alt="tab_product"
+                  loading="lazy"
+                  width="90"
+                  height="90"
+                >
+              </div>
+              <div class="ctm_product_content">
+                {% if block.settings.product_text %}
+                  <p class="tab_product_title">{{ block.settings.product_text }}</p>
+                {% else %}
+                  <p class="tab_product_title">{{ product.title }}</p>
+                {% endif %}
+
+                {% if block.settings.button_text != blank %}
+                  <div class="btn_product_block">
+                    <a class="small_btn_dark_blue" href="{{ block.settings.button_url }}">
+                      {{- block.settings.button_text -}}
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <!-- container -->
+</div>
+
+{% schema %}
+{
+  "name": "Tab Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra class",
+      "id": "extra_class"
+    },
+    {
+      "type": "text",
+      "label": "Sub Heading",
+      "id": "sub_heading"
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Heading"
+        },
+        {
+          "type": "text",
+          "label": "tab Heading",
+          "id": "tab_heading"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "header",
+          "content": "Tab Content"
+        },
+        {
+          "type": "image_picker",
+          "label": "Tab Image",
+          "id": "tab_img"
+        },
+        {
+          "type": "url",
+          "label": "Tab Video",
+          "id": "video"
+        },
+        {
+          "type": "text",
+          "label": "Result Text",
+          "id": "result_text"
+        },
+        {
+          "type": "text",
+          "label": "Auth Name",
+          "id": "auth_name"
+        },
+        {
+          "type": "text",
+          "label": "Auth Heading",
+          "id": "auth_heading"
+        },
+        {
+          "type": "image_picker",
+          "label": "Star Image",
+          "id": "star_image"
+        },
+        {
+          "type": "html",
+          "label": "Content",
+          "id": "content"
+        },
+        {
+          "type": "header",
+          "content": "Product"
+        },
+        {
+          "type": "product",
+          "label": "Product",
+          "id": "product"
+        },
+        {
+          "type": "text",
+          "label": "Product Text",
+          "id": "product_text"
+        },
+        {
+          "type": "text",
+          "label": "Button Text",
+          "id": "button_text"
+        },
+        {
+          "type": "url",
+          "label": "Button URL",
+          "id": "button_url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tab Section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+{% assign ctm_heading = product.metafields.accentuate.iitcs_head_dropdown %}
+{% assign ctm_text = product.metafields.accentuate.iitcs_description_dropdown %}
+{% assign ctm_image = product.metafields.accentuate.iitcs_image_dropdown %}
+
+<div class="mobile_main_intro">
+  <ul class="accordion-list accordion-item">
+    {% for k in (0..4) %}
+      {% if ctm_image[k] != blank %}
+        <li class="{% if forloop.index == 0 %}ctm_active{% endif %}">
+          <div class="accordion_inner">
+            <img
+              class="mobile_intro_img"
+              src="{{ ctm_image[k][0].src }}"
+              alt="sima-icon{{ forloop.index }}"
+              loading="lazy"
+              width="636"
+              height="365"
+            >
+            <h4 class="mobile_intro_heading purple-title">{{ ctm_heading[k] }}</h4>
+          </div>
+          <div class="ctm_mobile_ans accordion-item-content">
+            <div class="mobile_intro_content">{{ ctm_text[k] }}</div>
+          </div>
+        </li>
+      {% endif %}
+    {% endfor %}
+    </ul>
+    <div class="bottom_review">
+      <div class="review_img">
+        {% if ctm_image[5][0].src %}
+          <img src="{{ ctm_image[5][0].src }}" alt="review_image_022" loading="lazy" width="80" height="80">
+        {% endif %}
+      </div>
+      <div class="right_review_content ctm_general_medium_text ">
+        <h4 class="mobile_intro_heading purple-title">{{ ctm_heading[5] }}</h4>
+        <div class="right_review_content ctm_general_medium_text">
+          {{ ctm_text[5] }}
+        </div>
+      </div>
+    </div>
+  <div class="bottom_review_mobile">
+    {% if product.metafields.accentuate.image_customer_review_iitcs != blank %}
+      <div class="review_img">
+        <img
+          src="{{ product.metafields.accentuate.image_customer_review_iitcs[0].src }}"
+          alt="review_image_0"
+          loading="lazy"
+          width="636"
+          height="365"
+        >
+      </div>
+    {% endif %}
+    {% if product.metafields.accentuate.description_customer_review_iitcs != blank %}
+      <div class="right_review_content">
+        {{ product.metafields.accentuate.description_customer_review_iitcs }}
+      </div>
+    {% endif %}
+  </div>
+</div>

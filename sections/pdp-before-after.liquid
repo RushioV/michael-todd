@@ -1,0 +1,189 @@
+{{ 'pdp-before-after.css' | asset_url | stylesheet_tag }}
+{% assign customer_image = product.metafields.accentuate.before_after_image %}
+{% assign verified_buyer = product.metafields.accentuate.clinic_verified_buyer %}
+{% if product.metafields.accentuate.clinical_section_title != blank
+  or product.metafields.accentuate.clinical_section_subtitle != blank
+%}
+  <section class="main_prodct_sec" id="clearresult">
+    <div class="page-width">
+      <div class="">
+        <div class="content_main text-center">
+          <h2 class="heading text_dark_blue">{{ product.metafields.accentuate.clinical_section_title }}</h2>
+          {% if product.metafields.accentuate.clinical_section_subtitle != blank %}
+            <div class="after_before_text ctm_general_medium_text">
+              {{ product.metafields.accentuate.clinical_section_subtitle }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="pdp-slider">
+        <div class="swiper review_slider">
+          <div class="swiper-wrapper">
+            {% for R in (0..customer_image.size) %}
+              {% if customer_image[R] != blank %}
+                <div class="swiper-slide">
+                  <div class="content_inner">
+                    <div class="clinic-customer-image">
+                      {% for image in customer_image[R] %}
+                        <video class="ctm_video_desktop" autoplay loop muted playsinline webkit-playsinline>
+                          <source src="{{ image.src }}" type="video/webm">
+                          <source src="{{ image.src }}" type="video/mp4">
+                        </video>
+                      {% endfor %}
+                    </div>
+                    <div class="clinic-customer-content">
+                      <div class="customer_buygrp">
+                        <p class="ctm_general_mid_text body_text text_dark_blue">
+                          {{ product.metafields.accentuate.reviewer_name[R] }}
+                        </p>
+                        {% if verified_buyer[R] == 'true' %}
+                          <div class="clinic-custom_buy_icon">
+                            <span class="custom_right_icon">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="14"
+                                height="13"
+                                viewBox="0 0 14 13"
+                                fill="none"
+                              >
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M7.43127 13C11.0212 13 13.9313 10.0899 13.9313 6.5C13.9313 2.91015 11.0212 0 7.43127 0C3.84142 0 0.931274 2.91015 0.931274 6.5C0.931274 10.0899 3.84142 13 7.43127 13Z" fill="#77C44F"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.306 5.00471L9.71038 4.44798C9.6287 4.37159 9.52937 4.33337 9.41261 4.33337C9.29574 4.33337 9.1964 4.37159 9.11472 4.44798L6.24138 7.1375L4.95365 5.92986C4.87188 5.85344 4.77261 5.81527 4.65584 5.81527C4.539 5.81527 4.43973 5.85344 4.35796 5.92986L3.76229 6.4866C3.68052 6.56301 3.63965 6.65582 3.63965 6.76501C3.63965 6.87411 3.68052 6.967 3.76229 7.0434L5.34783 8.52524L5.94355 9.08196C6.02527 9.15842 6.12458 9.19658 6.24138 9.19658C6.35815 9.19658 6.45745 9.15832 6.53922 9.08196L7.13493 8.52524L10.306 5.56147C10.3877 5.48505 10.4287 5.39225 10.4287 5.28307C10.4287 5.17394 10.3877 5.08113 10.306 5.00471Z" fill="white"/>
+                              </svg>
+                            </span>
+                            <span>VERIFIED BUYER</span>
+                          </div>
+                        {% endif %}
+                      </div>
+                      <div class="clinic-customer-star">
+                        {% for i in (1..product.metafields.accentuate.clinic_star[R]) %}
+                          <img
+                            class="star"
+                            src="{{ 'fillstar.svg' | asset_url }}"
+                            alt=""
+                            loading="lazy"
+                            width="500"
+                            height="500"
+                          >
+                        {% endfor %}
+                      </div>
+                      <div class="clinic-customer_review_content">
+                        <h6 class="body_text ctm_general_content">
+                          {{ product.metafields.accentuate.clinic_product_name[R] }}
+                        </h6>
+                        <div class="clinic-customercontent ctm_lass_moreblock">
+                          {{ product.metafields.accentuate.clinic_review_content[R] }}
+                        </div>
+                        <button class="read-more" onclick="toggleReadMore(this)">See more</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="btns">
+            <div class="pdp-prev">
+              {% render 'pdp-right' %}
+            </div>
+            <div class="pdp-next">
+              {% render 'pdp-left' %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pdp_counter_grid_main">
+        {% if product.metafields.accentuate.number_contents != blank %}
+          <span class="text-center ctm_general_content">{{ product.metafields.accentuate.number_contents }}</span>
+        {% endif %}
+        <div class="pdp_counter_grid">
+          {% for k in (0..product.metafields.accentuate.number.size) %}
+            {% if product.metafields.accentuate.number[k] != blank %}
+              <div class="pdp_counter_grid_block">
+                <div class="result-value">
+                  <span class="data-number count-pdp" data-number="{{ product.metafields.accentuate.number[k] }}">
+                    {{- product.metafields.accentuate.number[k] -}}</span
+                  ><span>%</span>
+                </div>
+                <div class="pdp_counter_content ctm_general_content text_dark_blue ">
+                  <p>{{ product.metafields.accentuate.number_content[k] }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="review_btn_grp">
+        {% if product.metafields.accentuate.button_url == '#' %}
+          <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% else %}
+          <a class="btn_dark_blue" href="{{ product.metafields.accentuate.button_url }}">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% endif %}
+
+        {% if product.metafields.accentuate.clinic_guarantee_text != blank %}
+          <p class="gurantee-text">{{ product.metafields.accentuate.clinic_guarantee_text }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  <script>
+    function toggleReadMore(button) {
+      var contentDiv = button.previousElementSibling;
+      contentDiv.classList.toggle('expanded');
+      if (contentDiv.classList.contains('expanded')) {
+        button.innerText = 'see less';
+      } else {
+        button.innerText = 'see more';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var customerContentDivs = document.querySelectorAll('.clinic-customercontent');
+      customerContentDivs.forEach(function (div) {
+        var content = div.querySelector('p').innerText;
+        var readMoreButton = div.nextElementSibling;
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var count = document.querySelectorAll('.count-pdp');
+      var arr = Array.from(count);
+
+      count.innerHTML = '';
+      var zero = 0;
+
+      arr.map((item) => {
+        var val = item.innerHTML;
+
+        function counter() {
+          item.innerHTML = zero++;
+          if (zero > val) {
+            clearInterval(fun);
+          }
+        }
+
+        let fun = setInterval(() => {
+          counter();
+        }, item.dataset.time / val);
+      });
+    });
+  </script>
+{% endif %}
+{% schema %}
+{
+  "name": "Before After with number",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Before After with number"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

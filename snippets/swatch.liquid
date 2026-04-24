@@ -1,0 +1,69 @@
+{% for option in product.options %}
+
+    {% assign option_handle = option | handle %}
+    {% assign option_index = forloop.index0 %}
+    
+    {% assign is_color = false %}
+    {% capture downcased_option %}{{ option | downcase }}{% endcapture %}
+    
+    {% if downcased_option contains 'color' or downcased_option contains 'colour' or downcased_option contains 'option' or downcased_option contains 'size' %}
+    {% if tab_title != '' %}
+      {% capture related_id %} product-listing-{{ tab_title | handle }}-{{ product.id }} {% endcapture %}
+    {% else %}
+    {% capture related_id %} product-listing-{{ product.id }} {% endcapture %}
+    {% endif %}
+    {% assign id = related_id %}
+    
+    <div class="col-swatch">
+      <ul data-option-index="{{ option_index }}" class="{{ option_handle }} options">
+      {% assign values = '' %}
+      {% for variant in product.variants limit: 3 %}
+
+    
+        {% assign value = variant.options[option_index] %}
+        {% capture wrapped_value %},{{ value }},{% endcapture %}
+        {% unless values contains wrapped_value %}
+        {% if variant.available %}
+        <li data-option-title="{{ value | escape }}" data-price="{{ variant.price | money | strip_html  }}" data-href="{% if variant.featured_image != blank %} {{ variant.featured_image | product_img_url: 'large' }} {% else %} {{ product.featured_image | product_img_url: 'large' }}{% endif %}" class="color {{ value | handle }} {{ option_handle }}{% if variant == product.selected_or_first_available_variant %} selected_shade {% endif %}"  >
+            <div class="col_swatch_label">
+            {% if variant.available %}
+                <span style="background-color: {{ value | split: ' ' | last | handle }}; background-image: url({{ value | handle | append: '.png' | asset_url }})">{% if downcased_option contains 'size' %} <img src="{{ variant.image.src | img_url:"master" }}" width="16px" height="16px" alt="{{ variant.image.alt}}"/> {% endif %}</span>
+            {% else %}
+                <span style="background-color: {{ value | split: ' ' | last | handle }}; background-image: url({{ value | handle | append: '.png' | asset_url }})" class="variant_disabled"></span>
+            {% endif %}
+          </div>
+        </li>
+        {% endif %}
+        {% capture values %}{{ values }}{{ wrapped_value }}{% endcapture %}
+        {% endunless %}
+
+      {% endfor %}
+      </ul>
+    </div><!-- .swatch -->
+    
+    {% endif %}
+    
+    {% endfor %}
+   
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+          // Get all variant options
+          const variantOptions = document.querySelectorAll('.pdp_ctm_6845591650394 .col-swatch .size li');
+  
+          // Get the price element
+          const dynamicPriceElement = document.querySelector('.pdp_ctm_6845591650394 .price .price-item--last .money');
+  
+          // Loop through each variant option and add click event listener
+          variantOptions.forEach(option => {
+              option.addEventListener('click', () => {
+                  // Get the price data from the selected variant
+                  const price = option.getAttribute('data-price');
+                  
+                  // Update the dynamic price element with the new price
+                  dynamicPriceElement.textContent = price;
+              });
+          });
+      });
+  </script>
+  
+  

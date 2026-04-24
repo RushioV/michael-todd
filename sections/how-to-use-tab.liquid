@@ -1,0 +1,232 @@
+{{ 'how-to-use-tab.css' | asset_url | stylesheet_tag }}
+
+<div class="howto_tab_Section scrolling-wrapper">
+  <ul class="howto_tab_block">
+    {% for block in section.blocks %}
+      {% if block.settings.tab_title != blank %}
+        <li class="howto_tab_list {% if forloop.index == 1 %}current{% endif %}" data-tab="tab-{{ forloop.index }}">
+          {{- block.settings.tab_title -}}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+
+  <div class="howto_tab_content_main">
+    <div class="howto_main_title_block">
+      <div class="page-width">
+        <div class="howto_main_title text_blue_charcoal">
+          <h1>How to Use</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-width">
+      {% for block in section.blocks %}
+        <div id="tab-{{ forloop.index }}" class="howto_tab_content">
+          <div class="tab_title_block">
+            <div class="tabtitle_inner">
+              <div class="howtab_heading">
+                <h2>{{- block.settings.tab_title -}}</h2>
+              </div>
+              {% if block.settings.user_manual_link_text != blank %}
+                <div class="howtab_subheading">
+                  <a class="How_menual_link" href="{{ block.settings.user_manual_link_url }}">
+                    <span>{{ block.settings.user_manual_link_text }}</span>
+                    <span class="ctmaero_icon">
+                      <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        class="icon ctm-icon-next"
+                        width="20"
+                        height="18"
+                        viewBox="0 0 20 18"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M12.7061 16.8453C12.1837 17.3678 11.3429 17.3678 10.8204 16.8453C10.5592 16.5841 10.4286 16.2453 10.4286 15.9024C10.4286 15.5596 10.5592 15.2208 10.8204 14.9596L15.449 10.3351L1.33469 10.3351C0.6 10.3351 -3.92332e-07 9.73918 -3.60039e-07 9.00041C-3.27746e-07 8.26163 0.595918 7.66571 1.33469 7.66571L15.449 7.66571L10.8204 3.04122C10.298 2.51877 10.298 1.67796 10.8204 1.15551C11.3429 0.633059 12.1837 0.633059 12.7061 1.15551L19.6082 8.05755C19.8612 8.30653 20 8.64531 20 9.00041C20 9.35551 19.8612 9.69429 19.6082 9.94326L12.7061 16.8453Z" fill="currentColor"></path>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              {% endif %}
+            </div>
+            <div class="ctm_chain_img">
+              <img
+                src="https://cdn.shopify.com/s/files/1/1886/5995/files/Chain-Link-Icon.png?v=1704364252"
+                width="30"
+                height="30"
+                loading="lazy"
+              >
+            </div>
+          </div>
+          <div class="tab_content_block">
+            {% assign product = block.settings.select_product %}
+            {% if product.metafields.accentuate.video_url_product %}
+              <div class="product-video">
+                {% liquid
+                  assign product_v = product.metafields.accentuate.video_url_product[0]
+                  assign productv_banner = product.metafields.accentuate.video_banner[0]
+                %}
+
+                <a class="fancyvideo-block fancybox fancybox-media fancybox.iframe" data-fancybox="video" data-type="video" data-small-btn="true" data-src="{{ product_v[0]['src'] }}">
+                  <img src="{{ productv_banner['src'] }}" class="full-video" width="1364" height="682" loading="lazy">
+
+                  <div class="videplay_btn">
+                    <img
+                      src="https://cdn.shopify.com/s/files/1/1886/5995/files/play.png?v=1704375416"
+                      width="224"
+                      height="224"
+                      loading="lazy"
+                    >
+                  </div>
+                </a>
+              </div>
+            {% endif %}
+            <div class="product-multiplevideo">
+              <div class="pro-multi">
+                {% if product.metafields.accentuate.video_main_header %}
+                  <div class="video-header">
+                    <h2>{{ product.metafields.accentuate.video_main_header }}</h2>
+                  </div>
+                {% endif %}
+                <div class="multi-video">
+                  {% liquid
+                    assign video_title = product.metafields.accentuate.video_title
+                    assign video_con = product.metafields.accentuate.video_content
+                    assign product_vurl = product.metafields.accentuate.video_url
+                    assign video_banner = product.metafields.accentuate.video_banner_image
+                  %}
+                  {% for R in (0..video_title.size) %}
+                    {% if video_title[R] != blank %}
+                      <div class="description-p">
+                        {% for image in video_banner[R] %}
+                          {% assign video_banner = image.src %}
+                        {% endfor %}
+                        {% for pvideo in product_vurl[R] %}
+                          {% assign product_vurl = pvideo.src %}
+                        {% endfor %}
+                        <a  class="m-video fancybox fancybox-media fancybox.iframe" data-fancybox="video" data-small-btn="true" data-src="{{ product_vurl }}">
+                          <img src="{{ video_banner }}" width="382" height="382" loading="lazy">
+
+                          <div class="small_videplay_btn">
+                            <img
+                              src="https://cdn.shopify.com/s/files/1/1886/5995/files/play.png?v=1704375416"
+                              width="120"
+                              height="120"
+                              loading="lazy"
+                            >
+                          </div>
+                        </a>
+
+                        <a class="main-p-heading">{{ video_title[R] }}</a>
+                        <div class="product-text">
+                          {{ video_con[R] }}
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+
+                </div>
+                <div class="howto_learnbtn">
+                  <a class="btn_dark_blue" href="{{ block.settings.link_url }}">{{ block.settings.button_label }}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $('[data-fancybox]').fancybox({
+      buttons: ['close', 'fullScreen'],
+      hash: false,
+      fullScreen: false,
+      touch: true,
+      infobar: false,
+      autoPlay: true,
+      animationEffect: true,
+      iframe: {
+        preload: false,
+      },
+      video: {
+        controls: 0,
+        showinfo: 0,
+      },
+    });
+  });
+</script>
+
+<script>
+  $(document).ready(function () {
+    $('.fancybox-video').find('video').play;
+    $('.fancybox-video').find('video').attr('autoplay', 'autoplay');
+    var vid = document.getElementsByClassName('fancybox-video');
+    function playVid() {
+      vid.play();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "How To Use Tab",
+  "tag": "section",
+  "class": "howtouse-tab-section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Title",
+      "id": "title_main"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "how_to_tab",
+      "name": "How To Tab",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Tab Title",
+          "id": "tab_title"
+        },
+        {
+          "type": "text",
+          "label": "User Manual Link Text",
+          "id": "user_manual_link_text"
+        },
+        {
+          "type": "url",
+          "label": "User Manual Link URL",
+          "id": "user_manual_link_url"
+        },
+        {
+          "type": "product",
+          "label": "Select Product",
+          "id": "select_product",
+          "info": "Product Video will get from product metafield"
+        },
+        {
+          "type": "text",
+          "label": "Button Label",
+          "id": "button_label",
+          "default": "LEARN MORE"
+        },
+        {
+          "type": "url",
+          "label": "Link Url",
+          "id": "link_url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How To Use Tab"
+    }
+  ]
+}
+{% endschema %}

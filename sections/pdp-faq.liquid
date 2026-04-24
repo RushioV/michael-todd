@@ -1,0 +1,82 @@
+{{ 'pdp-faq.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign heading = product.metafields.faq_header.heading
+%}
+
+{% if heading != blank %}
+  <div class="pdp_faq ctm_pdp_faq {{ section.settings.extra_class }}">
+    <div class="page-width">
+      {% if heading != blank %}
+        <h2 class="heading_pdpname text_dark_blue">{{ heading }}</h2>
+      {% endif %}
+      <ul class="accordion-list accordion-item">
+        {% for title in product.metafields.faqs.title %}
+          {% if title != blank %}
+            {% comment %} {% if forloop.index == 1 %}ctm_active{% endif %} {% endcomment %}
+            <li class="">
+              <div class="accordion_inner">
+                <h4 class="pdp_faq_heading ctm_general_big_text text_dark_blue ">{{ title }}</h4>
+              </div>
+              <div class="ctm_mobile_ans accordion-item-content">
+                <div class="pdp_faq_content text_blue_charcoal ctm_general_content">
+                  {{ product.metafields.faqs.text[forloop.index0] }}
+                </div>
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% if template.suffix == 'lumos-new' %}
+      <div class="review_btn_grp">
+        {% if product.metafields.accentuate.button_url == '#' %}
+          <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% else %}
+          <a class="btn_dark_blue" href="{{ product.metafields.accentuate.button_url }}">
+            {{- product.metafields.accentuate.clinic_button_text -}}
+          </a>
+        {% endif %}
+  
+        {% if product.metafields.accentuate.clinic_guarantee_text != blank %}
+          <p class="gurantee-text">{{ product.metafields.accentuate.clinic_guarantee_text }}</p>
+        {% endif %}
+      </div>
+      <div class="bottom_review">
+        {% assign review_image_4 = product.metafields.accentuate.customer_review_image_4[0] %}
+        {% if review_image_4 != blank %}
+          <div class="review_img">
+            <img src="{{ review_image_4[0].src }}" alt="review_image_05" loading="lazy" width="80" height="80">
+          </div>
+        {% endif %}
+        {% if product.metafields.accentuate.customer_review_text_4 != blank %}
+          <div class="right_review_content ctm_general_medium_text ">
+            {{ product.metafields.accentuate.customer_review_text_4 }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Product FAQ",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra Class",
+      "id": "extra_class"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Product FAQ"
+    }
+  ]
+}
+{% endschema %}

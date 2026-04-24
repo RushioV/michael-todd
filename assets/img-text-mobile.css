@@ -1,0 +1,122 @@
+body.skin-care .img-txt-mobile-main {
+  display: none;
+}
+
+@media (max-width: 575px) {
+  body.skin-care .img-txt-mobile-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 60px;
+    gap: 20px;
+    background-color: #f7f4ff;
+  }
+
+  body.skin-care .img-txt-mobile-main .img-txt-main-img img {
+    width: 70%;
+    height: auto;
+  }
+
+  body.skin-care .img-txt-mobile-main .img-txt-main-img p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--font-dark-blue);
+  }
+
+  body.skin-care .img-txt-mobile-main .ctm-img-txt-img p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 26px;
+    text-align: center;
+    color: var(--font-dark-blue);
+    font-family: 'Cambon' !important;
+    max-width: 170px;
+  }
+
+  body.skin-care .img-txt-mobile-main .img-txt-block-main {
+    position: relative;
+  }
+
+  body.skin-care
+    .img-txt-mobile-main
+    .img-txt-block-main
+    .swiper-button-prev {
+    display: block !important;
+    position: absolute;
+    top: 35%;
+    left: 10px;
+    background: none !important;
+  }
+
+  body.skin-care
+    .img-txt-mobile-main
+    .img-txt-block-main
+    .swiper-button-next {
+    display: block !important;
+    position: absolute;
+    right: -35px;
+    top: 35%;
+    background: none !important;
+  }
+
+  body.skin-care .img-txt-mobile-main .img-txt-block-main .ctm-img-txt-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body.skin-care
+    .img-txt-mobile-main
+    .img-txt-block-main
+    .swiper-button-prev:after,
+  .swiper-button-next:after {
+    color: #23004e;
+    background-color: transparent;
+    font-size: 16px;
+  }
+
+  body.skin-care
+    .img-txt-mobile-main
+    .img-txt-block-main
+    .swiper-button-next:after {
+    font-size: 16px;
+  }
+
+  body.skin-care .img-txt-mobile-main {
+    position: relative;
+  }
+
+  body.skin-care .img-txt-mobile-main .img-txt-block-main::before {
+    position: absolute;
+    content: "";
+    width: 1.5px;
+    height: 210px;
+    top: -50px;
+    left: -10px;
+    background-color: #23004e57;
+  }
+
+  body.skin-care .img-txt-mobile-main .img-txt-block-main {
+    max-width: 200px;
+  }
+
+  body.skin-care .img-txt-mobile-main .swiper-button-prev::after {
+    content: "prev" !important;
+  }
+
+  body.skin-care .img-txt-mobile-main .swiper-button-next::after {
+    content: 'next' !important;
+  }
+
+}
+
+@media (max-width: 425px) {
+  body.skin-care .img-txt-mobile-main .img-txt-block-main {
+    max-width: 185px;
+  }
+  body.skin-care .img-txt-mobile-main .img-txt-main-img img {
+    width: 100%;
+    height: auto;
+  }
+}

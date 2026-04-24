@@ -1,0 +1,81 @@
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{{ 'pdpbundle.css' | asset_url | stylesheet_tag }}
+
+{% if product.metafields.accentuate.pdp_bundle_product != blank %}
+  {% comment %}
+    {% assign bundles_title = 'products.product.bundles_title' | t %}
+  {% endcomment %}
+  {% assign bundles_title = product.metafields.accentuate.pdp_bundle_title | default: bundles_title %}
+  {% assign bundles_offtag = product.metafields.accentuate.pdp_bundle_off_tag | default: bundles_offtag %}
+  <div class="product__bundles ctm_poroduct_bundles">
+    {% if bundles_title != blank %}
+      <div class="product__bundles--heading ctm_general_content text_blue_charcoal body_text">
+        <p>{{ bundles_title }}</p>
+      </div>
+    {% endif %}
+
+    <div class="product__bundles--list">
+      {% for handle in product.metafields.accentuate.pdp_bundle_product %}
+        {% assign bundle_product = all_products[handle] %}
+        {% if bundle_product != blank %}
+          {% assign bundle_variant = bundle_product.selected_or_first_available_variant %}
+
+          <div class="product__bundles--item">
+            {% if bundles_offtag %}
+              <div class="prodct-badge-off">
+                <p>{{ bundles_offtag }}</p>
+              </div>
+            {% endif %}
+            <div class="product__bundles--image">
+              <a class="product__bundles--link" href="{{ bundle_product.url }}">
+                {% render 'image' with image: bundle_product.featured_image %}
+              </a>
+            </div>
+
+            <div class="product__bundles--content">
+              <a class="product__bundles--title ctm_general_content text_blue_charcoal" href="{{ bundle_product.url }}">
+                {{ bundle_product.title }}
+              </a>
+
+              <div class="product__bundles--price">
+                <span class="bundle_price">{{ bundle_variant.price | money }}</span>
+                <s class="bundle_compare_price">
+                  {% if bundle_variant.compare_at_price > bundle_variant.price %}
+                    <span>{{ bundle_variant.compare_at_price | money }}</span>
+                  {% endif %}
+                </s>
+              </div>
+
+              <div class="product__bundles--actions">
+                {% unless bundle_product.available %}
+                  <button class="btn_bundle btn--primary btn_dark_blue" disabled>
+                    {{ 'products.product.sold_out' | t }}
+                  </button>
+                {% else %}
+                  <product-form data-section-id="{{ section.id }}">
+                    {% form 'product',
+                      bundle_product,
+                      novalidate: 'novalidate',
+                      data-product-form: '',
+                      data-product-handle: bundle_product.handle
+                    %}
+                      <input type="hidden" name="id" data-productid="{{ product.id }}" value="{{ bundle_variant.id }}">
+                      <button
+                        class="btn btn_bundle_submit btn--primary product-form__cart-submit btn_dark_blue"
+                        data-add-to-cart
+                        name="add"
+                        type="submit"
+                      >
+                        {{ 'products.product.add_to_cart' | t }}
+                      </button>
+                    {% endform %}
+                  </product-form>
+                {% endunless %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

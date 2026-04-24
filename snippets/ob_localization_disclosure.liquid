@@ -1,0 +1,51 @@
+{%- liquid
+    unless option_values
+        assign option_values = option_names
+    endunless
+    assign selected_language = request.locale.iso_code
+
+    capture disclosure_name
+        assign label = label_name | downcase | remove: ' '
+        echo id | downcase | append: '-' | append: label
+    endcapture
+    assign side = modal_side
+   assign show_flags = false
+-%}
+<div
+        class="disclosure--root"
+        data-js-class="Disclosure"
+        data-id="{{ id | downcase }}"
+        {% if type != blank %}
+            data-type="{{ type }}"
+        {% endif %}
+>
+    {% if show_flags == true %}
+        <div class="flag_list">
+            {%- for country in localization.available_countries -%}
+                <span class="country_flags" data-country="{{ country.iso_code }}" style="display: {% if current_value == country.iso_code %}block{% else %}none{% endif %}">
+                    {% render 'flags', flag: country.iso_code %}
+                </span>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {{ selected_value }}
+    <select class="" id="{{ disclosure_name }}" name="{{ input_name }}" data-modal-side="{{ modal_side }}" show-flag="{{ show_flags }}">
+        {%- for name in option_names -%}
+            <option class="disclosure--option" value="{{ option_values[forloop.index0] | escape }}"
+            {% if option_values[forloop.index0] == current_value %} selected="selected" {% endif %}>
+                <div
+                        class="disclosure--option-link"
+                        tabindex="0"
+                        data-value="{{ option_values[forloop.index0] | escape }}"
+                        {% if option_values[forloop.index0] == current_value %}
+                            aria-current="true"
+                        {% else %}
+                            aria-current="false"
+                        {% endif %}
+                >
+                    {{ name }}
+                </div>
+            </option>
+        {%- endfor -%}
+    </select>
+</div>

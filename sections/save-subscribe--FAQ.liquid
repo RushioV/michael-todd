@@ -1,0 +1,67 @@
+{{ 'subscribe-faq.css' | asset_url | stylesheet_tag }}
+
+<div class="ctm_subscribe_faq">
+  <div class="page-width">
+    <div class="ctm_subscrib_title">
+      <h2 class="main_subscribe_title text_dark_blue">{{ section.settings.title }}</h2>
+    </div>
+    <div class="ctm_pdp_accordion {{ section.settings.extra_class }}">
+      <ul class="accordion-list">
+        {% for block in section.blocks %}
+          {% if block.settings.heading != blank %}
+            <li>
+              <div class="accordion_inner">
+                <div class="pdp_accordion_heading body_text text_blue_charcoal ctm_general_big_text">{{ block.settings.heading }}</div>
+              </div>
+              <div class="ctm_mobile_ans">
+                <div class="pdp_accordion_content body_text ctm_general_content text_blue_charcoal ">
+                  {{ block.settings.description }}
+                </div>
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": " Subscribe FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "extra_class",
+      "label": "Extra Class"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "select",
+      "name": "FAQs",
+      "settings": [
+        {
+          "id": "heading",
+          "type": "text",
+          "label": "Heading"
+        },
+        {
+          "id": "description",
+          "type": "richtext",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Subscribe FAQ"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+{% if product.metafields.accentuate.purchase_set_description != blank %}
+    <div class="purchase_main_pdp">
+        <div class="purchase_title_pdp"><a href="{{ product.metafields.accentuate.purchase_product_url }}">{{ product.metafields.accentuate.purchase_set_title }}</a></div>
+        <div class="purchase_desc_pdp"><span><p>{{ product.metafields.accentuate.purchase_set_description }}</p></span></div>
+    </div>
+{% endif %}
+<style>
+.purchase_main_pdp {
+    display: flex;
+    row-gap: 10px;
+    position: relative;
+    max-width: 100%;
+    min-width: auto;
+    align-self: stretch;
+    column-gap: 10px;
+    flex-basis: auto;
+    min-height: auto;
+    align-items: center;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+}
+.purchase_title_pdp a {
+    font-size: 18px;
+    flex-basis: auto;
+    flex-shrink: 0;
+    font-family: "Post Grotesk", sans-serif;
+    line-height: 24px;
+    overflow-wrap: break-word;
+    text-decoration: underline;
+    color: black;
+}
+.purchase_desc_pdp span p{
+    font-size: 14px;
+    flex-basis: auto;
+    text-align: center;
+    flex-shrink: 0;
+    font-family: "Post Grotesk", sans-serif;
+    line-height: 24px;
+    overflow-wrap: break-word;
+    text-align-last: center;
+    margin: 0;
+}
+</style>

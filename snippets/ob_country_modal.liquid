@@ -1,0 +1,131 @@
+<style>
+  :root
+  {
+    --ob-currency-modal-border-color: {{ settings.ob_modal_border_color }};
+    --ob-currency-modal-text-color: {{ settings.ob_modal_text_color }};
+  }
+</style>
+<link
+  type='text/css'
+  href='{{ 'ob-currency-modal.css' | asset_url }}'
+  rel='stylesheet'
+>
+{%- liquid
+  assign locale_enabled = true
+  assign region_enabled = true
+
+  for country in localization.available_countries
+    assign countries_iso_code = countries_iso_code | append: country.iso_code | append: ','
+    assign countries = countries | append: country | append: ','
+  endfor
+  assign countries = countries | split: ','
+  assign countries_iso_code = countries_iso_code | split: ','
+-%}
+<ob-modal-currency-root
+  id='ob-modal-currency-root'
+>
+  <div class='currency-modal'>
+    <div class='currency-modal-content'>
+      <div class='close-btn-container'>
+        <span class='currency-modal__close-btn'>&times;</span>
+      </div>
+      <div class='front-modal d-none'></div>
+      <div class='back-modal'>
+        <p>Change Shipping Country</p>
+        {%- capture submit_button -%}
+        <div class="currency-submit-button" data-item="button">
+          <button
+            type="submit"
+            id="submitFormButton"
+            class="btn btn--primary btn_dark_blue btn--stretch Button--primary Button--full btn-country-full"
+            onclick="setCookies()">
+            Shop Now
+          </button>
+        </div>
+      {%- endcapture -%}
+
+        {%- liquid
+          assign locale_label_t = 'currency_modal.language' | t
+          assign region_label_t = 'currency_modal.region' | t
+
+          assign id = 'modal'
+          assign side = 'back'
+
+          assign form_id = id | append: '--localization'
+          assign locale_id = id | append: '--locale'
+          assign region_id = id | append: '--region'
+
+          form 'localization', id: form_id, modal-side: side
+            if region_enabled
+              capture region_values
+                for country in localization.available_countries
+                  echo country.iso_code | append: ','
+                endfor
+              endcapture
+
+              assign region_values = region_values | split: ','
+
+              capture region_names
+                for country in localization.available_countries
+                  render 'flags', flag:country.iso_code
+                  if form_id == 'modal--localization'
+                    echo country | append: ' (' | append: country.currency.iso_code | append: ' ' | append: country.currency.symbol | append: '),'
+                  else
+                    echo country.currency.iso_code | append: ' ' | append: country.currency.symbol | append: ','
+                  endif
+                endfor
+              endcapture
+
+              assign region_names = region_names | split: ','
+
+              render 'ob_localization_disclosure', label_name: region_label_t, option_names: region_names, option_values: region_values, current_value: localization.country.iso_code, id: region_id, input_name: 'country_code', type: 'localization', form_type: form_id, modal_side: side, show_flags: block.settings.show_flag
+            endif
+
+            if locale_enabled
+              capture locale_values
+                for locale in localization.available_languages
+                  echo locale.iso_code | append: ','
+                endfor
+              endcapture
+
+              assign locale_values = locale_values | split: ','
+
+              capture locale_names
+                for locale in localization.available_languages
+                  echo locale.endonym_name | capitalize | append: ','
+                endfor
+              endcapture
+
+              assign locale_names = locale_names | split: ','
+              if form_id == 'modal--localization'
+                render 'ob_localization_disclosure', label_name: locale_label_t, option_names: locale_names, option_values: locale_values, current_value: request.locale.iso_code, id: locale_id, input_name: 'locale_code', type: 'localization', form_type: form_id, modal_side: side
+                echo submit_button
+              endif
+            endif
+          endform
+        -%}
+      </div>
+      <div class='close_modal_btn'>
+        <span class='close_modal'>
+            cancel
+        </span>
+      </div>
+    </div>
+  </div>
+</ob-modal-currency-root>
+<script src='{{ "ob-currency-modal.js" | asset_url }}' defer='defer'></script>
+<script>
+  function showCurrencySelector() {
+    const modal = document.querySelector('#ob-modal-currency-root')
+    if (modal) {
+      modal.showModal()
+    }
+  }
+</script>
+<script
+  src='{{ "ob-country-detection.js" | asset_url }}'
+  defer='defer'
+  {% if settings.ob_use_advanced_country_detection %}
+    onload='detectObCountry();'
+  {% endif %}
+></script>

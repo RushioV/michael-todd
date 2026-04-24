@@ -1,0 +1,64 @@
+{% assign ctm_heading = product.metafields.accentuate.heading_iitcs %}
+{% assign ctm_text = product.metafields.ctm_text.acf %}
+{% assign ctm_image = product.metafields.ctm_icon.acf %}
+<div class="desktop_main_intro">
+  <div class="grid_layer_inner">
+    <div class="grid_layer_left">
+      {% for k in (0..2) %}
+        {% if ctm_heading[k] != blank %}
+          <div class="grid_layer_box grid_box{{ forloop.index }}">
+            <div class="grid_content_left">
+              <h4>{{ ctm_heading[k] }}</h4>
+              <p>{{ ctm_text[k] }}</p>
+            </div>
+            {% if ctm_image[k] != blank %}
+              <div class="grid_img_right">
+                <img
+                  src="{{ ctm_image[k] }}"
+                  alt="sima-icon{{ forloop.index }}"
+                  loading="lazy"
+                  width="636"
+                  height="365"
+                >
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="grid_layer_middel">
+      {% if product.metafields.accentuate.center_image_iitcs != blank %}
+        <img
+          src="{{ product.metafields.accentuate.center_image_iitcs }}"
+          alt="sima-main-image"
+          loading="lazy"
+          width="636"
+          height="365"
+        >
+      {% endif %}
+    </div>
+    <div class="grid_layer_right">
+      {% for k in (3..5) %}
+        {% if ctm_heading[k] != blank %}
+          <div class="grid_layer_box grid_box{{ forloop.index }}">
+            <div class="grid_content_left">
+              <h4>{{ ctm_heading[k] }}</h4>
+              <p>
+                {{ ctm_text[k] }}
+              </p>
+            </div>
+            <div class="grid_img_right">
+              <img
+                src="{{ ctm_image[k] }}"
+                alt="sima-icon{{ forloop.index }}"
+                loading="lazy"
+                width="636"
+                height="365"
+              >
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

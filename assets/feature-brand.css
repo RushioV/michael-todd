@@ -1,0 +1,158 @@
+/* feature_brand.css */
+
+/* marquee text start */
+.ctm-countdown {
+  overflow: hidden;
+  margin-top: 25px;
+}
+body.skin-care .ctm-countdown {
+  margin-top: 0 !important;
+}
+
+body.skin-care .pdp_counter_grid_main span.text-center {
+  margin-bottom: 0;
+}
+
+body.skin-care .pdp_counter_grid_main span p {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+@media (min-width: 1366px) {
+  .ctm-countdown {
+    margin-top: 0px !important;
+  }
+}
+@media (min-width: 1024px) {
+  .ctm-countdown {
+    margin-top: 0px;
+  }
+}
+.ctm-countdown-slider {
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  padding: 42px 0;
+  height: 112px;
+  display: flex;
+  align-items: center;
+}
+.ctm-countdown-slider-box {
+  position: absolute;
+  display: flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation-duration: 15s;
+  animation: marquee 15s linear infinite;
+  -webkit-animation: marquee 15s linear infinite;
+  -webkit-animation-duration: 15s;
+  gap: 48px;
+}
+.ctm-countdown-slider-inner {
+  display: flex;
+  width: fit-content;
+}
+.ctm-countdown-slider-inner img {
+  width: fit-content;
+  height: 30px;
+  object-fit: contain;
+  max-width: inherit;
+}
+.ctm-countdown-slider-inner .white-text,
+.ctm-countdown .sale-ended.ctm-countdown-slider-inner {
+  color: #fff !important;
+}
+.ctm-countdown.Product_brand {
+  background: #fff;
+}
+@keyframes marquee {
+  100% {
+    transform: translateX(-500px);
+  }
+}
+@-webkit-keyframes marquee {
+  100% {
+    transform: translateX(-500px);
+  }
+}
+
+@media (max-width: 991px) {
+  .ctm-countdown-slider {
+    padding: 20px 0;
+    height: 86px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ctm-countdown-slider-box {
+    gap: 20px;
+  }
+}
+
+/* marquee text end */
+
+/* sonic smooth happy customer start */
+
+body.ctm-sonic-new-v2 .ctm-countdown .ctm-countdown-inner {
+  position: relative;
+}
+
+body.ctm-sonic-new-v2
+  .ctm-countdown
+  .ctm-countdown-inner
+  .ctm-countdown-stars-customers-main {
+  position: absolute;
+  text-align: center;
+  z-index: 2;
+  width: fit-content;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 50%, rgba(255,255,255,0) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+}
+
+body.ctm-sonic-new-v2
+  .ctm-countdown
+  .ctm-countdown-inner
+  .ctm-countdown-stars-customers-main
+  img {
+  width: 62px;
+  height: 10px;
+}
+
+body.ctm-sonic-new-v2
+  .ctm-countdown
+  .ctm-countdown-inner
+  .ctm-countdown-stars-customers-main
+  p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 30px;
+  font-family: 'Post Grotesk', sans-serif;
+}
+
+body.ctm-sonic-new-v2 .ctm-countdown {
+  padding-bottom: 30px;
+}
+
+
+@media (max-width: 425px) { 
+  body.ctm-sonic-new-v2
+  .ctm-countdown
+  .ctm-countdown-inner
+  .ctm-countdown-stars-customers-main
+  p {
+  font-weight: bold;
+  font-size: 17px;
+  line-height: 27px;
+}
+}
+
+/* sonic smooth happy customer end */

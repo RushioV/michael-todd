@@ -1,0 +1,86 @@
+{% assign pdp_slide_heading = product.metafields.accentuate.pdp_slider_slide_heading %}
+{% assign pdp_slide_img = product.metafields.accentuate.pdp_slider_luno_image %}
+{% assign pdp_slide_content = product.metafields.accentuate.pdp_slider_slide_content %}
+<div class="page-width luno-slider">
+  <div class="ctm-slider-heading">
+    <div class="ctm-header-content">
+      <h2>{{ product.metafields.accentuate.pdp_img_slider_title }}</h2>
+    </div>
+    <div class="ctm-sub-heading">
+      <p>{{ product.metafields.accentuate.pdp_img_slider_subtitle }}</p>
+    </div>
+  </div>
+  <div class="ctm-swiper-container swiper">
+    <div class="navigation-swiper">
+      <div class="swiper-button-prev">{% render 'luno-slider-aerrow-prev' %}</div>
+      <div class="swiper-button-next">{% render 'luno-slider-aerrow-next' %}</div>
+    </div>
+    <div class="swiper-wrapper">
+      {% for k in (0..3) %}
+        <div class="swiper-slide">
+          <div class="slide-content">
+            {% if pdp_slide_img[k] != blank %}
+              <img src="{{ pdp_slide_img[k][0].src }}" alt="img-fuild" loading="lazy" width="500" height="500">
+            {% endif %}
+            <div class="ctm-description">
+              {% if pdp_slide_heading[k] != blank %}
+                <h4>{{ pdp_slide_heading[k] }}</h4>
+              {% endif %}
+              {% if pdp_slide_content[k] != blank %}
+                <p>{{ pdp_slide_content[k] }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <!-- Add Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
+  {% if template.suffix == 'lumos-new' %}
+    <div class="review_btn_grp">
+      {% if product.metafields.accentuate.button_url == '#' %}
+        <a class="btn_dark_blue goto_buy_box" href="javascript:void(0)" onclick="scrollToMainProduct()">
+          {{- product.metafields.accentuate.clinic_button_text -}}
+        </a>
+      {% else %}
+        <a class="btn_dark_blue" href="{{ product.metafields.accentuate.button_url }}">
+          {{- product.metafields.accentuate.clinic_button_text -}}
+        </a>
+      {% endif %}
+
+      {% if product.metafields.accentuate.clinic_guarantee_text != blank %}
+        <p class="gurantee-text">{{ product.metafields.accentuate.clinic_guarantee_text }}</p>
+      {% endif %}
+    </div>
+    {% if product.metafields.accentuate.customer_review_text_result != blank %}
+        <div class="bottom_review">
+          {% assign review_image_5 = product.metafields.accentuate.customer_review_image_5[0] %}
+          {% if review_image_5 != blank %}
+            <div class="review_img">
+              <img src="{{ review_image_5[0].src }}" alt="review_image6" loading="lazy" width="80" height="80">
+            </div>
+          {% endif %}
+          {% if product.metafields.accentuate.customer_review_text_result != blank %}
+            <div class="right_review_content ctm_general_medium_text ">
+              {{ product.metafields.accentuate.customer_review_text_5 }}
+            </div>
+          {% endif %}
+        </div>
+    {%- endif -%}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Custom slider (PDP)",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Custom slider (PDP)"
+    }
+  ]
+}
+{% endschema %}

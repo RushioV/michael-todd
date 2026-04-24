@@ -1,0 +1,209 @@
+.related-products {
+  display: block;
+}
+.related-products__heading {
+  margin: 0 0 3rem;
+}
+
+.ctm_related_product_main .related-products {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+.ctm_related_product_main .related-products h2 {
+  margin-bottom: 25px;
+}
+.ctm_related_content p {
+  margin-top: 0px;
+  margin-bottom: 10px;
+}
+.ctm_related_slider ul {
+  padding: 0px;
+  margin: 0px;
+  list-style-type: none;
+}
+.ctm_related_slider ul li {
+  height: auto;
+}
+.ctm_related_slider .card__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ctm_related_slider .ctm_card_content .ctm_cta_block .btn_dark_blue {
+  width: calc(100% - 48px);
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
+}
+
+.ctm_related_aerogrp {
+  display: block;
+}
+
+.ctm_related_pagination {
+  display: none;
+}
+
+.ctm_related_slider .grid__items .card__media .media img {
+  object-fit: contain;
+}
+
+@media (max-width: 1365px) {
+  .ctm_related_product_main .related-products {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+}
+
+body.ctm-sonic-new-v2 .ctm_related_aerogrp {
+  display: block;
+}
+
+body.ctm-sonic-new-v2 .ctm_related_pagination {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .ctm_related_product_main .related-products {
+    padding-bottom: 30px;
+  }
+  body.ctm-sonic-new-v2 .ctm_related_product_main .related-products {
+    padding-right: 0px;
+  }
+  .ctm_related_product_main .related-products h2,
+  .ctm_related_content p {
+    padding-right: 20px;
+  }
+  body.ctm-sonic-new-v2 .ctm_related_content p {
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 320px;
+    margin-right: auto;
+    color: #666;
+    margin: unset;
+  }
+  .ctm_related_slider ul {
+    padding: 0px 0px 20px;
+  }
+}
+
+@media (max-width:768px) {
+
+  body.ctm-sonic-new-v2 .ctm_related_product_main .related-products {
+    padding-bottom: 20px;
+  }
+  body.ctm-sonic-new-v2 .ctm_related_product_main .related-products {
+    padding-right: 0px;
+  }
+  .ctm_related_product_main .related-products h2,
+  .ctm_related_content p {
+    padding-right: 20px;
+  }
+  body.ctm-sonic-new-v2 .ctm_related_content p {
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 21px;
+    max-width: 320px;
+    margin-right:auto;
+    padding-right: 10px;
+    margin: unset;
+  }
+
+
+  body.ctm-sonic-new-v2 .ctm_related_slider ul {
+    padding-top: 25px;
+  }
+  body.ctm-sonic-new-v2 .ctm_card_content .card__information {
+    padding-bottom: 50px;
+  }
+  body.ctm-sonic-new-v2 .ctm_related_aerogrp {
+    display: none;
+  }
+  body.ctm-sonic-new-v2 .ctm_related_pagination {
+    display: block;
+  }
+
+  .ctm_related_slider ul {
+    padding: 0px 0px 20px;
+  }
+}
+
+
+body.skin-care .ctm_related_aerogrp {
+  display: block;
+}
+
+body.skin-care .ctm_related_pagination {
+  display: none;
+}
+body.skin-care .ctm_related_product_main h2 {
+ margin-bottom: 15px;
+}
+body.skin-care .ctm_related_content p {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+body.skin-care .ctm_related_product_main .related-products {
+  padding-top: 0px;
+}
+body.skin-care .ctm_related_product_main .related-products {
+  padding-bottom: 40px;
+}
+
+body.skin-care .ctm_related_product_main .swiper-button-next:after,
+body.skin-care .ctm_related_product_main .swiper-button-prev:after {
+  content: none;
+}
+
+body.skin-care .ctm_related_product_main .swiper-button-next.slider__next,
+body.skin-care .ctm_related_product_main .swiper-button-prev.slider__prev {
+  width: 50px;
+  height: 50px;
+}
+
+body.skin-care .ctm_related_product_main .swiper-button-prev svg,
+body.skin-care .ctm_related_product_main .swiper-button-next svg {
+  width: 20px;
+  height: 20px;
+}
+
+body.skin-care .swiper-button-next.swiper-button-disabled,
+body.skin-care .swiper-button-prev.swiper-button-disabled {
+  opacity: 0;
+}
+
+body.skin-care .ctm_related_product_main .ctm_related_pagination {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  body.skin-care .ctm_related_product_main .swiper-button-next.slider__next,
+  body.skin-care .ctm_related_product_main .swiper-button-prev.slider__prev {
+    display: none;
+  }
+
+  body.skin-care .ctm_related_product_main .ctm_related_pagination {
+    display: block !important;
+  }
+
+  body.skin-care .ctm_related_product_main .ctm_related_slider ul {
+    padding: 0 0 60px !important;
+  }
+
+  body.skin-care .ctm_related_product_main .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background-color: transparent;
+    opacity: 100;
+  }
+
+  body.skin-care .ctm_related_product_main .swiper-pagination-bullet-active {
+    background-color: var(--font-dark-blue);
+  }
+
+  body.skin-care .ctm_related_product_main .related-products {
+    padding-bottom: 12px;
+  }
+}

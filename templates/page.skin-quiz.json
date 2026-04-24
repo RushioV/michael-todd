@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "c91faf10-4242-429e-9bbf-e9fd08b86359": {
+      "type": "Skin-quiz",
+      "settings": {
+        "heading_title": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "c91faf10-4242-429e-9bbf-e9fd08b86359"
+  ]
+}

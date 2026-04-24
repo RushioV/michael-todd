@@ -1,0 +1,24 @@
+<div class="product__reviews {{ section.settings.extra_class }}" id="product_reviews">
+  <div class="page-width">
+    {% render 'bv-ratings-review' %}
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Product Review",
+  "settings": [
+    {
+      "type": "text",
+      "id": "extra_class",
+      "label": "Extra Class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Review"
+    }
+  ]
+}
+{% endschema %}

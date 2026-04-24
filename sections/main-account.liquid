@@ -1,0 +1,192 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="customer account ctm_form section-{{ section.id }}-padding">
+  <div class="ctm_acc">
+    <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
+    <div class="ctm_logout_main_account">
+    <a href="{{ routes.account_logout_url }}">
+      <svg aria-hidden="true" focusable="false" class="icon icon-account" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 0C4.81331 0 3.65328 0.351894 2.66658 1.01118C1.67989 1.67047 0.910851 2.60754 0.456725 3.7039C0.00259973 4.80025 -0.11622 6.00665 0.115291 7.17054C0.346802 8.33443 0.918247 9.40352 1.75736 10.2426C2.59648 11.0818 3.66557 11.6532 4.82946 11.8847C5.99335 12.1162 7.19974 11.9974 8.2961 11.5433C9.39246 11.0891 10.3295 10.3201 10.9888 9.33342C11.6481 8.34673 12 7.18669 12 6C11.9982 4.40925 11.3655 2.88418 10.2406 1.75935C9.11582 0.634525 7.59075 0.00180459 6 0V0ZM3.15273 9.99147C3.39869 9.60376 3.7387 9.28454 4.14114 9.06351C4.54359 8.84248 4.9954 8.72681 5.45455 8.72727H6.54546C7.0046 8.72681 7.45641 8.84248 7.85886 9.06351C8.2613 9.28454 8.60132 9.60376 8.84727 9.99147C8.01783 10.5881 7.0219 10.9091 6.00016 10.9091C4.97843 10.9091 3.9825 10.5881 3.15306 9.99147H3.15273ZM9.66 9.25991C9.30935 8.75911 8.84325 8.35012 8.30113 8.06752C7.75901 7.78493 7.15681 7.63704 6.54546 7.63636H5.45455C4.84319 7.63704 4.24099 7.78493 3.69887 8.06752C3.15675 8.35012 2.69065 8.75911 2.34 9.25991C1.70857 8.55345 1.29508 7.67935 1.14942 6.7431C1.00377 5.80684 1.13218 4.84844 1.51915 3.98355C1.90612 3.11866 2.53512 2.38423 3.33025 1.86891C4.12538 1.35358 5.05265 1.07937 6.00016 1.07937C6.94768 1.07937 7.87495 1.35358 8.67008 1.86891C9.4652 2.38423 10.0942 3.11866 10.4812 3.98355C10.8682 4.84844 10.9966 5.80684 10.8509 6.7431C10.7053 7.67935 10.2918 8.55345 9.66033 9.25991H9.66ZM6 2.18182C5.42155 2.18247 4.86697 2.41255 4.45794 2.82157C4.04891 3.2306 3.81883 3.78518 3.81818 4.36364V4.90909C3.81818 5.48774 4.04805 6.0427 4.45722 6.45187C4.86639 6.86104 5.42135 7.09091 6 7.09091C6.57865 7.09091 7.13361 6.86104 7.54278 6.45187C7.95195 6.0427 8.18182 5.48774 8.18182 4.90909V4.36364C8.18117 3.78518 7.95109 3.2306 7.54206 2.82157C7.13303 2.41255 6.57846 2.18247 6 2.18182V2.18182ZM7.09091 4.90909C7.09091 5.19842 6.97597 5.47589 6.77139 5.68048C6.5668 5.88506 6.28933 6 6 6C5.71067 6 5.4332 5.88506 5.22861 5.68048C5.02403 5.47589 4.90909 5.19842 4.90909 4.90909V4.36364C4.90909 4.07431 5.02403 3.79683 5.22861 3.59225C5.4332 3.38766 5.71067 3.27273 6 3.27273C6.28933 3.27273 6.5668 3.38766 6.77139 3.59225C6.97597 3.79683 7.09091 4.07431 7.09091 4.36364V4.90909Z" fill="black"></path>
+      </svg>
+      {{ 'customer.log_out' | t }}
+    </a>
+      <!-- Begin Recharge code -->
+      <p><a href="/tools/recurring/get-subscription-access">Manage Subscriptions</a></p>
+      <!-- End Recharge code -->
+    </div>
+  </div>
+    
+  <div>
+    <div>
+      <h3>{{ 'customer.orders.title' | t }}</h3>
+
+      {% paginate customer.orders by 20 %}
+        {%- if customer.orders.size > 0 -%}
+          <table role="table" class="order-history">
+            <caption class="visually-hidden">
+              {{ 'customer.orders.title' | t }}
+            </caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th id="ColumnOrder" scope="col" role="columnheader">{{ 'customer.orders.order_number' | t }}</th>
+                <th id="ColumnDate" scope="col" role="columnheader">{{ 'customer.orders.date' | t }}</th>
+                <th id="ColumnPayment" scope="col" role="columnheader">{{ 'customer.orders.payment_status' | t }}</th>
+                <th id="ColumnFulfillment" scope="col" role="columnheader">
+                  {{ 'customer.orders.fulfillment_status' | t }}
+                </th>
+                <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.orders.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {%- for order in customer.orders -%}
+                <tr role="row">
+                  <td
+                    id="RowOrder"
+                    role="cell"
+                    headers="ColumnOrder"
+                    data-label="{{ 'customer.orders.order_number' | t }}"
+                  >
+                    <a
+                      href="{{ order.customer_url }}"
+                      aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
+                    >
+                      {{ order.name }}
+                    </a>
+                  </td>
+                  <td headers="RowOrder ColumnDate" role="cell" data-label="{{ 'customer.orders.date' | t }}">
+                    {{ order.created_at | time_tag: format: 'date' }}
+                  </td>
+                  <td
+                    headers="RowOrder ColumnPayment"
+                    role="cell"
+                    data-label="{{ 'customer.orders.payment_status' | t }}"
+                  >
+                    {{ order.financial_status_label }}
+                  </td>
+                  <td
+                    headers="RowOrder ColumnFulfillment"
+                    role="cell"
+                    data-label="{{ 'customer.orders.fulfillment_status' | t }}"
+                  >
+                    {{ order.fulfillment_status_label }}
+                  </td>
+                  <td headers="RowOrder ColumnTotal" role="cell" data-label="{{ 'customer.orders.total' | t }}">
+                    {{ order.total_net_amount | money_with_currency }}
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- else -%}
+          <p>{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          {%- if paginate.parts.size > 0 -%}
+            <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+              <ul role="list">
+                {%- if paginate.previous -%}
+                  <li>
+                    <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+                      </svg>
+                    </a>
+                  </li>
+                {%- endif -%}
+
+                {%- for part in paginate.parts -%}
+                  <li>
+                    {%- if part.is_link -%}
+                      <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                        {{- part.title -}}
+                      </a>
+                    {%- else -%}
+                      {%- if part.title == paginate.current_page -%}
+                        <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                          {{- part.title -}}
+                        </span>
+                      {%- else -%}
+                        <span>{{ part.title }}</span>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+
+                {%- if paginate.next -%}
+                  <li>
+                    <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+                      </svg>
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        {%- endif -%}
+      {% endpaginate %}
+    </div>
+
+    <div>
+      <h3>{{ 'customer.account.details' | t }}</h3>
+
+      {{ customer.default_address | format_address }}
+
+      <a href="{{ routes.account_addresses_url }}">
+        {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
+      </a>
+
+      <!-- Begin Recharge code -->
+        <p><a href="/tools/recurring/get-subscription-access">Manage Subscriptions</a></p>
+      <!-- End Recharge code -->
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-account.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

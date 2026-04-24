@@ -1,0 +1,81 @@
+{{ 'timeless-elixir.css' | asset_url | stylesheet_tag }}
+{% assign customer_image = product.metafields.accentuate.ingrediants_image %}
+{% assign knu_image_title = product.metafields.accentuate.ingrediants_title %}
+{% assign knu_image_content = product.metafields.accentuate.knu_ingrediants_content %}
+
+{% assign verified_buyer = product.metafields.accentuate.clinic_verified_buyer %}
+<section>
+  <div class="pdp-slider-timeless">
+    <div class="page-width">
+      <div class="content_main">
+        <h4 class="heading text_dark_charcol body_text">{{ product.metafields.accentuate.knu_subtitle }}</h4>
+        <h2 class="heading text_dark_blue">{{ product.metafields.accentuate.knu_title }}</h2>
+        {{ product.metafields.accentuate.knu_content }}
+      </div>
+
+      <div class="swiper timeless_slider">
+        <div class="swiper-wrapper">
+          {% for R in (0..customer_image.size) %}
+            {% if customer_image[R] != blank %}
+              <div class="swiper-slide">
+                <div class="timeless-inner">
+                  <div class="content_inner">
+                    <div class="clinic-customer-image">
+                      {% for image in customer_image[R] %}
+                        <img src="{{ image.src }}" alt="img-fuild" loading="lazy" width="100%" height="100%">
+                      {% endfor %}
+                    </div>
+                  </div>
+                  <div class="timeless-content">
+                    {% for title in knu_image_title[R] %}
+                      <h4>{{ title }}</h4>
+                    {% endfor %}
+                    {% for content in knu_image_content[R] %}
+                      <p>{{ content }}</p>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="btns">
+          <div class="pdp-prev">
+            {% render 'pdp-right' %}
+          </div>
+          <div class="pdp-next">
+            {% render 'pdp-left' %}
+          </div>
+        </div>
+      </div>
+      <div class="bottom_review">
+        {% assign review_image = product.metafields.accentuate.customer_review_image_5[0] %}
+        {% if review_image != blank %}
+          <div class="review_img">
+            <img src="{{ review_image[0].src  }}" alt="review_image_03" loading="lazy" width="80" height="80">
+          </div>
+        {% endif %}
+        {% if product.metafields.accentuate.customer_review_text_5 != blank %}
+          <div class="right_review_content ctm_general_medium_text ">
+            {{ product.metafields.accentuate.customer_review_text_5 }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Timeless Elixir",
+  "tag": "section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Timeless Elixir"
+    }
+  ]
+}
+{% endschema %}

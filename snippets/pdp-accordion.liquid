@@ -1,0 +1,60 @@
+{{ 'pdp-accordion.css' | asset_url | stylesheet_tag }}
+
+{% assign ctm_heading = product.metafields.accentuate.accordion_heading %}
+{% assign ctm_text = product.metafields.accentuate.accordion_content %}
+{% assign viddy_text = product.metafields.accentuate.iframe_tag %}
+
+<div class="ctm_pdp_accordion {{ extra-class }}">
+  <ul id="pdp-accordion" class="accordion-list">
+    {% for k in (0..ctm_heading.size) %}
+      {% if ctm_heading[k] != blank %}
+        <li class="ctm_{{ ctm_heading[k] | handle }} accordon_item_v2_pdp">
+          <div class="accordion_inner">
+            <div class="pdp_accordion_heading body_text text_blue_charcoal">{{ ctm_heading[k] }}</div>
+          </div>
+          <div class="ctm_mobile_ans">
+            <div class="pdp_accordion_content">
+              {% if viddy_text[k] != blank %}
+                {{ viddy_text[k] }}
+              {% else %}
+                {{ ctm_text[k] }}
+              {% endif %}
+            </div>
+          </div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $('[data-fancybox]').fancybox({
+      buttons: ['close', 'fullScreen'],
+      hash: false,
+      fullScreen: false,
+      touch: true,
+      infobar: false,
+      autoPlay: true,
+      animationEffect: true,
+      iframe: {
+        preload: false,
+      },
+      video: {
+        controls: 0,
+        showinfo: 0,
+      },
+    });
+  });
+</script>
+
+<script>
+  $(document).ready(function () {
+    $('.fancybox-video').find('video').play;
+    $('.fancybox-video').find('video').attr('autoplay', 'autoplay');
+    var vid = document.getElementsByClassName('fancybox-video');
+    function playVid() {
+      vid.play();
+    }
+  });
+</script>

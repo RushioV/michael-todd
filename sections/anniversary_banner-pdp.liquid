@@ -1,0 +1,83 @@
+      <style>
+        .anniversary-mobile{
+          display:none;
+        }
+        .anniversary-desktop img{
+            width: 100%;
+        }
+        @media only screen and (max-width: 575px)  {
+          .anniversary-desktop{
+            display:none;
+          }
+          .anniversary-mobile{
+            display: block;
+          }
+          .anniversary-mobile img{
+              width: 100%;
+          }
+        }
+      </style>
+  
+        <section id="{{ section.id }}" class="anniversary-banner__container">
+          {% if collection.metafields.custom.collection_banner_image and collection.metafields.custom.mobile_collection_banner_image %}
+              <div class="anniversary-banner__main">
+                {% if collection.metafields.custom.collection_banner_image %}
+                  <div class="anniversary-desktop">
+                  <img src="{{ collection.metafields.custom.collection_banner_image | img_url: 'master' }}" alt="{{ collection.metafields.custom.collection_banner_image.alt }}" loading="lazy" width="" height="" />
+                  </div>
+                {% endif %}  
+                {% if collection.metafields.custom.mobile_collection_banner_image %}
+                  <div class="anniversary-mobile">
+                  <img src="{{ collection.metafields.custom.mobile_collection_banner_image | img_url: 'master' }}" alt="{{ collection.metafields.custom.mobile_collection_banner_image.alt }}" loading="lazy" width="" height="" />
+                  </div>
+                {% endif %}
+              </div>
+          {% else %}
+              {% if section.settings.banner_url_link-v2 %}
+                <a href="{{ section.settings.banner_url_link-v2 }}">
+              {% endif %}
+                  <div class="anniversary-banner__main">
+                    {% if section.settings.desktop_image %}
+                      <div class="anniversary-desktop">
+                      <img src="{{ section.settings.desktop_image | img_url: 'master' }}" alt="{{ section.settings.desktop_image.alt }}" loading="lazy" width="" height="" />
+                      </div>
+                    {% endif %}  
+                    {% if section.settings.mobile_image %}
+                      <div class="anniversary-mobile">
+                      <img src="{{ section.settings.mobile_image | img_url: 'master' }}" alt="{{ section.settings.mobile_image.alt }}" loading="lazy" width="" height="" />
+                      </div>
+                    {% endif %}
+                  </div>
+              {% if section.settings.banner_url_link-v2 %}
+                </a>
+              {% endif %}
+          {% endif %}
+        </section>
+  
+  {% schema %}
+    {
+      "name": "Anniversary Banner PDP",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Desktop Image",
+          "id": "desktop_image"
+        },
+        {
+          "type": "image_picker",
+          "label": "Mobile Image",
+          "id": "mobile_image"
+        },
+        {
+          "type": "url",
+          "id": "banner_url_link-v2",
+          "label": "Banner URL"
+        }
+      ],
+      "presets": [
+        {
+          "name": "Anniversary Banner PDP"
+        }
+      ]
+    }
+  {% endschema %} 

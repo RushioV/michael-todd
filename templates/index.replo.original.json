@@ -1,0 +1,670 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "22cf8b65-dc13-4391-9183-858d47353f48": {
+      "type": "slideshow",
+      "blocks": {
+        "86889304-918a-460c-b5e1-e5d927df9c40": {
+          "type": "image-with-text",
+          "settings": {
+            "desk_banner_url": "https:\/\/michaeltoddbeauty.com\/collections\/all",
+            "mobi_banner_url": "https:\/\/michaeltoddbeauty.com\/collections\/all",
+            "grid_img_one": "shopify:\/\/shop_images\/image003_72018fb8-5238-486f-aff8-d6a8b0f545d6.jpg",
+            "first_url": "https:\/\/michaeltoddbeauty.com\/products\/sonicsmooth-pro",
+            "grid_img_second": "shopify:\/\/shop_images\/toddY6_Fin_layers_Bright_1_da9242a6-0c91-4c97-9316-46b2cb44c04d.png",
+            "second_url": "shopify:\/\/products\/sonicskim",
+            "grid_img_third": "shopify:\/\/shop_images\/toddY3_Fin_layers_bright_1_1_0fd9ebe1-9285-46ba-beff-9d2be33c4eb8.png",
+            "third_url": "",
+            "grid_img_fourth": "shopify:\/\/shop_images\/serum_rough_2_5-3_11945ea9-317e-4ce1-bc35-ce74d3c29aff.jpg",
+            "fourth_url": "https:\/\/michaeltoddbeauty.com\/products\/knu-serum",
+            "layout": "right",
+            "desktop_video": "",
+            "mobile_video": "",
+            "star_text": "5,000+ 5-Star Reviews",
+            "title": "Elevate Your Self Care Routine",
+            "subtitle": "Simple and effective award-winning beauty tools backed by science for whatever your routine looks like.",
+            "new_button_label": "SHOP NOW",
+            "new_link": "https:\/\/michaeltoddbeauty.com\/collections\/all",
+            "bottom_img1": "shopify:\/\/shop_images\/Allure_2021_1.svg",
+            "bottom_img2": "shopify:\/\/shop_images\/Yahoo_DIBs_award_4c40fd8f-84ef-4a47-b9d6-84e69a999b95.png",
+            "bottom_img3": "shopify:\/\/shop_images\/Cosmoprof_Trendsetter_Badge_1.svg",
+            "bottom_img4": "shopify:\/\/shop_images\/BELLA2021WINNER_101.svg"
+          }
+        }
+      },
+      "block_order": [
+        "86889304-918a-460c-b5e1-e5d927df9c40"
+      ],
+      "settings": {
+        "extra_class": "ctm_homebanner",
+        "layout": "full_bleed",
+        "slide_height": "medium",
+        "slider_visual": "counter",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "slideshow_4crDw6": {
+      "type": "slideshow",
+      "blocks": {
+        "image_with_text_AQej37": {
+          "type": "image-with-text",
+          "settings": {
+            "desktop_image": "shopify:\/\/shop_images\/wide_couple_pool_1_comp_1.png",
+            "desk_banner_url": "https:\/\/michaeltoddbeauty.com\/collections\/all",
+            "mobile_image": "shopify:\/\/shop_images\/wide_couple_pool_1_3.png",
+            "mobi_banner_url": "https:\/\/michaeltoddbeauty.com\/collections\/all",
+            "first_url": "",
+            "second_url": "",
+            "third_url": "",
+            "fourth_url": "",
+            "layout": "right",
+            "desktop_video": "",
+            "mobile_video": "",
+            "star_text": "5,000+ 5-Star Reviews",
+            "title": "Permanent Hair Removal in 4 Weeks Guaranteed with the Lumos IPL",
+            "subtitle": "Unveil silky-smooth, hair-free skin and shine all summer long with the strongest and safest IPL on the market!",
+            "new_button_label": "GET ACCESS NOW",
+            "new_link": "https:\/\/michaeltoddbeauty.com\/collections\/all",
+            "bottom_img1": "shopify:\/\/shop_images\/Allure_2021_1.svg",
+            "bottom_img2": "shopify:\/\/shop_images\/Yahoo_DIBs_award_4c40fd8f-84ef-4a47-b9d6-84e69a999b95.png",
+            "bottom_img3": "shopify:\/\/shop_images\/Cosmoprof_Trendsetter_Badge_1.svg",
+            "bottom_img4": "shopify:\/\/shop_images\/BELLA2021WINNER_101.svg"
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_AQej37"
+      ],
+      "disabled": true,
+      "settings": {
+        "extra_class": "ctm_homebanner",
+        "layout": "full_bleed",
+        "slide_height": "medium",
+        "slider_visual": "counter",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "09a93a2b-1321-4aba-ac48-12cafb080af2": {
+      "type": "featured-brand",
+      "blocks": {
+        "c9bea13c-4bdf-40c2-b859-0e4d32dbbc21": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/InStyle_646747a8-19b9-41a5-b984-41c70946469b.svg",
+            "brand_name": "instyle"
+          }
+        },
+        "eaf837a8-5b7f-4000-b172-0d099dec3b69": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Vogue_86cec4bc-e3b2-40b4-982c-42b0b8014eb9.svg",
+            "brand_name": "vogue"
+          }
+        },
+        "7241f06d-69e6-4126-89e1-f28cffd729eb": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/byrdie-logo.svg",
+            "brand_name": "byrdie"
+          }
+        },
+        "ed291286-4424-4b53-b71e-6ab7dd68b906": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Allure_logo_95acee81-9398-4e68-a901-3f41c89372c5.svg",
+            "brand_name": "allure"
+          }
+        },
+        "1057bd17-ec0b-490d-8afb-08b8ef94401f": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/InStyle_646747a8-19b9-41a5-b984-41c70946469b.svg",
+            "brand_name": "instyle"
+          }
+        },
+        "e1d0ff06-2108-48bf-bfe2-a220e695fca4": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Vogue_86cec4bc-e3b2-40b4-982c-42b0b8014eb9.svg",
+            "brand_name": "vogue"
+          }
+        },
+        "5a8671a4-026f-4ad0-883f-feb2dd78f37a": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/byrdie-logo.svg",
+            "brand_name": "byrdie"
+          }
+        },
+        "c05d15cc-214e-4e66-a519-8718e0e5a2d1": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Allure_logo_95acee81-9398-4e68-a901-3f41c89372c5.svg",
+            "brand_name": "allure"
+          }
+        },
+        "a96269b0-11e6-4590-bc2c-6de2fd5f3f0e": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/InStyle_646747a8-19b9-41a5-b984-41c70946469b.svg",
+            "brand_name": "instyle"
+          }
+        },
+        "eb8d9fba-52de-4d39-baa3-13ce35470530": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Vogue_86cec4bc-e3b2-40b4-982c-42b0b8014eb9.svg",
+            "brand_name": "vogue"
+          }
+        },
+        "acae2d1f-9ce8-4c94-9733-aa4241a206c5": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/byrdie-logo.svg",
+            "brand_name": "byrdie"
+          }
+        },
+        "ca4a42d7-32a6-4f04-9504-03b2b114847e": {
+          "type": "content",
+          "settings": {
+            "brand_image": "shopify:\/\/shop_images\/Allure_logo_95acee81-9398-4e68-a901-3f41c89372c5.svg",
+            "brand_name": "allure"
+          }
+        }
+      },
+      "block_order": [
+        "c9bea13c-4bdf-40c2-b859-0e4d32dbbc21",
+        "eaf837a8-5b7f-4000-b172-0d099dec3b69",
+        "7241f06d-69e6-4126-89e1-f28cffd729eb",
+        "ed291286-4424-4b53-b71e-6ab7dd68b906",
+        "1057bd17-ec0b-490d-8afb-08b8ef94401f",
+        "e1d0ff06-2108-48bf-bfe2-a220e695fca4",
+        "5a8671a4-026f-4ad0-883f-feb2dd78f37a",
+        "c05d15cc-214e-4e66-a519-8718e0e5a2d1",
+        "a96269b0-11e6-4590-bc2c-6de2fd5f3f0e",
+        "eb8d9fba-52de-4d39-baa3-13ce35470530",
+        "acae2d1f-9ce8-4c94-9733-aa4241a206c5",
+        "ca4a42d7-32a6-4f04-9504-03b2b114847e"
+      ],
+      "settings": {
+        "extra-class": "crm_main_brand",
+        "bg_color": "#200340",
+        "number": "",
+        "customer_text": ""
+      }
+    },
+    "b6ed62a4-992d-482d-be5e-5ffaf1e2b36d": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "extra_class": "ctm_home_viddytag",
+        "custom_liquid": "<viddy-tag data-taghash=\"68114ea5-6fe4-46f1-8787-ea3bfeb7d397\"><\/viddy-tag>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "ef067e5f-ab9b-4f4c-9edc-b04d782c9066": {
+      "type": "collection-list",
+      "blocks": {
+        "template--15094106521690__ef067e5f-ab9b-4f4c-9edc-b04d782c9066-featured_collection-1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/Rectangle_28.jpg",
+            "collection_text": "Hydrating moisturizer",
+            "collection_button": "",
+            "collection": "moisturizers"
+          }
+        },
+        "template--15094106521690__ef067e5f-ab9b-4f4c-9edc-b04d782c9066-featured_collection-2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/Rectangle_28.jpg",
+            "collection_text": "Hydrating moisturizer",
+            "collection_button": "",
+            "collection": "acne-blemish"
+          }
+        },
+        "template--15094106521690__ef067e5f-ab9b-4f4c-9edc-b04d782c9066-featured_collection-3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/Rectangle_28.jpg",
+            "collection_text": "Hydrating moisturizer",
+            "collection_button": "",
+            "collection": "anti-aging-1"
+          }
+        },
+        "dc63830f-f787-404b-99b2-3a6ef8120928": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/Rectangle_28.jpg",
+            "collection_text": "Hydrating moisturizer",
+            "collection_button": "",
+            "collection": "body-butters"
+          }
+        },
+        "c43bc8ba-d56e-4f36-9aaa-cd62f1a61c50": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/Rectangle_28.jpg",
+            "collection_text": "Hydrating moisturizer",
+            "collection_button": "",
+            "collection": "alexandrea-garza-regimens"
+          }
+        }
+      },
+      "block_order": [
+        "template--15094106521690__ef067e5f-ab9b-4f4c-9edc-b04d782c9066-featured_collection-1",
+        "template--15094106521690__ef067e5f-ab9b-4f4c-9edc-b04d782c9066-featured_collection-2",
+        "template--15094106521690__ef067e5f-ab9b-4f4c-9edc-b04d782c9066-featured_collection-3",
+        "dc63830f-f787-404b-99b2-3a6ef8120928",
+        "c43bc8ba-d56e-4f36-9aaa-cd62f1a61c50"
+      ],
+      "disabled": true,
+      "settings": {
+        "extra_class": "",
+        "star_text": "",
+        "title": "",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 5,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "3d2fdb25-eb89-4f10-9b11-df2cb09bb1c2": {
+      "type": "featured-product-tab",
+      "blocks": {
+        "2f3ffa1b-9ecd-4c0f-82ea-d5d6604be0d1": {
+          "type": "product",
+          "settings": {
+            "collection_name": "Tools",
+            "select_collection": "beauty-tools"
+          }
+        },
+        "b0da0062-2c38-4c13-9b03-99585d715101": {
+          "type": "product",
+          "settings": {
+            "collection_name": "Starter Sets",
+            "select_collection": "starter-sets"
+          }
+        }
+      },
+      "block_order": [
+        "2f3ffa1b-9ecd-4c0f-82ea-d5d6604be0d1",
+        "b0da0062-2c38-4c13-9b03-99585d715101"
+      ],
+      "settings": {
+        "star_text": "",
+        "heading": "",
+        "show_secondary_image": true
+      }
+    },
+    "72fec222-3d95-42a4-8a82-74a4fe2eda4c": {
+      "type": "custom-tab",
+      "blocks": {
+        "211aa9f6-a391-4d66-b48a-3763146443b0": {
+          "type": "tab",
+          "settings": {
+            "tab_heading": "INSTANT GLOW",
+            "video": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/e8d99e93afd94392bcaced9eb5d8b9f6.webm",
+            "result_text": "",
+            "auth_name": "Mel, 47",
+            "auth_heading": "\"It's truly an amazing product!\"",
+            "star_image": "shopify:\/\/shop_images\/STAR.svg",
+            "content": "\"I absolutely love this. I've tried other dermaplaning tools before but I never felt a difference and it just felt too complicated to use. But the Sonicsmooth left my skin feeling so soft and it's super easy to use.\"",
+            "product": "sonicsmooth",
+            "product_text": "Sonic Dermaplaning 2 in 1 Facial Exfoliation & Peach Fuzz Hair Removal System",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify:\/\/products\/sonicsmooth"
+          }
+        },
+        "tab_pbnbnc": {
+          "type": "tab",
+          "settings": {
+            "tab_heading": "ANTI-AGING SKINCARE",
+            "video": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/a435b61e89184e2b90baecff0786ef63.webm",
+            "result_text": "",
+            "auth_name": "Jennifer, 59",
+            "auth_heading": "\"The best I've ever used! And I tried many.\"",
+            "star_image": "shopify:\/\/shop_images\/STAR.svg",
+            "content": "\"After using KNU cream for only two weeks I noticed my face was softer and smoother. Over the years I have tried many different facial creams but by far, KNU has definitely shown the most results. I was so impressed that I purchased KNU Cream and KNU Serum for my sister and she too loved it!\"",
+            "product": "knu-ageless-duo",
+            "product_text": "Anti-aging Face Lift Cream & Serum",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify:\/\/products\/knu-ageless-duo"
+          }
+        },
+        "8b24819d-3732-45c2-95af-22b687c5c7c9": {
+          "type": "tab",
+          "settings": {
+            "tab_heading": "CLEANSING PERFECTED",
+            "tab_img": "shopify:\/\/shop_images\/soniclear_blue_light_img.jpg",
+            "video": "",
+            "result_text": "",
+            "auth_name": "Deep cleans, evens, and firms skin",
+            "auth_heading": "Cleanse 7x times better than with hands alone",
+            "content": "Powerful yet gentle sonic cleansing technology, antimicrobial-protected brush bristles, USB rechargeable travel-friendly form factor, numerous beautiful color and patterns .. Soniclear has it all.",
+            "product": "soniclear",
+            "product_text": "Sonic Facial Cleansing Brush With Antimicrobial Bristles for Anti-Aging & Exfoliating",
+            "button_text": "LEARN MORE",
+            "button_url": "shopify:\/\/products\/soniclear"
+          }
+        },
+        "a4495ddb-4814-47d1-a949-9a2c8b42651f": {
+          "type": "tab",
+          "settings": {
+            "tab_heading": "BEST-SELLING BUNDLE",
+            "tab_img": "shopify:\/\/shop_images\/next-level-skincare-2.jpg",
+            "video": "",
+            "result_text": "",
+            "auth_name": "Take your beauty routine further",
+            "auth_heading": "Hydraskim: our vanity facial steamer & facial spatula bundle",
+            "content": "The Hydrasteamer uses the power of nano ionic steam to clear pores and soften the skin to allow for better pore extraction with the Sonicskim facial spatula. This bundle leaves your skin with a hydrated and detoxified complexion.",
+            "product": "hydraskim",
+            "product_text": "Vanity Facial Steamer & Facial Spatula Bundle",
+            "button_text": "SHOP NOW",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "211aa9f6-a391-4d66-b48a-3763146443b0",
+        "tab_pbnbnc",
+        "8b24819d-3732-45c2-95af-22b687c5c7c9",
+        "a4495ddb-4814-47d1-a949-9a2c8b42651f"
+      ],
+      "settings": {
+        "extra_class": "",
+        "sub_heading": "",
+        "heading": "Science Based, Clinically Proven."
+      }
+    },
+    "custom_liquid_EmPAMk": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "extra_class": "",
+        "custom_liquid": "",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "d413ad0c-6900-44ed-bb99-6a322da63f21": {
+      "type": "image-text-tab",
+      "blocks": {
+        "94e5e427-dccf-4da5-b3ac-fdcf79879177": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Allure_logo_1.svg",
+            "text": "\"This was easy and painless to use and so much faster than other at-home dermaplaners I've tried.\"",
+            "star_text": "",
+            "button_text": "Shop",
+            "button_url": "shopify:\/\/products\/sonicsmooth-pro",
+            "product": "sonicsmooth-pro"
+          }
+        },
+        "a7008c1e-76c5-45bc-8fd7-acc1f4211e15": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Vogue_logo.svg",
+            "text": "\"The face brush head's [Soniclear Petite] 20,000 perfectly buffed bristle tips are engineered as micro-brooms to deep-pore cleanse and sweep away impurities.\"",
+            "star_text": "",
+            "button_text": "Shop THE ULTIMATE CLEANSING TOOL",
+            "button_url": "",
+            "product": "soniclear"
+          }
+        },
+        "53ad5ed5-1615-47f6-8509-aa714a236095": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Cosmopolitan_e852cc02-5762-44bd-9d3c-bb7984f9746c.svg",
+            "text": "\"The cool thing about this microdermabrasion device [Sonic Refresher] is that it has a 'wet' mode - as it exfoliates your skin (shoutout to the diamond tip and ultra-powerful suction) the device releases a super-fine mist.\"",
+            "star_text": "",
+            "button_text": "Shop",
+            "button_url": "",
+            "product": "sonic-refresher"
+          }
+        },
+        "ebdd53aa-9018-4a1f-9866-07d80dd8903b": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/people-magazine_1.svg",
+            "text": "\"If you're using your fingers to apply your skincare products, chances are you're not getting their ultimate effects. But with a few swipes of this tool [Sonic Eraser Pro], they'll penetrate deeper into your pores, ultimately maximizing their ingredients' benefits. \"",
+            "star_text": "",
+            "button_text": "Shop",
+            "button_url": "",
+            "product": "sonic-eraser-pro"
+          }
+        },
+        "dcafb150-4701-43ce-9c23-726e97b35fd6": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/The_Strategist_Logo_1.svg",
+            "text": "\"I can't recommend it enough. It [Sonicsmooth] leaves my skin hair-free, insanely soft and smooth, and unlike many dermaplaning tools I've used in the past, it never irritates my breakout-prone skin.\"",
+            "star_text": "",
+            "button_text": "Shop dermaplaning perfection",
+            "button_url": "",
+            "product": "sonicsmooth"
+          }
+        }
+      },
+      "block_order": [
+        "94e5e427-dccf-4da5-b3ac-fdcf79879177",
+        "a7008c1e-76c5-45bc-8fd7-acc1f4211e15",
+        "53ad5ed5-1615-47f6-8509-aa714a236095",
+        "ebdd53aa-9018-4a1f-9866-07d80dd8903b",
+        "dcafb150-4701-43ce-9c23-726e97b35fd6"
+      ],
+      "custom_css": [
+
+      ],
+      "settings": {
+        "extra_class": "",
+        "heading": ""
+      }
+    },
+    "d612fd11-e6fd-43f6-addc-e6b758f3703f": {
+      "type": "collection-list",
+      "blocks": {
+        "template--15094106521690__d612fd11-e6fd-43f6-addc-e6b758f3703f-featured_collection-1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/sub-category-img1.jpg",
+            "collection_text": "Acne & Blemish",
+            "collection_button": "Shop Now",
+            "collection": "acne-blemish"
+          }
+        },
+        "template--15094106521690__d612fd11-e6fd-43f6-addc-e6b758f3703f-featured_collection-2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/sub-category-img2.jpg",
+            "collection_text": "Anti-Aging",
+            "collection_button": "Shop Now",
+            "collection": "anti-aging-1"
+          }
+        },
+        "template--15094106521690__d612fd11-e6fd-43f6-addc-e6b758f3703f-featured_collection-3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/sub-category-img3.jpg",
+            "collection_text": "Dark Spots",
+            "collection_button": "Shop Now",
+            "collection": "dark-spots"
+          }
+        },
+        "e3b90c6c-21b6-46bb-a2c5-0a1b3fa84d41": {
+          "type": "featured_collection",
+          "settings": {
+            "collection_image": "shopify:\/\/shop_images\/sub-category-img4.jpg",
+            "collection_text": "Hair Removal",
+            "collection_button": "Shop Now",
+            "collection": "hair-removal-1"
+          }
+        }
+      },
+      "block_order": [
+        "template--15094106521690__d612fd11-e6fd-43f6-addc-e6b758f3703f-featured_collection-1",
+        "template--15094106521690__d612fd11-e6fd-43f6-addc-e6b758f3703f-featured_collection-2",
+        "template--15094106521690__d612fd11-e6fd-43f6-addc-e6b758f3703f-featured_collection-3",
+        "e3b90c6c-21b6-46bb-a2c5-0a1b3fa84d41"
+      ],
+      "settings": {
+        "extra_class": "",
+        "star_text": "",
+        "title": "Shop By Concern",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "c4ab1649-9682-4434-94e2-7f87b33046bd": {
+      "type": "image-with-text",
+      "blocks": {
+        "template--15094106521690__c4ab1649-9682-4434-94e2-7f87b33046bd-heading-1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Not sure which solution is right for you?",
+            "heading_size": "h2"
+          }
+        },
+        "template--15094106521690__c4ab1649-9682-4434-94e2-7f87b33046bd-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Find out what we recommend for you and your skin.<\/p>",
+            "text_style": "body"
+          }
+        },
+        "template--15094106521690__c4ab1649-9682-4434-94e2-7f87b33046bd-button-1": {
+          "type": "button",
+          "settings": {
+            "button_label": "Take the Quiz",
+            "button_link": "shopify:\/\/pages\/skin-quiz",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "template--15094106521690__c4ab1649-9682-4434-94e2-7f87b33046bd-heading-1",
+        "template--15094106521690__c4ab1649-9682-4434-94e2-7f87b33046bd-text-1",
+        "template--15094106521690__c4ab1649-9682-4434-94e2-7f87b33046bd-button-1"
+      ],
+      "settings": {
+        "extra_class": "",
+        "image": "shopify:\/\/shop_images\/Rectangle_35.svg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "center",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "01f91b94-bfa9-46af-b10e-02ef07c957d3": {
+      "type": "guarantee-chart",
+      "blocks": {
+        "ee191568-6636-4b9a-b986-1bf5cbee48cf": {
+          "type": "block",
+          "settings": {
+            "icon_text": "10",
+            "icon_last_text": "+",
+            "text": "Clinical Studies"
+          }
+        },
+        "e4c2e00e-9d47-4ed5-9998-de9ecb915f35": {
+          "type": "block",
+          "settings": {
+            "icon_text": "15",
+            "icon_last_text": "+",
+            "text": "Years in Business"
+          }
+        },
+        "60d5e1b1-7dc7-4ad4-8a0e-c94e0c3cd7d2": {
+          "type": "block",
+          "settings": {
+            "icon_text": "1",
+            "icon_last_text": "M+",
+            "text": "Customers Nationwide"
+          }
+        },
+        "d1dfb9ea-cc02-4998-938b-dc6cf5093399": {
+          "type": "block",
+          "settings": {
+            "icon_text": "1",
+            "icon_last_text": "M+",
+            "text": "Followers Globally"
+          }
+        }
+      },
+      "block_order": [
+        "ee191568-6636-4b9a-b986-1bf5cbee48cf",
+        "e4c2e00e-9d47-4ed5-9998-de9ecb915f35",
+        "60d5e1b1-7dc7-4ad4-8a0e-c94e0c3cd7d2",
+        "d1dfb9ea-cc02-4998-938b-dc6cf5093399"
+      ],
+      "settings": {
+        "heading": "Trusted By The Best",
+        "icon": "shopify:\/\/shop_images\/noun-qualified-health-plan-22914.svg",
+        "sub_title": "Dermatologist Recommended"
+      }
+    },
+    "1412d0bf-e286-41af-9dcf-4a29845ad7e5": {
+      "type": "money-icon",
+      "settings": {
+        "bg_color": "#f7f4ff",
+        "money_back_img": "shopify:\/\/shop_images\/Group_7.svg",
+        "bottom_heading": "30-Day Money Back Guarantee",
+        "bottom_text": "100% Satisfaction Guarantee on all products. Michael Todd Beauty stands by the quality of our products and is confident that you will be satisfied with your purchase."
+      }
+    }
+  },
+  "order": [
+    "22cf8b65-dc13-4391-9183-858d47353f48",
+    "slideshow_4crDw6",
+    "09a93a2b-1321-4aba-ac48-12cafb080af2",
+    "b6ed62a4-992d-482d-be5e-5ffaf1e2b36d",
+    "ef067e5f-ab9b-4f4c-9edc-b04d782c9066",
+    "3d2fdb25-eb89-4f10-9b11-df2cb09bb1c2",
+    "72fec222-3d95-42a4-8a82-74a4fe2eda4c",
+    "custom_liquid_EmPAMk",
+    "d413ad0c-6900-44ed-bb99-6a322da63f21",
+    "d612fd11-e6fd-43f6-addc-e6b758f3703f",
+    "c4ab1649-9682-4434-94e2-7f87b33046bd",
+    "01f91b94-bfa9-46af-b10e-02ef07c957d3",
+    "1412d0bf-e286-41af-9dcf-4a29845ad7e5"
+  ]
+}

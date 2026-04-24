@@ -1,0 +1,69 @@
+{{ 'custom.js' | asset_url | stylesheet_tag }}
+{{ 'img-text-mobile.css' | asset_url | stylesheet_tag }}
+{% assign ctm_title_image = product.metafields.accentuate.main_img_iwtsm[0] %}
+{% assign ctm_block_image_head = product.metafields.accentuate.block_img_iwtsm %}
+{% assign ctm_block_head-iwtm = product.metafields.accentuate.block_txt_iwtsm %}
+
+<div class="img-txt-mobile-main {{ section.settings.extra_class }}">
+  {% if ctm_title_image %}
+    <div class="img-txt-main-img">
+      <img
+        class="img-txt-img-iwtm"
+        src="{{ ctm_title_image[0].src }}"
+        alt="sima-icon{{ forloop.index }}"
+        loading="lazy"
+        width="60"
+        height="60"
+      >
+      <p>{{ product.metafields.accentuate.main_txt_iwtsm }}</p>
+    </div>
+  {% endif %}
+
+  {% if product.metafields.accentuate.block_txt_iwtsm %}
+    <div class="img-txt-block-main">
+      <div class="swiper img-text-mobile-slider">
+        <div class="swiper-wrapper">
+          {% for k in (0..2) %}
+            {% if ctm_block_image_head != blank %}
+              <div class="swiper-slide">
+                <div class="ctm-img-txt-img">
+                  <img
+                    class=""
+                    src="{{ ctm_block_image_head[k][0].src }}"
+                    alt="sima-icon{{ forloop.index }}"
+                    loading="lazy"
+                    width="60"
+                    height="60"
+                  >
+                  <p>{{ ctm_block_head-iwtm[k] }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Img With Txt Mobile",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Extra Class",
+      "id": "extra_class"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Img With Txt Mobile"
+    }
+  ]
+}
+{% endschema %}

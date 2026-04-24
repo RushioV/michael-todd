@@ -1,0 +1,293 @@
+<style> 
+  .announcement-bar-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 12px 0px;
+    background-color: #23004e;
+    color: #ffffff;
+  }
+  @media (min-width:768px) {
+    .announcement-bar-container .text-justify br {
+      display:none;
+    }
+  }
+  .announcement-bar-container img {
+    width: 14px;
+    display: inline-block;
+  }
+  .shop-sonicsmooth .announcement-bar-container img,.shop-sonicsmooth-b .announcement-bar-container img,
+  .shop-sonicsmooth-a .announcement-bar-container img, .sonicsmoothpro-2-np .announcement-bar-container img,.sonicsmooth-listicle .announcement-bar-container img,
+  .sonicsmooth-2d .announcement-bar-container img{
+    width: 25px;
+    display: inline-block;
+    margin-top: -10px;
+  }
+  .announcement-bar-container > div {
+    font-size: 13px;
+    font-weight: 200;
+    letter-spacing: 0px;
+    color: #ffffff;
+    text-align: left;
+    text-transform: uppercase;
+    line-height: 15px;
+    font-family: var(--font-body);
+    font-style: var(--font-body-style);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+  }
+  .divider {
+    height: 100%;
+    width: 1px;
+    background-color: #ffffff;
+  }
+  .text-justify {
+    text-align: justify;
+  }
+  .text-center {
+    flex-wrap:wrap !important;
+    line-height:10px !important;
+  }
+  @media (max-width:767px) {
+    .announcement-bar-container {
+      justify-content: center;
+    }
+    .announcement-bar-container > div {
+      font-size: 10px;
+      line-height: 11px;
+      padding:0px;
+      display: block;
+    }
+    .announcement-bar-container .announce-grid.text-center > div {
+      text-align:center;
+      margin-bottom:5px;
+    }
+    .announcement-bar-container .text-center {
+     flex-direction: column;
+    } 
+    .announcement-bar-container .announce-grid:nth-child(2) {
+    border-left: 0.7px solid #FFFFFF;
+    border-right: 0.7px solid #FFFFFF;
+    padding: 0 12px;
+    margin: 0 12px;
+    }
+    .announcement-bar-container .first_dic_v2 {
+        width: 100px;
+    }
+  }
+  @media (max-width: 520px) {
+    .text-center{
+      text-align:center !important;
+      line-height:12px !important;
+    }
+    .announcement-bar-container > div {
+      font-size: 10px;
+    }
+  }
+  @media (max-width:374px) {
+    .announcement-bar-container > div {
+      font-size: 9px;
+    letter-spacing: 0;
+    line-height: 9px;
+    }
+    .announcement-bar-container img {
+      width: 12px;
+      height:12px;
+  }
+  }
+  @media (min-width:575px) {
+  .shop-sonicsmooth .announcement-bar-container br,.shop-sonicsmooth-b .announcement-bar-container br,
+  .shop-sonicsmooth-a .announcement-bar-container br,.sonicsmoothpro-2-np .announcement-bar-container br,.sonicsmooth-listicle .announcement-bar-container br,
+  .sonicsmooth-2d .announcement-bar-container br {
+    display:none !important;
+  }
+  }
+</style>
+<style>
+  {% if template contains 'sonicsmooth-landing' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+    {% elsif template contains 'sonicsmoothpro-2' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+  {% elsif template contains 'sonicsmooth-2b' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+    {% elsif template contains 'sonicsmooth-2c' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+    {% elsif template contains 'sonicsmooth-3' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+    {% elsif template contains 'shop-sonicsmooth-a' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+      {% elsif template contains 'shop-sonicsmooth-b' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+        {% elsif template contains 'sonicsmooth-2d' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+  {% elsif template contains 'sonicsmooth-2e' %}
+  body.ACC_MTB_Topbar_01 #shopify-section-announcement-bar {
+    height: unset !important;
+  }
+  {% endif %}
+  
+</style>
+ 
+
+<div class="announcement-bar-container">
+  
+  {% if template contains 'sonicsmoothpro-2' %}
+ <div class="announce-grid-sonic-2">
+    {{ section.settings.announce_text_sonic }}
+  </div>
+  {% elsif template contains 'Sonicsmooth-2'%}
+  <div class="announce-grid-sonic-2">
+    {{ section.settings.limited_offer }}
+  </div>
+    {% elsif template contains 'sonicsmooth-2b' %}
+  <div class="announce-grid-sonic-2">
+    {{ section.settings.limited_offer }}
+  </div>
+    {% elsif template contains 'sonicsmooth-2e'%}
+  <div class="announce-grid-sonic-2 sonic3">
+   <p> {{ section.settings.limited_offer }}</p>
+  </div>
+    {% elsif template contains 'sonicsmooth-2c' %}
+  <div class="announce-grid-sonic-2">
+    {{ section.settings.limited_offer }}
+  </div>
+    {% elsif template contains 'sonicsmooth-3'  or template contains "listicle" %}
+    <div class="announce-grid-sonic-2 sonic3">
+      <p>{{ section.settings.announce_text_sonic }}</p>
+    </div>
+   {% elsif template contains 'shop-sonicsmooth-a' %}
+    <div class="announce-grid-sonic-2 sonic3">
+      <p>{{ section.settings.announce_text_shop_sonic_a }}</p>
+    </div>
+    {% elsif template contains 'shop-sonicsmooth-b' %}
+    <div class="announce-grid-sonic-2 sonic3">
+      <p>{{ section.settings.announce_text_sonic }}</p>
+    </div>
+{% elsif template contains 'sonicsmooth-2d' %}
+    <div class="announce-grid-sonic-2 sonic3">
+      <p>{{ section.settings.announce_text_sonic }}</p>
+    </div>
+  {% elsif template contains 'shop-sonicsmooth-b-np' %}
+    <div class="announce-grid-sonic-2 sonic3">
+      <p>{{ section.settings.announce_text30 }}</p>
+    </div>
+
+  {% elsif template contains 'Sonicsmooth-pro-page' %}
+
+  {% else %}
+  {% if cart.currency.iso_code == 'USD' and settings.price_limit_us != blank %}
+    <div class="announce-grid text-justify first_dic_v2">
+      {% if cart.currency.iso_code == 'USD' and settings.price_limit_us != blank %}
+        <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/lightning-t.png?v=1659358031" width="14px" height="14px" alt="Lightening emoji">  
+      {% endif %}
+      {% if cart.currency.iso_code == 'USD' and settings.price_limit_us != blank %}
+        {{ section.settings.new_free_shipping_text }} {{ cart.currency.symbol }}{{ settings.price_limit_us }}
+      {% else %}
+        {% if section.settings.new_shipping_demo %}
+          {{ section.settings.new_shipping_demo }}
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+  <div class="announce-grid text-center">
+    <div>
+      <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Star.png?v=1658911824" alt="Star logo" width="14px" height="14px">
+      <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Star.png?v=1658911824" alt="Star logo" width="14px" height="14px">
+      <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Star.png?v=1658911824" alt="Star logo" width="14px" height="14px">
+      <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Star.png?v=1658911824" alt="Star logo" width="14px" height="14px">
+      <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/Star.png?v=1658911824" alt="Star logo" width="14px" height="14px">
+    </div>
+    {{ section.settings.reviews_text }}
+  </div>
+
+  <div class="announce-grid text-justify">
+    <img src="https://cdn.shopify.com/s/files/1/1886/5995/files/lightning-t.png?v=1659358031" width="14px" height="14px" alt="Lightening emoji">
+    {{ section.settings.guarantee_text }}
+  </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Tharesold",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "textarea",
+      "label": "New Free Shipping demo",
+      "id": "new_shipping_demo"
+    },
+      {
+      "type": "textarea",
+      "label": "New Free Shipping Text",
+      "id": "new_free_shipping_text",
+      "default": "FREE SHIPPING ON ORDERS"
+    },
+    {
+      "type": "textarea",
+      "label": "Reviews Text",
+      "id": "reviews_text",
+      "default": "Over 5000 reviews"
+    },
+    {
+      "type": "textarea",
+      "label": "Sonic Smooth Announce Text",
+      "id": "limited_offer",
+      "default": "LIMITED TIME OFFER: 20% OFF + FREE SHIPPING"
+    },
+    {
+      "type": "textarea",
+      "label": "Guarantee Text",
+      "id": "guarantee_text",
+      "default": "30 days money-<br>back guarantee"
+    },
+    {
+      "type": "textarea",
+      "label": "Announcement Shop Sonic A",
+      "id": "announce_text_shop_sonic_a"
+    },
+     {
+      "type": "textarea",
+      "label": "Announcement Text Sonic",
+      "id": "announce_text_sonic",
+      "default": "LIMITED TIME OFFER: 20% OFF + Free Shipping!"
+    },
+    {
+      "type": "textarea",
+      "label": "Announcement Text Sonic3",
+      "id": "sonicsmooth_3"
+    },
+    {
+      "id":"announce_text30",
+      "type":"text",
+      "label":"Announce Text",
+      "default":"PROMO APPLIED: get 30% off Sonicsmooth 🎉 🎉"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Announcement Tharesold"
+    }
+  ]
+}
+{% endschema %}

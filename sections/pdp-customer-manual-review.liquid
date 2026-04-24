@@ -1,0 +1,203 @@
+{{ 'pdp-customer-manual-review.css' | asset_url | stylesheet_tag }}
+{% comment %} {{ 'component-slider.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+
+{% assign customer_image = product.metafields.accentuate.customer_image %}
+{% assign verified_buyer = product.metafields.accentuate.verified_buyer %}
+{% if product.metafields.accentuate.people_subtitle != blank or product.metafields.accentuate.people_title != blank %}
+  <section class="review-cards {{ section.settings.extra_class }}">
+    <div class="page-width">
+      <div class="review_titele_block">
+        <h6 class="ctm_review_subtitle black-title body_text ctm_general_big_text">{{ product.metafields.accentuate.people_subtitle }}</h6>
+        <h2 class="ctm_review_title text_blue_charcoal">{{ product.metafields.accentuate.people_title }}</h2>
+      </div>
+      <div class="customer-review-card customer-review-card_slider swiper ">
+        <div class="ctm_reviewgrid_block swiper-wrapper">
+
+          {% for R in (0..customer_image.size) %}
+            {% if customer_image[R] != blank %}
+              <div class="review-card ctm_review_card_grid swiper-slide">
+                <div class="review_inner_block">
+                  <div class="customer-image">
+                    {% for image in customer_image[R] %}
+                      <img
+                        src="{{ image.src }}"
+                        alt="img-fuild"
+                        loading="lazy"
+                        width="500"
+                        height="500">
+                    {% endfor %}
+                  </div>
+                  <div class="customer-content">
+                    <div class="customer_buygrp">
+                      <p class="ctm_general_mid_text body_text text_dark_blue">{{ product.metafields.accentuate.customer_name[R] }}</p>
+                      {% if verified_buyer[R] == 'true' %}
+                        <div class="custom_buy_icon">
+                          <span class="custom_right_icon">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="14"
+                              height="13"
+                              viewBox="0 0 14 13"
+                              fill="none">
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M7.43127 13C11.0212 13 13.9313 10.0899 13.9313 6.5C13.9313 2.91015 11.0212 0 7.43127 0C3.84142 0 0.931274 2.91015 0.931274 6.5C0.931274 10.0899 3.84142 13 7.43127 13Z"
+                                fill="#77C44F" />
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10.306 5.00471L9.71038 4.44798C9.6287 4.37159 9.52937 4.33337 9.41261 4.33337C9.29574 4.33337 9.1964 4.37159 9.11472 4.44798L6.24138 7.1375L4.95365 5.92986C4.87188 5.85344 4.77261 5.81527 4.65584 5.81527C4.539 5.81527 4.43973 5.85344 4.35796 5.92986L3.76229 6.4866C3.68052 6.56301 3.63965 6.65582 3.63965 6.76501C3.63965 6.87411 3.68052 6.967 3.76229 7.0434L5.34783 8.52524L5.94355 9.08196C6.02527 9.15842 6.12458 9.19658 6.24138 9.19658C6.35815 9.19658 6.45745 9.15832 6.53922 9.08196L7.13493 8.52524L10.306 5.56147C10.3877 5.48505 10.4287 5.39225 10.4287 5.28307C10.4287 5.17394 10.3877 5.08113 10.306 5.00471Z"
+                                fill="white" />
+                            </svg>
+                          </span>
+                          <span>VERIFIED BUYER</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="customer-star">
+                      {% for i in (1..product.metafields.accentuate.star[R]) %}
+                        <img
+                          class="star"
+                          src="{{ 'fillstar.svg' | asset_url }}"
+                          alt=""
+                          loading="lazy"
+                          width="500"
+                          height="500">
+                      {% endfor %}
+                    </div>
+                    <div class="customer_review_content">
+                      <h6 class="body_text ctm_general_content">{{ product.metafields.accentuate.review_title[R] }}</h6>
+                      <div class="customercontent ctm_lass_moreblock" style="max-height: 3em; overflow: hidden;">
+                        {{ product.metafields.accentuate.review_content[R] }}
+                      </div>
+                      <button class="read-more" onclick="toggleReadMore(this)">See more</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="swiper-pagination customer-review-pagination"></div>
+        <div class="ctm_next_prev_aerogrp ctm_related_aerogrp">
+          <div class="swiper-button-next slider__next">
+            {% render 'ctm-icon-next' %}
+          </div>
+          <div class="swiper-button-prev slider__prev">
+            {% render 'ctm-icon-prev' %}
+          </div>
+        </div>
+      </div>
+      <div class="review_btn_grp">
+        {% if product.metafields.accentuate.button_url == '#' %}
+          <a
+            class="btn_dark_blue goto_buy_box"
+            href="javascript:void(0)"
+            onclick="scrollToMainProduct()">{{ product.metafields.accentuate.people_button_text }}</a>
+        {% else %}
+          <a class="btn_dark_blue" href="{{ product.metafields.accentuate.button_url }}">{{ product.metafields.accentuate.people_button_text }}</a>
+        {% endif %}
+
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    $(document).ready(function () {
+      // blog slider
+      var swiper = new Swiper('.customer-review-card_slider', {
+        //loop: true,
+        slidesPerView: 4.5,
+        spaceBetween: 30,
+        grabCursor: true,
+        //speed: 1000,
+        //autoplay: {
+         // delay: 2500,
+         // disableOnInteraction: false,
+        //}, 
+       // centeredSlides: true,
+       // centeredSlidesBounds: true,
+       pagination: {
+      el: ".swiper-pagination",
+    },
+         navigation: {
+          nextEl: '.slider__next',
+          prevEl: '.slider__prev',
+        },
+        disableOnInteraction: false,
+        breakpoints: {
+          1440: {
+            slidesPerView: 4.5,
+            spaceBetween: 30,
+          },
+          1280: {
+            slidesPerView: 3.5,
+            spaceBetween: 30,
+          },
+          1024: {
+            slidesPerView: 3.5,
+            spaceBetween: 30,
+          },
+          768: {
+            slidesPerView: 2.5,
+            spaceBetween: 30,
+          },
+          575: {
+            slidesPerView: 1.5,
+            spaceBetween: 30,
+          },
+          414: {
+            slidesPerView: 1.5,
+            spaceBetween: 30,
+          },
+          0: {
+            slidesPerView: 1.5,
+            spaceBetween: 30,
+          },
+        },
+      });
+    });
+  </script>
+  <script>
+      function toggleReadMore(button) {
+      var contentDiv = button.previousElementSibling;
+      contentDiv.classList.toggle('expanded');
+      if (contentDiv.classList.contains('expanded')) {
+          button.innerText = 'See less';
+      } else {
+          button.innerText = 'See more';
+      }
+      }
+    
+      document.addEventListener("DOMContentLoaded", function() {
+      var customerContentDivs = document.querySelectorAll('.customercontent');
+      customerContentDivs.forEach(function (div) {
+          var content = div.querySelector('p').innerText;
+          var readMoreButton = div.nextElementSibling;
+      });
+      });
+  </script>
+{% endif %}
+{% schema %}
+  {
+    "name": "Customer Manual Review",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "text",
+        "label": "Extra Class",
+        "id": "extra_class"
+      }
+    ],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Customer Manual Review"
+      }
+    ],
+    "templates": ["product"]
+  }
+{% endschema %}

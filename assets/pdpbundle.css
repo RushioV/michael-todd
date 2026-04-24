@@ -1,0 +1,144 @@
+.ctm_poroduct_bundles .product__bundles--heading p {
+    text-transform: uppercase;
+}
+.ctm_poroduct_bundles .product__bundles--list {
+    border: 1px solid #1A4E8A2B;
+}
+
+.ctm_poroduct_bundles .product__bundles--item {
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: 1fr 2fr;
+    grid-template-columns: 1fr 2fr; 
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+} 
+.ctm_poroduct_bundles .product__bundles--link .image {
+    position: relative;
+}
+.ctm_poroduct_bundles .product__bundles--link .image img  {
+    display: block;
+    max-width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+.product__bundles--title {
+    margin-bottom: 10px;
+    display: block;
+    transition: all 0.3s ease-in-out;
+}
+.product__bundles--title:hover {
+    color: var(--font-dark-blue);
+}
+.ctm_poroduct_bundles .product__bundles--price {
+    margin-bottom: 20px;
+}
+.btn_bundle_submit {
+    max-width: 230px;
+    width: 100%;
+}
+.bundle_price span .bundle_compare_price span {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--font-body-text);
+}  
+.bundle_compare_price span {
+    color: #666;
+} 
+
+@media (max-width:749px) {
+    .ctm_poroduct_bundles .product__bundles--item {
+        padding: 10px;
+    }
+}
+
+/* copy sonic smooth start */
+
+body.ctm-sonic-new-v2 .ctm_poroduct_bundles .product__bundles--item {
+    position: relative;
+}
+
+body.ctm-sonic-new-v2 .product__bundles--item .prodct-badge-off {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 9999;
+    background-color: var(--font-dark-blue);
+    color: white;
+    margin: 0;
+    padding: 8px 35px;
+}
+
+body.ctm-sonic-new-v2 .product__bundles--item .prodct-badge-off p {
+    margin: 0;
+}
+
+body.ctm-sonic-new-v2 .product__bundles--price {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+}
+
+@media (max-width:575px) {
+    body.ctm-sonic-new-v2 .product__bundles--item .prodct-badge-off {
+        padding: 8px 20px;
+        font-size: 12px;
+    }
+
+    body.ctm-sonic-new-v2 .ctm_poroduct_bundles .product__bundles--item {
+        padding: 20px 0 0;
+    }
+}
+
+@media (max-width:425px) {
+
+    body.ctm-sonic-new-v2 .product__bundles--item .prodct-badge-off {
+        padding: 5px 10px;
+        font-size: 16px;
+        line-height: 21px;
+    }
+
+    body.ctm-sonic-new-v2 .product__bundles--item .prodct-badge-off {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 9999;
+        background-color: var(--font-dark-blue);
+        color: #fff;
+        margin: 0;
+        padding:5px 10px;
+    }
+
+    body.ctm-sonic-new-v2 .ctm_general_content p {
+        font-size: 16px;
+        line-height: 21px;
+    }
+}
+
+@media (max-width:768px) { 
+    body.ctm-sonic-new-v2 .product__bundles--item .prodct-badge-off {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width:375px) {
+    body.ctm-sonic-new-v2  .ctm_poroduct_bundles .product__bundles--item {
+        padding: 55px 0 0;
+    }
+}
+
+/* copy sonic smooth start */
+@media (max-width:575px) {
+    body.skin-care  .ctm_poroduct_bundles .btn_bundle_submit {
+        font-size: 16px;
+        padding: 12px 30px;
+    }
+}

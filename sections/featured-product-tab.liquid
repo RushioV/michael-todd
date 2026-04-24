@@ -1,0 +1,177 @@
+{{ 'featured-product-tab.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'featured-product-tab.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="ctm_featured_product_main home-tab-slider"
+  data-section-id="{{ section.id }}">
+  <div class="ctm_feature_product_inner page-width">
+    {% if section.settings.star_img != blank %}
+      <div class="ctm_star_featured">
+        <p class="ctm_startext_coll">{{ section.settings.star_text }}</p>
+        <img
+          class="ctm_star_coll"
+          src="{{ section.settings.star_img | img_url: 'master' }}"
+          alt="star_image"
+          loading="lazy"
+          width="90"
+          height="14"
+        >
+      </div>
+    {% endif %}
+    {% if section.settings.heading != blank%}<h2 class="ctm_featured_heading text_dark_blue">{{ section.settings.heading }}</h2>{% endif %}
+    <div class="product-tabs home-tabs ctm_product_tab">
+      <div class="tabs">
+        <ul class="tabs-nav-home">
+          {% for block in section.blocks %}
+            <li>
+              <a href="#tab{{ forloop.index }}">{{ block.settings.collection_name }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+        <!-- END tabs-nav -->
+
+        <div class="tabs-content">
+          {% for block in section.blocks %}
+            <div id="tab{{ forloop.index }}" class="tab-content">
+              <div class="featured-products__slider product_feature_slider_{{ section.id }} swiper">
+                {%- assign collection = collections[block.settings.select_collection] -%}
+                <div class="swiper-wrapper">
+                  {%- for product in collection.products -%}
+                    {% unless product.available == false %}
+                      <div class="featured-products__slide swiper-slide">
+                        {% render 'card-product',
+                          card_product: product
+                          show_secondary_image: section.settings.show_secondary_image,
+                        %}
+                      </div>
+                    {% endunless %}
+                  {% endfor %}
+                </div>
+                <div class="ctm_next_prev_aerogrp">
+                  <div class="swiper-button-next slider_{{ section.id }}_next">
+                    {% render 'ctm-icon-next' %}
+                  </div>
+                  <div class="swiper-button-prev slider_{{ section.id }}_prev">
+                    {% render 'ctm-icon-prev' %}
+                  </div>
+                </div>
+              </div>
+             
+            </div>
+          {% endfor %}
+        </div>
+        <!-- END tabs-content -->
+      </div>
+      <!-- END tabs -->
+    </div>
+  </div>
+</section>
+<script>
+  $(document).ready(function () {
+    // blog slider
+    var swiper = new Swiper('.product_feature_slider_{{ section.id }}', {
+      //loop: true,
+      slidesPerView: 4,
+      spaceBetween: 30,
+      grabCursor: true,
+      //speed: 1000,
+      //autoplay: {
+       // delay: 2500,
+       // disableOnInteraction: false,
+      //}, 
+     // centeredSlides: true,
+     // centeredSlidesBounds: true,
+      navigation: {
+        nextEl: '.slider_{{ section.id }}_next',
+        prevEl: '.slider_{{ section.id }}_prev',
+      },
+      disableOnInteraction: false,
+      breakpoints: {
+        1440: {
+          slidesPerView: 4,
+          spaceBetween: 30,
+        },
+        1280: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+        768: {
+          slidesPerView: 2.4,
+          spaceBetween: 30,
+        },
+        575: {
+          slidesPerView: 1.3,
+          spaceBetween: 30,
+        },
+        414: {
+          slidesPerView: 1.25,
+          spaceBetween: 30,
+        },
+        0: {
+          slidesPerView: 1.25,
+          spaceBetween: 30,
+        },
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Featured products tab",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "star_img",
+      "label": "Star Image"
+    },
+    {
+      "type": "text",
+      "id": "star_text",
+      "default": "5,000+ Reviews",
+      "label": "Star Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_secondary_image.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "product",
+      "settings": [
+        {
+          "type": "text",
+          "id": "collection_name",
+          "label": "Collection Name"
+        },
+        {
+          "type": "collection",
+          "id": "select_collection",
+          "label": "Select Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products tab",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

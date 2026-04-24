@@ -1,0 +1,101 @@
+{{ 'feature-brand.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="ctm-countdown {{ section.settings.extra-class }}"
+  style="background-color:{% if section.settings.bg_color != blank %}{{ section.settings.bg_color }}{% endif %};"
+>
+  <div class="ctm-countdown-inner">
+    {% if template.suffix == 'sonic-new-v2' or template.suffix == 'copy-soniclear' or template.suffix == 'sonicsmooth-sub' or template.suffix == 'lumos-new' %}
+      {% if section.settings.stars != blank %}
+        <div class="ctm-countdown-stars-customers-main">
+          <img
+            src="{{ section.settings.stars | img_url:'master' }}"
+            alt="img_logo"
+            loading="lazy"
+            width="100"
+            height="100"
+          >
+          <p>{{ section.settings.number }}</p>
+          <p>{{ section.settings.customer_text }}</p>
+        </div>
+      {% endif %}
+    {% endif %}
+    <div class="ctm-countdown-slider">
+      <div class="ctm-countdown-slider-box">
+        {% comment %} {% for i in (0..100) %} {% endcomment %}
+          {% for block in section.blocks %}
+            {% if block.settings.brand_image != blank %}
+              <div class="ctm-countdown-slider-inner">
+                <img
+                  src="{{ block.settings.brand_image | img_url: 'master' }}"
+                  alt="{{ block.settings.brand_name }}"
+                  alt="img_logo"
+                  loading="lazy"
+                  width=""
+                  height=""
+                >
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% comment %} {% endfor %} {% endcomment %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Feature Brands",
+  "settings": [
+    {
+      "type": "text",
+      "id": "extra-class",
+      "label": "Extra class"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "image_picker",
+      "label": "Stars",
+      "id": "stars"
+    },
+    {
+      "type": "text",
+      "label": "Number",
+      "id": "number"
+    },
+    {
+      "type": "text",
+      "label": "Customer Text",
+      "id": "customer_text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "brand_image"
+        },
+        {
+          "type": "text",
+          "label": "Brand Name",
+          "id": "brand_name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Brands",
+      "category": "custom"
+    }
+  ]
+}
+{% endschema %}

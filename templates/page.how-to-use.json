@@ -1,0 +1,150 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "e56798f4-1de6-4c5b-814e-fa53a1d659c3": {
+      "type": "how-to-use-tab",
+      "blocks": {
+        "b5007981-dfd1-435e-a2e6-0061fe7ce855": {
+          "type": "how_to_tab",
+          "settings": {
+            "tab_title": "SONICLEAR PETITE",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "soniclear",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "07631385-b205-46c0-ae3c-66822ff4bd4f": {
+          "type": "how_to_tab",
+          "settings": {
+            "tab_title": "SONICSMOOTH",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "sonicsmooth",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "7a5ceb5d-655f-446b-8096-1e1758d28340": {
+          "type": "how_to_tab",
+          "disabled": true,
+          "settings": {
+            "tab_title": "SONICTRIM DUO",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "sonictrim-duo",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "52bacbb1-026e-4921-a7e9-f0bc3afbb318": {
+          "type": "how_to_tab",
+          "settings": {
+            "tab_title": "SONIC REFRESHER",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "sonic-refresher",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "7b7b1e02-214e-4000-b182-27ea059127ef": {
+          "type": "how_to_tab",
+          "settings": {
+            "tab_title": "SONICLEAR ELITE",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "soniclear-elite",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "3cb81557-875a-49b4-90d3-2f45d6a1a122": {
+          "type": "how_to_tab",
+          "disabled": true,
+          "settings": {
+            "tab_title": "SONICSKIM",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "sonicskim",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "8a7a2b4b-4b17-4b41-98f9-46a5ec9d68e2": {
+          "type": "how_to_tab",
+          "settings": {
+            "tab_title": "SONICBLEND PRO",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "sonicblend-pro",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "a0bf5019-42e5-47ee-914f-812545dd9080": {
+          "type": "how_to_tab",
+          "settings": {
+            "tab_title": "SONIC ERASER PRO",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "sonic-eraser-pro",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "3f8bb29f-5ef4-4c19-95e3-96c635c468c4": {
+          "type": "how_to_tab",
+          "disabled": true,
+          "settings": {
+            "tab_title": "PEDIMAX",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "pedimax",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        },
+        "8cf37019-7e23-4ba5-ae0a-9d777df0ed68": {
+          "type": "how_to_tab",
+          "disabled": true,
+          "settings": {
+            "tab_title": "SONICSCULPT",
+            "user_manual_link_text": "View User Manual",
+            "user_manual_link_url": "#",
+            "select_product": "",
+            "button_label": "LEARN MORE",
+            "link_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "b5007981-dfd1-435e-a2e6-0061fe7ce855",
+        "07631385-b205-46c0-ae3c-66822ff4bd4f",
+        "7a5ceb5d-655f-446b-8096-1e1758d28340",
+        "52bacbb1-026e-4921-a7e9-f0bc3afbb318",
+        "7b7b1e02-214e-4000-b182-27ea059127ef",
+        "3cb81557-875a-49b4-90d3-2f45d6a1a122",
+        "8a7a2b4b-4b17-4b41-98f9-46a5ec9d68e2",
+        "a0bf5019-42e5-47ee-914f-812545dd9080",
+        "3f8bb29f-5ef4-4c19-95e3-96c635c468c4",
+        "8cf37019-7e23-4ba5-ae0a-9d777df0ed68"
+      ],
+      "settings": {
+        "title_main": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e56798f4-1de6-4c5b-814e-fa53a1d659c3"
+  ]
+}
